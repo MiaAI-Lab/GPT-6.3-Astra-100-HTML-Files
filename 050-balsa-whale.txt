@@ -1,0 +1,14 @@
+TITLE
+Balsa Whale
+
+PROMPT
+Unroll a shipwright’s workbench across several screens. On #d7ad7d sawdust with #493126 ruler ticks and #2c6463 pencil instructions, lay out a balsa toy whale in exploded profile. Include bevelled cut edges, dowel holes, individual ribs, grain and tapering flukes. Extend the ruler at arrival. Let visitors pan horizontally with touch, wheel or keyboard, locking the loose pieces together into a finished whale. Write with the affection of a boatbuilder teaching a child.
+
+DESCRIPTION
+A joiner's long bench doubles as a small marine assembly manual.
+
+VISUAL TECHNIQUES
+SVG section ribs, grain patterns, horizontal scroll interpolation.
+
+INTERACTION MODEL
+Travel along the ruler to seat the tail and ribs, then return to disassemble.

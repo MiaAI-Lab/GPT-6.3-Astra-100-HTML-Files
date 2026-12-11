@@ -1,0 +1,16 @@
+TITLE
+Larch Air
+
+PROMPT
+Present a forest fragrance house in a horizontal shop window with stepped plinths. Cream #f4efde, pine #305832, chartreuse #96a653. A wide lowercase high-contrast wordmark, delicate perfume labels, a two-line description of the scent. Sculpt asymmetric blown-glass vessels in different proportions with gold collars, inset reflections and deep pooled green shadows. Let light sweep the pair, then fine aromatic vapour loops emerge without viewer input. Luxurious and tactile.
+
+DESCRIPTION
+The green scent of timber and crushed needles is staged as a silent window display.
+
+VISUAL TECHNIQUES
+- Layered glass gradients
+- Inset glints
+- Animated aromatic trails
+
+INTERACTION MODEL
+A passive display with a still reduced-motion arrangement.

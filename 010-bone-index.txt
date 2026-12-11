@@ -1,0 +1,16 @@
+TITLE
+Bone Index
+
+PROMPT
+Catalogue a fictional fish in chalk #ffefc1 and faded brass #cdab69 against tank green #132d28. Separate a skinny numbered specimen record from an immense hovering skeleton. Use engraved old figures and fine rules. Let vertebrae snap into line, then invite inspection of a misfiled fin. Under a hand it expands into two outrageous feathered wings, reclassifying the fish as a migrating bird. Keep the curator clinically serious.
+
+DESCRIPTION
+One collection error overturns the classification of the shelf skate.
+
+VISUAL TECHNIQUES
+- Articulated rib paths
+- Repeated feather vanes
+- Animated skeletal assembly
+
+INTERACTION MODEL
+Inspect by hovering, focusing or tapping the specimen.

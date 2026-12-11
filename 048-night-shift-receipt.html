@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang=en><meta charset="utf-8"><title>Night Shift Receipt</title><meta name=viewport content="width=device-width,initial-scale=1">
+<style>
+body{background:repeating-linear-gradient(97deg,#231f24 0 4px,#251f25 5px,#231f24 7px);margin:0;display:flex;justify-content:center;min-height:100svh;overflow-x:hidden;color:#231f24}
+main{width:min(84vw,370px);overflow:hidden;filter:drop-shadow(17px 18px 13px #0009)}
+article{padding:5.4vh 7% 7vh;background:radial-gradient(#261f2322 .7px,transparent 1px)0 0/3px 3px,linear-gradient(#655f60,#ece7dc 8%,#ece7dc 66%,#c6bdb4 72%,#ece7dc 78%,#fffaf5 93%,#c6bdb4);font:bold clamp(13px,2vh,18px) 'Courier New',monospace;text-align:center;mask:conic-gradient(from 135deg at 50% calc(100% - 8px),transparent 90deg,black 0) bottom/16px 100%;animation:feed 1.12s steps(24) backwards}
+@keyframes feed{from{translate:0 -96%}}
+h1{font-size:2.4em;line-height:.87;letter-spacing:-.1em;margin:.3em 0;background:radial-gradient(#231f24 1.2px,transparent 1.55px)0 0/2.6px 2.6px;color:transparent;background-clip:text}
+section{border-block:2px dashed;padding:.7em 0;margin-top:2em}
+div{display:flex;justify-content:space-between;line-height:2}
+output{font-size:3.35em;letter-spacing:-.1em;display:block}
+em{display:inline-block;font:900 1.64em Arial;color:#b32d3e;border:5px double #d64551;letter-spacing:-.05em;margin:1em 0;padding:.07em .28em;mask:repeating-linear-gradient(12deg,black 0 3px,#0009 3px 4px)}
+p{font-weight:400}
+footer{height:3em;width:86%;margin:1.8em auto .55em;background:repeating-linear-gradient(90deg,#231f24 0 1px,transparent 1px 2px,#231f24 2px 6px,transparent 6px 9px,#231f24 9px 11px,transparent 11px 13px)}
+@media(prefers-reduced-motion:reduce){article{animation:none}}
+body{background:radial-gradient(at 32% 23%,#53433d66,transparent 60%),repeating-linear-gradient(94deg,#231f24 0 4px,#2c2529 6px,#231f24 12px);overflow:hidden auto}
+svg{position:fixed;width:max(100vw,680px);height:100svh;top:0;filter:drop-shadow(12px 24px 9px #000b);pointer-events:none}
+main{position:relative;transform:rotate(-2deg);transform-origin:top}
+em{rotate:-9deg;text-shadow:1px 1px #d6455133}
+@media(max-width:600px){main{width:76vw}article{font-size:13px}svg{width:160vw}}
+</style>
+<svg viewBox="0 0 1280 850" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="gold" x2="1" y2="1"><stop stop-color="#55352a"/><stop offset=".23" stop-color="#e5c688"/><stop offset=".47" stop-color="#8f602c"/><stop offset=".62" stop-color="#f1d191"/><stop offset=".95" stop-color="#482e21"/></linearGradient><radialGradient id="dial"><stop stop-color="#ece7dc"/><stop offset=".85" stop-color="#c7b79a"/><stop offset="1" stop-color="#685743"/></radialGradient></defs>
+<g transform="translate(174 240) rotate(24)" stroke="url(#gold)" stroke-width="14"><path d="M0 -185L.1 -234" stroke-width="38"/><circle cy="-266" r="37" fill="none"/><circle r="185" fill="url(#gold)"/><circle r="167" fill="url(#dial)"/><circle r="143" fill="none" stroke="#231f24" stroke-dasharray="1.4 13.57" stroke-width="11"/><g id="rim" stroke="none" font-size="26" text-anchor="middle" fill="#231f24"></g><path id="hr" d="M0 23V-84" stroke="#231f24" stroke-width="9"/><path id="mn" d="M0 30V-124" stroke="#231f24" stroke-width="5"/><circle r="7" stroke-width="4"/></g>
+<g transform="translate(1095 225) rotate(-32)" fill="none" stroke="url(#gold)"><circle r="81" stroke-width="22"/><path d="M0 83L.1 407" stroke-width="33"/><path d="M0 325L72 325.1M0 372L97 372.1M0 402L69 402.1" stroke-width="23"/></g>
+<g transform="translate(1043 655) rotate(18)"><ellipse rx="99" ry="77" stroke="url(#gold)" stroke-width="23" fill="none"/><path d="M0 -79Q-176 -59 -120 64" stroke="#ece7dc" stroke-width="2" fill="none"/><path d="M-120 42L-82 78V218H-158V78Z" fill="#b5a387"/><circle cy="68" cx="-120" r="9" fill="#231f24"/><text x="-120" y="150" font-size="32" text-anchor="middle" fill="#231f24">04</text></g></svg>
+<main><article>
+*** OPEN ALL NIGHT ***
+<h1>SECOND HAND<br>PAWN CO.</h1>
+Window 04 · <time></time>
+<section>
+<div>STOCK <span>VALUE / SEC</span></div>
+<div>Whole hours <span></span></div>
+<div>Loose minutes <span></span></div>
+<div>Odds &amp; ends <span></span></div>
+</section>
+<p>SECONDS LEFT IN TRADE</p><output></output>
+<em>UNREDEEMED</em>
+<p>Hold until midnight.<br>No extensions, even for you.</p>
+<footer></footer><small>LOT <b></b> • ONE USED DAY</small>
+</article></main>
+<script>
+let cells=document.querySelectorAll('span')
+if(innerWidth<620)document.querySelector("svg").setAttribute("preserveAspectRatio","xMidYMid meet")
+;["XII","I","II","III","IV","V","VI","VII","VIII","IX","X","XI"].forEach((n,i)=>document.querySelector("#rim").innerHTML+='<text transform="rotate('+i*30+')" y="-112">'+n+'</text>')
+function till(){
+let today=new Date(),end=new Date(today)
+document.querySelector("#hr").setAttribute("transform","rotate("+(today.getHours()*30+today.getMinutes()*.5)+")");document.querySelector("#mn").setAttribute("transform","rotate("+today.getMinutes()*6+")")
+end.setHours(24,0,0,0)
+let total=Math.ceil((end-today)/1000)
+cells[1].textContent=3600*Math.floor(total/3600)
+cells[2].textContent=60*Math.floor(total%3600/60)
+cells[3].textContent=total%60
+document.querySelector('output').value=String(total).padStart(5,'0')
+document.querySelector('time').textContent=today.toTimeString().slice(0,8)
+document.querySelector('b').textContent=today.toLocaleDateString('en-GB')
+setTimeout(till,1005-today.getMilliseconds())}
+till()
+</script></html>

@@ -1,0 +1,16 @@
+TITLE
+Wobbleware
+
+PROMPT
+Turn a diner place setting into a rubber percussion instrument. Use candy pink checks #f4aeda, electric cobalt #003dae and acid yellow #faff84. Spin down a fluted plate with a smiling yolk, put a fork on the left, a bright striped bowl and spoon on the right. Slash a slanted heavy diner name above it. Label each implement with its sound. Hits bend pitch and squash, and the fork permanently switches the bowl’s tuning until struck again.
+
+DESCRIPTION
+An all-day breakfast counter offers a tune with every order.
+
+VISUAL TECHNIQUES
+Concentric conic enamel
+Asymmetric CSS objects
+Envelope synthesis
+
+INTERACTION MODEL
+Sound begins only when a labelled dish is played.

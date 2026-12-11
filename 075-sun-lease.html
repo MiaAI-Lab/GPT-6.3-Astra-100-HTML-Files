@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Sun Lease</title>
+<style>
+body{margin:0;background:#f5cb87;color:#5a321e;font:700 clamp(13px,1.5vmin,22px) monospace}
+canvas{display:block;width:100%;height:100svh}
+section{position:fixed;top:4%;left:4%;padding:.7em;border:2px solid;background:#f5cb87}
+h1{margin:0;font:1000 4vmin Arial;letter-spacing:-.03em}
+footer{position:fixed;bottom:5%;right:5%;background:#f5cb87;border:5px double #c62117;padding:.6em;text-align:center}
+time{display:block;font-size:max(24px,5vmin);color:#ad1d13}
+</style>
+<canvas></canvas><section><h1>SUN LEASE</h1>Parcel 07 · Nevernight<br>24-hour model / local</section><footer>SURVEY REGISTER<time></time></footer>
+<script>
+let map=document.querySelector('canvas'),c=map.getContext('2d'),paper=document.createElement('canvas'),w,h,r,d,quiet=matchMedia('(prefers-reduced-motion)').matches
+function survey(){
+w=innerWidth;h=innerHeight;r=Math.min(w,h);d=Math.min(devicePixelRatio,2)
+paper.width=map.width=w*d;paper.height=map.height=h*d
+let b=paper.getContext('2d');b.scale(d,d)
+b.fillStyle='#f5cb87';b.fillRect(0,0,w,h)
+for(let i=0;i<81000;i++){b.fillStyle=i%2?'#5a321e27':'#fffbd04a';b.fillRect(Math.random()*w,Math.random()*h,1.4,1.4)}
+b.strokeStyle='#5a321e4f';b.lineWidth=.8
+for(let j=-4;j<52;j++){b.beginPath();for(let x=0;x<w;x+=4)b.lineTo(x,h*(j/40+.083*Math.sin(x*.008+j*.09)+.038*Math.cos(x*.019-j*.17)));b.stroke()}
+let s=r*.097
+b.fillStyle='#5a321e';b.font='12px monospace'
+for(let x=5;x<w;x+=s){b.fillRect(x,0,.6,h);b.fillText(Math.round(x/s)+41,x+4,h-12)}
+for(let y=3;y<h;y+=s){b.fillRect(0,y,w,.6);b.fillText('N'+Math.round(y/s),9,y+15)}
+b.strokeStyle='#c62117';b.lineWidth=2;b.setLineDash([12,6])
+b.beginPath();b.moveTo(w*.03,h*.2);b.lineTo(w*.68,h*.09);b.lineTo(w*.86,h*.56);b.lineTo(w*.77,h);b.moveTo(0,h*.88);b.lineTo(w*.86,h*.56);b.stroke()
+c.setTransform(d,0,0,d,w*d*.5,h*d*.54)}
+survey();onresize=survey
+function dial(){
+let now=new Date(),angle=(now.getHours()+now.getMinutes()/60+now.getSeconds()/3600)*Math.PI/12-Math.PI/2
+document.querySelector('time').textContent=now.toTimeString().slice(0,8)
+c.drawImage(paper,-w/2,-h*.54,w,h)
+c.font='bold '+Math.max(12,r*.026)+'px monospace';c.textAlign='center'
+for(let i=0;i<96;i++){
+let a=i*Math.PI/48-Math.PI/2,u=Math.cos(a),v=Math.sin(a)*.78
+if(!quiet&&performance.now()<i*11)continue
+c.fillStyle='#5a321e';c.beginPath();c.arc(u*r*.416,v*r*.416,i%4?1.3:3.1,0,7);c.fill()
+if(i%4==0){c.fillStyle="#f5cb87";c.fillRect(u*r*.46-12,v*r*.46-10,24,20);c.fillStyle="#5a321e";c.fillText(String(i/4).padStart(2,'0'),u*r*.46,v*r*.46+5)}}
+function face(fill,...points){c.fillStyle=fill;c.beginPath();for(let i=0;i<points.length;i+=2)c.lineTo(points[i]*r,points[i+1]*r);c.fill()}
+let x=Math.cos(angle)*.42,y=Math.sin(angle)*.33
+face('#5a321ebc',-.068,0,0,.04,.068,0,x,y)
+c.fillStyle='#c62117';c.beginPath();c.arc(x*r,y*r,r*.012,0,7);c.fill()
+face('#5a321e',-.069,0,0,.041,.069,0,0,-.041)
+face('#fff0b4',-.063,0,0,.037,0,-.23,-.039,-.25)
+face('#ae5421',0,.037,.063,0,.039,-.25,0,-.23)
+face('#c62117',-.039,-.25,0,-.31,.039,-.25,0,-.23)
+setTimeout(dial,performance.now()<1200?40:500)}
+dial()
+</script></html>

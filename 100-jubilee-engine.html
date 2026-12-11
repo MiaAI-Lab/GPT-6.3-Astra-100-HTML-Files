@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jubilee Engine</title>
+<style>
+body{margin:0;min-height:100svh;background:#ffbe19;display:grid;align-content:center;justify-items:center;color:#162373}
+svg{display:block;width:min(100%,135vh);overflow:hidden}
+#rays{transform-origin:500px 395px;animation:open 1s cubic-bezier(.27,1.59,.51,1)}
+button{cursor:pointer;border:.15em solid #162373;color:#162373;background:#ffefba;box-shadow:.16em .2em #162373;font:900 clamp(17px,2vw,35px) Arial,sans-serif;padding:.5em .8em;margin:.9em auto}
+button:is(:hover,:focus-visible){background:#cf174a;color:#ffefba}
+@keyframes open{from{transform:rotate(-40deg) scale(.03)}}
+@media(max-aspect-ratio:1){svg{height:68vh;width:100vw}body{overflow-x:hidden}}
+@media(prefers-reduced-motion:reduce){#rays{animation:none}}
+</style>
+<svg viewBox="0 0 1000 630" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern id="stripe" width="23" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><rect width="23" height="26" fill="#cf174a"/><rect width="8" height="26" fill="#ffefba"/></pattern>
+<path id="banner" d="M160 224Q500 -40 840 224"/>
+<g id="wheel" fill="#ffefba" stroke="#162373" stroke-width="6"><circle r="24"/><path d="M0-23V23M-23 0H23"/><circle r="6" fill="#cf174a"/></g>
+<g id="bird" stroke="#162373" stroke-width="5" stroke-linejoin="round">
+<path fill="#162373" d="M-28 4Q-70-189-150-90Q-106-97-100-61Q-166-85-163 10Q-139-46-89-15Q-155 6-120 73Q-112 16-38 35Z"/>
+<path d="M-52 1Q-81-107-119-95M-67 0Q-108-60-137-30M-74 10Q-113 19-117 43" fill="none" stroke="#ffbe19" stroke-width="8"/>
+<path d="M40-106Q21-168 54-141Q70-187 80-143Q121-162 98-107" fill="#cf174a"/>
+<path d="M92-101L149-76L87-58Z" fill="#ffbe19"/>
+<path d="M-100-12Q10 3 28-92A39 39 0 0 1 108-85Q82-69 84-12C78 88-69 89-100-12" fill="#ffefba"/>
+<path d="M74-60C67-38 109-10 107-54L96-74" fill="#cf174a"/>
+<circle cx="77" cy="-96" r="11"/><circle cx="80" cy="-99" r="4" fill="white" stroke="none"/>
+<path d="M-89-24Q24-58 33-7Q33 70-89-24" fill="url(#stripe)"/>
+<circle r="11" fill="#ffbe19"/>
+</g></defs>
+<circle cx="500" cy="395" r="326" fill="#ffefba"/><g id="rays"></g>
+<path d="M110 560V385C110-69 890-69 890 385V560" fill="none" stroke="#162373" stroke-width="92"/>
+<path d="M110 560V385C110-69 890-69 890 385V560" fill="none" stroke="#ffbe19" stroke-width="36" stroke-dasharray="4 24"/>
+<use href="#banner" stroke="#cf174a" stroke-width="115" stroke-linecap="round" fill="none"/>
+<text fill="#ffefba" font-family="Georgia,serif" font-weight="bold" font-size="66" text-anchor="middle"><textPath href="#banner" startOffset="50%">JUBILEE</textPath></text>
+<g id="march"></g><path d="M0 590H1000" stroke="#162373" stroke-width="77"/><path d="M0 570L1000 570" stroke="#ffbe19" stroke-width="14" stroke-dasharray="26 10"/>
+<g id="paper"></g></svg>
+<button>↻ &nbsp; Crank the parade</button>
+<script>
+let ray=document.querySelector('#rays'),stage=document.querySelector('#march'),paper=document.querySelector('#paper'),crank=document.querySelector('button'),still=matchMedia('(prefers-reduced-motion:reduce)').matches
+for(let k=0;k<26;k++)ray.insertAdjacentHTML('beforeend','<path fill="#ffbe19" transform="rotate('+k*360/26+' 500 395)" d="M500 395 481 66 527 66Z"/>')
+for(let k=0;k<60;k++)paper.insertAdjacentHTML('beforeend','<rect width="8" height="15" fill="'+['#cf174a','#162373','#ffefba'][k%3]+'"/>')
+for(let k=0;k<4;k++)stage.insertAdjacentHTML('beforeend','<g><path fill="none" stroke="#162373" stroke-width="12"/><use href="#wheel" x="-48"/><use href="#wheel" x="48"/><use href="#bird"/></g>')
+let step=0,band,song,phase=0
+function march(){
+let t=phase
+Array.from(stage.children).forEach((r,k)=>{
+let x=(k*354+150+t*26+170)%1416-170,a=Math.sin(t*2+k)
+r.setAttribute('transform','translate('+x+' 529)')
+r.children[0].setAttribute('d','M-48 0L'+(a*28-55)+' -43L-30 -92M48 0L'+(55-a*28)+' -39L30 -92')
+r.lastChild.setAttribute('transform','translate(0 '+(-118+a*11)+') rotate('+a*8+')')
+for(let j=1;j<=2;j++)r.children[j].setAttribute('transform','rotate('+t*62+' '+(j==1?-48:48)+' 0)')})
+Array.from(paper.children).forEach((r,n)=>r.setAttribute('transform','translate('+((n*173+Math.sin(n+t)*43)%1000)+' '+((n*213+t*83)%640)+') rotate('+(n*37+t*90)+')'))
+}
+function fit(){document.querySelector('svg').setAttribute('viewBox',innerWidth/innerHeight<.82?'198 0 604 630':'0 0 1000 630')}
+onresize=fit;fit();march()
+function horn(){
+let note=[0,4,7,12,7,4,0,0,5,9,12,14,11,7,4,2][step%16],now=band.currentTime
+for(let n of [note,note-12,step%8<4?0:-5]){
+let osc=band.createOscillator(),vol=band.createGain(),eq=band.createBiquadFilter()
+osc.type='sawtooth';osc.frequency.value=261.626*2**(n/12);eq.frequency.setValueAtTime(3700,now);eq.frequency.exponentialRampToValueAtTime(580,now+.18)
+vol.gain.value=.0001;vol.gain.exponentialRampToValueAtTime(.058,now+.024);vol.gain.exponentialRampToValueAtTime(.0001,now+.21)
+osc.connect(eq).connect(vol).connect(band.destination);osc.start();osc.stop(now+.22)}step++}
+let prev=0
+function parade(t){if(!song)return;phase+=Math.min(.06,(t-prev)/1000)*(still?.2:3);prev=t;march();requestAnimationFrame(parade)}
+crank.onclick=()=>{if(song){clearInterval(song);song=0;crank.textContent='↻ Crank the parade'}else{band??=new AudioContext();band.resume();horn();song=setInterval(horn,230);crank.textContent='Ⅱ Rest the band';prev=performance.now();requestAnimationFrame(parade)}}
+</script></html>

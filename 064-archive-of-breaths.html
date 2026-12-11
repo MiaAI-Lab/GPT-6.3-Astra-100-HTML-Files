@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Archive of Breaths</title>
+<style>
+body{margin:0;background:radial-gradient(ellipse at top,#665761,#37313a 60%,#201c23);color:#d5cee5;font:16px 'Courier New',monospace;min-height:100svh;display:grid;align-content:center}
+header{margin:0 5% 8vh;border-left:6px solid #efa9a5;padding-left:1em}
+h1{font:normal 6vmin 'Courier New',monospace;letter-spacing:-.08em;margin:0}
+main{display:grid;grid-template-columns:repeat(4,1fr);margin:0 4%}
+button{font:inherit;color:inherit;position:relative;background:none;border:0;border-bottom:1vh ridge #897780;box-shadow:0 2em 2em -2em black;cursor:pointer;height:53vh}
+b{position:absolute;bottom:0;left:10%;width:80%;height:69%;border-radius:44% 44% 20% 20%;background:linear-gradient(90deg,#fff2,#0003 4%,#fff6 9%,transparent 16% 73%,#fff1 80%,#fff5 89%,#0005 95%,#fff4),radial-gradient(at bottom,var(--h),transparent 67%);box-shadow:inset 0 -2vmin 2vmin #201c23, inset 0 1px 1vmin #fff9,0 0 4vmin #0006}
+button:nth-child(2) b{border-radius:16%;width:62%;left:19%;height:78%}
+button:nth-child(3) b{border-radius:50% 50% 45% 45%;height:57%}
+button:nth-child(4) b{border-radius:55% 55% 7% 7%;height:75%;width:72%;left:14%}
+b:before{content:"";position:absolute;inset:-24% 35% 96%;background:linear-gradient(90deg,#fff3,#fff8 15%,transparent 22% 77%,#fff5),repeating-linear-gradient(9deg,#79533e 0 2px,#986c52 3px 5px) top/100% 50% no-repeat;box-shadow:inset 0 0 1vmin #fff7;border-radius:10%}
+i{position:absolute;inset:0;filter:blur(7px);background:radial-gradient(ellipse at 50% 60%,var(--h),transparent 47%),radial-gradient(ellipse at 61% 26%,var(--h),transparent 19%);animation:cloud 2s ease-in both}
+@keyframes cloud{from{opacity:0;scale:.1 1.4}}
+span{position:absolute;inset:40% 7% auto;background:#ece1cf;color:#37313a;padding:1em 0;font-size:clamp(12px,1.5vw,20px);transition:opacity .35s}
+em{position:absolute;inset:29% 8% auto;opacity:0;font:italic max(18px,3vmin) Georgia;color:#231626;filter:blur(12px);transition:all .85s cubic-bezier(.13,.89,.29,1)}
+button:is(:hover,:focus,:active) em{opacity:1;filter:none;background:var(--h);border-radius:25%;padding:.24em;text-shadow:0 0 .4em white}
+button:is(:hover,:focus,:active) span{opacity:0}
+@media(max-width:760px){main{grid-template-columns:1fr 1fr;row-gap:2vh}button{height:35vh}header{margin-bottom:3vh}}
+@media(prefers-reduced-motion){i,em,span{transition:none;animation:none}}
+</style>
+<header><h1>Archive of Breaths</h1>Extinct winds · Touch to transcribe</header><main></main>
+<script>
+for(let [place,date,last,color] of [['Marsh VIII','18.III.87','Tell the reeds I tried.','#efa9a5'],['Salt basin','09.VI.94','I taste the ships.','#d5cee5'],['Hush Pass','16.I.99','Snow has no echo.','#ffceaf'],['Little Ness','01.II.02','Open a window.','#c1b4d1']]){
+let jar=document.createElement('button')
+jar.style.setProperty('--h',color)
+jar.innerHTML='<b><i></i><span>'+place+'<br>'+date+'</span><em>'+last+'</em></b>'
+jar.firstChild.firstChild.style.animationDelay=document.querySelectorAll('button').length*.14+'s'
+document.querySelector('main').append(jar)
+jar.onclick=()=>jar.focus()}
+</script></html>

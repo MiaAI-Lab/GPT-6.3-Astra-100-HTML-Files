@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang=en><meta charset="utf-8"><title>Wrong Way Atlas</title><meta name=viewport content="width=device-width,initial-scale=1">
+<style>
+body{margin:0;background:#9dbb93;color:#253932}
+canvas{display:block;width:100%;height:100svh;cursor:crosshair;box-sizing:border-box;outline:5px double #fcefbb;outline-offset:-15px}
+canvas:focus-visible{outline-color:#253932}
+aside{position:absolute;left:6%;bottom:7%;background:#fcefbb;padding:14px 20px;transform:rotate(-6deg);border:5px double;box-shadow:5px 5px #25393255;pointer-events:none;font:italic 17px Georgia}
+h1{font:italic 900 clamp(23px,3vw,52px)/1 Arial;margin:0;letter-spacing:-.06em}
+b{display:block;border-top:1px solid;margin:8px 0;font:600 12px system-ui;letter-spacing:.12em}
+</style>
+<canvas tabindex=0 aria-label="Site a car park"></canvas><aside><h1>Wrong Way Atlas</h1><b>LOWER FEN COMMISSION</b>Tap land to pave • <span></span> stalls</aside>
+<script>
+let C=document.querySelector('canvas'),p=C.getContext('2d'),lots=[[.17,.21],[.52,.34],[.72,.62]],w,h,r;
+function map(f=1){
+let seed=3,R=()=>((seed=seed*16807%2147483647)/2147483647),ink='#253932',cream='#fcefbb'
+p.fillStyle='#9dbb93';p.fillRect(0,0,w,h)
+function stroke(c,d){p.strokeStyle=c;p.lineWidth=d;p.stroke()}
+for(let i=0;i<95;i++){
+let x=w*R(),y=h*R();p.beginPath()
+for(let j=0;j<40;j++){let t=j*.15708,k=55+14*Math.cos(t*3+i);p.lineTo(x+1.5*k*Math.cos(t),y+k*Math.sin(t))}
+p.closePath();p.fillStyle=i%2?'#fcefbb32':'#487b5e23';p.fill();stroke('#2539324a',.6)
+}
+for(let j=0;j<150;j++){
+let x=R()*w,y=R()*h;p.beginPath()
+for(let i=0;i<24;i++){let a=x+R()*60,b=y+R()*30;p.moveTo(a,b);p.lineTo(a+2,b-4);p.lineTo(a+4,b)}
+stroke('#2b574583',.9)}
+p.beginPath();for(let i=-10;i<h+10;i+=3)p.lineTo(w*(.48+.18*Math.cos(i*.011)+.05*Math.sin(i*.037)),i)
+stroke(cream,37);stroke('#5b9caa',32);stroke('#c7e1d6',25)
+p.beginPath();for(let i=0;i<w;i+=105){p.moveTo(i,0);p.lineTo(i+f*84,h*f)}for(let y=0;y<h;y+=86){p.moveTo(0,y);p.lineTo(w*f,y-76*f)}
+p.setLineDash([5,4]);stroke(ink,1);p.setLineDash([])
+p.fillStyle=ink;p.font='italic 22px Georgia';p.fillText('Stiltwater',w*.53,h*.13)
+lots.forEach(([u,v],i)=>{
+if(!i)return
+let dist=Infinity,X,Y;for(let j=0;j<i;j++){let [a,b]=lots[j],d=Math.hypot((a-u)*w,(b-v)*h);if(d<dist){dist=d;X=a*w;Y=b*h}}
+p.beginPath();p.moveTo(X,Y);p.lineTo((X+u*w)/2,Y);p.lineTo(u*w,v*h);stroke(cream,11);stroke('#ee5f35',6)})
+lots.forEach(([u,v],i)=>{p.save();p.translate(u*w,v*h);p.rotate(-.18);p.fillStyle=cream;p.fillRect(-34,-24,68,48);p.fillStyle=ink;p.fillRect(-32,-22,64,44);p.fillStyle=cream;for(let j=-31;j<=31;j+=6){p.fillRect(j,-22,1,13);p.fillRect(j,9,1,13)}
+p.font='bold italic 13px Arial';p.textAlign='center';p.fillText('P–'+(i+1),0,4);p.restore()})
+document.querySelector('span').textContent=20*lots.length}
+onresize=()=>{r=Math.min(2,devicePixelRatio);w=C.clientWidth;h=C.clientHeight;C.width=w*r;C.height=h*r;p.scale(r,r);map()};onresize()
+C.onclick=e=>{lots.push([Math.max(40,Math.min(w-40,e.clientX))/w,Math.max(36,Math.min(h-36,e.clientY))/h]);map()}
+C.onkeydown=e=>{if(e.key=='Enter'){lots.push([.1+Math.random()*.8,.1+Math.random()*.6]);map()}}
+if(!matchMedia('(prefers-reduced-motion)').matches){let start=performance.now();requestAnimationFrame(function ink(t){let f=Math.min(1,(t-start)/820);map(f);if(f<1)requestAnimationFrame(ink)})}
+</script></html>

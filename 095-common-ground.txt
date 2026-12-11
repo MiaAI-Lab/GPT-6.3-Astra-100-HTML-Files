@@ -1,0 +1,14 @@
+TITLE
+Common Ground
+
+PROMPT
+Make an asymmetrical land registry of orchid #d3b3ff lots with purple #432a94 survey lines and acid #fffd78 reserved paths. Pin a distinct deed number into each irregular parcel, striped or dotted by use. Stiffen the geometry on arrival as if every corner had a spring. Every tap drives in a new public right of way. Make surrounding lots recoil and shrink under pressure, growing a dense cadastral patchwork. Keep the land office's language curt. Offer a return to the original survey.
+
+DESCRIPTION
+A map of ownership that objects to each new claim.
+
+VISUAL TECHNIQUES
+Clipped DOM parcels, half-plane intersections, spring repulsion, registration pins.
+
+INTERACTION MODEL
+Tap the map to add a parcel, or use Enter on it. Reset with the survey control.

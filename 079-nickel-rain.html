@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nickel Rain</title><style>
+body{margin:auto;background:repeating-linear-gradient(120deg,#28302e,#172420 5px,#121f1b 6px);display:grid;place-content:center;height:100svh;font:900 min(.8vh,.85vw) system-ui;color:#8bfbb1}
+main{width:100em;height:100em;border-radius:100%;padding:5em;background:repeating-conic-gradient(#fff5 0deg 1deg,#151918 1deg 3deg),#28302e;box-shadow:0 3em 6em black}
+section{height:100%;position:relative;border-radius:50%;overflow:hidden;background:radial-gradient(#344940,#101613 76%);box-shadow:0 0 0 2em #727870,inset 0 0 6em black}
+output{position:absolute;top:6%;left:35%;width:30%;font:700 7em monospace;text-align:center;background:#101915;border:2px inset #c5d5c6;text-shadow:0 0 .4em}
+b,i{position:absolute;border-radius:100%;left:0;top:0;width:4em;height:4em;background:radial-gradient(at 30% 24%,white,#8bfbb1 30%,#294335 68%);box-shadow:.4em 1em .8em #000a}
+i{display:grid;place-items:center;font:bold 4.5em Georgia,serif;width:1.8em;height:1.8em;background:linear-gradient(125deg,#995411,#ffe79e,#e6ae55,#955215);color:#70460d;outline:.08em dotted;outline-offset:-.2em;border:.04em solid #ffdd9d;box-shadow:.05em .09em #854808}
+button{display:block;margin:1em auto 0;font:inherit;font-size:4em;letter-spacing:.16em;border:.14em outset #e6ae55;background:linear-gradient(#ffe6aa,#e6ae55);padding:.55em 1em;cursor:grab;color:#28302e}
+button:hover,button:focus-visible{filter:brightness(1.24)}button:active{transform:rotate(3deg)}
+small{position:absolute;top:84%;width:100%;text-align:center;font-size:3em;letter-spacing:.22em;border-bottom:1em solid #0b100d;padding-bottom:1em}
+</style><main><section><output>0000¢</output><small>NICKEL RAIN</small></section></main><button>↻ WIND MINT</button><script>
+let box=document.querySelector('section'),pins=[],coins=[],paid=0,calm=matchMedia('(prefers-reduced-motion:reduce)').matches
+for(let y=24,row=0;y<=76;y+=13,row++)for(let x=50-42+(row%2)*7;x<=92;x+=14)if(Math.hypot(x-50,y-50)<44){
+pins.push([x,y]);let peg=document.createElement('b');box.append(peg);peg.style.translate=(x-2)+'em '+(y-2)+'em'}
+function wind(n){
+while(n--&&coins.length<48){let el=document.createElement('i');el.textContent='5';box.append(el);coins.push({el,x:35+30*Math.random(),y:17-n*7,u:Math.random()*32-16,v:2})}}
+document.querySelector('button').onclick=()=>wind(calm?1:9)
+if(!calm)wind(4)
+let last=0
+function frame(t){
+let dt=Math.min(.021,(t-last)*.001)*(calm?.6:1);last=t
+coins=coins.filter(a=>{
+a.v+=105*dt;a.y+=a.v*dt;a.x+=a.u*dt
+for(let [x,y]of pins){let dx=a.x-x,dy=a.y-y,r=Math.hypot(dx,dy)||.001
+if(r<6){dx/=r;dy/=r;let k=Math.min(0,a.u*dx+a.v*dy)*1.61;a.x=x+6*dx;a.y=y+6*dy;a.u-=k*dx;a.v-=k*dy;a.u+=.05}}
+let rim=Math.sqrt(Math.max(0,46**2-(Math.max(18,a.y)-50)**2))
+if(a.y<90&&Math.abs(a.x-50)>rim){let m=Math.sign(a.x-50);a.x=50+m*rim;a.u=-m*Math.abs(a.u)*.7}
+a.el.style.transform='translate('+(a.x/4.5-.94)+'em,'+(a.y/4.5-.94)+'em) rotate('+a.x*7+'deg)'
+if(a.y>98){a.el.remove();document.querySelector('output').value=String(paid+=5).padStart(4,'0')+'¢';return false}return true})
+requestAnimationFrame(frame)}
+frame(0)
+</script></html>

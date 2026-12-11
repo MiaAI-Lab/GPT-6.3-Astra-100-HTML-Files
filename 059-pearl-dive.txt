@@ -1,0 +1,16 @@
+TITLE
+Pearl Dive
+
+PROMPT
+Open a scalloped violet clam #302065 under rippling water with hot pink #fc68ac ribs. Float a pearly #cfedff orb back and forth above its mouth. Challenge players to time a bubble launch from the hinge. Model buoyant acceleration, capture and a gentle rise to the surface. Put a round digital tally beside the release control. Use breezy carnival copy.
+
+DESCRIPTION
+A shellfish midway tests timing in the depths.
+
+VISUAL TECHNIQUES
+Fluted gradient shell
+DOM capture physics
+Iridescent sphere shading
+
+INTERACTION MODEL
+Space or the release key sends one bubble upward. A pearl scores upon surfacing.

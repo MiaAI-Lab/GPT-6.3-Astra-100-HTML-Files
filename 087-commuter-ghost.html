@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Commuter Ghost</title>
+<style>
+body{margin:0;background:#132019;color:#b7f24e;font:600 min(1.7vw,2.45vh) monospace}
+header{display:flex;justify-content:space-between;align-items:center;background:#b7f24e;color:#132019;padding:1em 4vw;letter-spacing:.06em}
+strong{font-size:1.7em;letter-spacing:-.06em}
+article{display:grid;grid-template-columns:14% 50% 31% 5%;align-items:center;margin:auto 3vw;padding:1.6vh 0;border-bottom:1px solid #628654}
+article:first-of-type{padding-block:3vh;background:#050f09;margin:0;padding-inline:3vw}
+time{color:#ff824b;font-size:1.9em}
+span{display:flex;gap:.09em;margin-right:1.3em;perspective:15em}
+b{font:bold 1.86em/1.35 Arial,sans-serif;text-align:center;background:linear-gradient(#243729,#1c2c22 48%,#070c09 49% 52%,#324238 53%,#1a2b1f);box-shadow:0 .08em .03em #050907;flex:1;min-width:0;border-radius:.08em;animation:flip .54s cubic-bezier(.34,.28,.27,1) backwards}
+@keyframes flip{from{transform:rotateX(266deg);color:#0f1e14}55%{transform:rotateX(-30deg)}}
+i{font:400 1em/1.3 system-ui;padding-right:1.7em;color:#d6e4da}
+em{text-align:center;background:#ff824b;color:#132019;font-style:normal;padding:.18em}
+footer{font-size:max(12px,.77em);letter-spacing:.18em;padding:1.4em 3vw}
+@media(max-aspect-ratio:1){body{font-size:3.15vw}article{grid-template-columns:21% 70% 9%;row-gap:.52em}i{grid-row:2;grid-column:2/-1;font-size:1.06em}time,b{font-size:1.45em}header{letter-spacing:0}}
+@media(prefers-reduced-motion:reduce){b{animation:none}}
+</style>
+<header><strong>↗ Departures</strong> Lost persons line</header><main></main><footer>PLATFORMS A–H &nbsp; • &nbsp; LOCAL TIME</footer>
+<script>
+let manifest=['LAST PORCH|I left a light burning for myself.','NINE TREES|By morning I had roots.','BACK ROOM|She was still at the piano.','SALT VALE|The sea followed me home.','OLD MOUTH|I remembered my first word.','OTHER END|My shadow caught an earlier train.','CUT BANK|Father waited there in his best coat.','HALF MILE|I came to collect my missing years.','BLACK FEN|We heard the house breathing.','QUIET PARK|No one moves on the swings.','THE BEFORE|My sister is seven again.']
+let prev=-1
+function board(){
+let minute=Math.floor(Date.now()/60000);if(minute===prev)return;prev=minute
+let rows=''
+for(let j=0;j<8;j++){
+let [name,memory]=manifest[(minute+j)%manifest.length].split('|'),dt=new Date((minute+j)*60000)
+rows+='<article><time>'+dt.toTimeString().slice(0,5)+'</time><span>'+Array.from(name.padEnd(10), (v,i)=>'<b style="animation-delay:'+(j*38+i*19)+'ms">'+v+'</b>').join('')+'</span><i>'+memory+'</i><em>'+'ABCDEFGH'[(minute+j)%8]+'</em></article>'}
+document.querySelector('main').innerHTML=rows}
+board();setInterval(board,1000)
+</script></html>

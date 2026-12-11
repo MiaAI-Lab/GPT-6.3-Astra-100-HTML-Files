@@ -1,0 +1,14 @@
+TITLE
+Pigeon Semaphore
+
+PROMPT
+Turn a city wire into a telegraph strip on #c5daf8 cloud blue. Ink #27313c telegram caps, #a3244e cachets, offset roof chimneys and a flock of expressive birds. Tighten the wire on load. Each typed letter recruits a pigeon and positions its two wings in a distinctive alphabet code. Allow long messages to travel horizontally. Give the service an absurdly formal name and seed the wire with a warning.
+
+DESCRIPTION
+A rooftop language makes solemn messengers of ridiculous birds.
+
+VISUAL TECHNIQUES
+CSS-built plumage, articulated wing azimuths, scrolling overflow.
+
+INTERACTION MODEL
+Type a telegram and slide along the bird wire to inspect it.

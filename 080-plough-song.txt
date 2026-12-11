@@ -1,0 +1,14 @@
+TITLE
+Plough Song
+
+PROMPT
+Turn contour farming into an open-air canon. Flood a broad landscape with #ffd975 sun, cut tiers of #793144 plum and #43815c green, then ink parallel furrows in one sweep. Draw hundreds of fine stalks along the contours and a low farmhouse. Hang a massive rustic italic title in the upper sky with widely tracked plot letters. Give a clear invitation to conduct. On play, a crest of bright singing grain should ripple across four terraces in echo, to plucked pentatonic counterpoint. Stop on request.
+
+DESCRIPTION
+A field score in four parts for the long walk home after harvest.
+
+VISUAL TECHNIQUES
+Contour paths, procedural stalks, exponential audio envelopes.
+
+INTERACTION MODEL
+Start or rest all four entries of the round with the sky control.

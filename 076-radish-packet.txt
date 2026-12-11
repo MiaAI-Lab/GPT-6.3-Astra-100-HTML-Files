@@ -1,0 +1,14 @@
+TITLE
+Lenticular Harvest
+
+PROMPT
+Sell the 04 Lantern radish with a single oversized waxy envelope standing up from a skew on pea #d6e441. Use forest #17362e, orange #ff7041 and bone. Print a sliced numeral over a narrow heavy crop name, crimp both ends, perforate the hanging hole and shade the packet edge. Make a big circular seed portrait with fleshy veined leaves. Hover, focus or touch should scan the leaves away in fine shutters revealing the orange swollen underground root with thread tip. Write as a practical kitchen gardener.
+
+DESCRIPTION
+An imaginary seed merchant prints a changing lesson about the harvest underfoot.
+
+VISUAL TECHNIQUES
+Gradient veins, masking stripes, paper folds, cast shadow.
+
+INTERACTION MODEL
+Hold, hover or focus the packet to inspect the root. Leave or blur for the leaves.

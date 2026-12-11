@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang=en><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1"><title>Brine Cathedral</title>
+<style>
+body{margin:0;background:repeating-radial-gradient(circle,#ff956908 0 1px,transparent 2px 14px),radial-gradient(circle,#622931,#211627 55%);height:100svh;display:grid;place-items:center;color:#fff2ca}
+svg{width:min(99vw,99svh);overflow:visible}text{font:24px Georgia,serif;letter-spacing:9px;fill:currentColor}
+g[role]{cursor:pointer;animation:kindle 1.8s ease-out backwards;transform-origin:0 0;outline:none}
+g[role]:is(:hover,:focus-visible,.lit){filter:drop-shadow(0 0 9px coral) brightness(1.8);stroke:white}
+@keyframes kindle{from{opacity:.3;filter:brightness(2)}}
+@media(prefers-reduced-motion:reduce){g[role]{animation:none}}
+</style>
+<svg viewBox="-380 -380 760 760"><defs><path id="top" d="M-335 0A335 335 0 0 1 335 0"/><path id="low" d="M-354 0A354 354 0 0 0 354 0"/></defs>
+<text text-anchor="middle"><textPath href="#top" startOffset="50%">✧ BRINE CATHEDRAL ✧</textPath><textPath href="#low" startOffset="50%" style="letter-spacing:3px">Touch the salt to sing</textPath></text>
+<g stroke="#ff9569" fill="none" id="ring"></g>
+<circle r="56" fill="#211627" stroke="#fff2ca"/><path d="M0 -45 6 -6 26 0 6 6 0 45 -6 6 -26 0 -6 -6Z" fill="#fff2ca"/></svg>
+<script>
+let ac
+for(let r of [65,71,128,202,248,300,305,322])ring.innerHTML+='<circle r="'+r+'"/>'
+for(let i=0;i<24;i++)ring.innerHTML+=`<g role="button" tabindex="0" aria-label="Play ${i+1}" transform="rotate(${15*i})" style="animation-delay:${i%2*.4}s"><circle cy="-314" r="4" fill="#fff2ca"/><path d="M0 -64L-25 -197 0 -${i%2?248:298} 25 -197Z" fill="#ff95694d"/><path d="M0 -64L0 -199 -25 -197 0 -${i%2?248:298}Z" fill="#ff9569"/><path d="M0 -100L13 -190 0 -228 -13 -190Z" fill="#fff2ca"/><path d="M0 -65L-41 -165 0 -260 41 -165Z M-25 -197L25 -197"/></g>`
+let keys=[...ring.querySelectorAll('g')]
+function sing(i){
+ ac??=new AudioContext
+ for(let j of [i,(i+7)%24]){
+ let o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime
+ o.frequency.value=130.81*2**(j/12);v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(.085,t+.04);v.gain.exponentialRampToValueAtTime(.0001,t+3)
+ o.connect(v).connect(ac.destination);o.start();o.stop(t+3);keys[j].classList.add('lit');setTimeout(()=>keys[j].classList.remove('lit'),720)
+ }}
+keys.forEach((k,i)=>k.onclick=()=>sing(i))
+onkeydown=e=>{if(e.repeat)return;if(/^[a-z]$/i.test(e.key))sing(e.key.toLowerCase().charCodeAt()-97<24?e.key.toLowerCase().charCodeAt()-97:0);else if(['Enter',' '].includes(e.key))e.target.onclick?.()}
+</script></html>

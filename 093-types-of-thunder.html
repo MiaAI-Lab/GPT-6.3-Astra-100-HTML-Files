@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Types of Thunder</title><style>
+body{background:#201b1a;margin:0;padding:4vw;color:#fff5ce;font:900 2vw/1 Arial,sans-serif;min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between}
+h1{font-size:5vw;letter-spacing:-.06em;margin:0;border-left:.55em solid #f14e33;padding-left:.25em}
+main{display:grid;grid-template-columns:repeat(8,1fr);border-bottom:1.4vw solid #f14e33}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+main button{padding:0;border-inline-start:1px solid #655147;min-width:0}
+button:hover,button:focus-visible{color:#f14e33;outline:2px solid}
+b{display:block;font:1000 15vw/.96 Arial,sans-serif;transform:scaleX(.69) scaleY(1.36);transform-origin:bottom}
+main button:first-child b{animation:hit .41s cubic-bezier(.65,.04,.88,.25)}
+button.hot{background:#f14e33;color:#201b1a}
+small{display:block;text-align:left;margin:0 0 10vw .4em;font:700 max(13px,1.2vw) monospace}
+aside{display:flex;justify-content:space-between;align-items:center}
+aside button{background:#f14e33;color:#201b1a;padding:.47em;font-size:4vw;letter-spacing:-.04em}
+aside button:hover,aside button:focus-visible{background:#fff5ce;color:#201b1a}
+@keyframes hit{from{translate:0 -30vh}84%{translate:0 2vh}}
+@media(max-aspect-ratio:1){main{grid-template-columns:repeat(4,1fr)}main button{border-block-start:3px solid #f14e33;padding-top:2vw}b{font-size:27vw}small{margin-bottom:14vw}h1{font-size:11vw}aside{font-size:4vw;gap:1em}aside button{font-size:7vw;white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){main button:first-child b{animation:none}}
+</style><h1>TYPES OF<br>THUNDER</h1><main></main><aside>Tap a mark to recast it<br>· &nbsp; leaves a rest<button>▶ RUN PRESS</button></aside>
+<script>
+let ac,clock,phrase=[1,0,3,2,1,3,4,3],glyph='·!?:*',i=0,cells=[],lever=document.querySelector('aside button'),quiet=matchMedia('(prefers-reduced-motion:reduce)').matches
+phrase.forEach((m,n)=>{let key=document.createElement('button');document.querySelector('main').append(key);cells.push(key)
+function set(){key.innerHTML='<small>0'+(1+n)+'</small><b>'+glyph[phrase[n]]+'</b>';key.setAttribute('aria-label','Beat '+(n+1)+' '+['rest','kick','snare','tick','clank'][phrase[n]])}
+set();key.onclick=()=>{phrase[n]=(phrase[n]+1)%5;set()}})
+function strike(){
+cells.forEach(x=>x.className='');let el=cells[i],m=phrase[i];i=(i+1)%8;el.className='hot'
+if(!m)return
+let at=ac.currentTime,source,out=ac.createGain(),dur=[0,.28,.17,.065,.16][m]
+if(m===2||m===3){
+let buffer=ac.createBuffer(1,Math.ceil(ac.sampleRate*dur),ac.sampleRate)
+let wave=buffer.getChannelData(0);for(let j=0;j<wave.length;j++)wave[j]=Math.random()*2-1
+source=ac.createBufferSource();source.buffer=buffer
+let filter=ac.createBiquadFilter();filter.type='highpass';filter.frequency.value=m===3?5500:1000;source.connect(filter).connect(out)}
+else{source=ac.createOscillator();source.type=m===1?'sine':'triangle';source.frequency.setValueAtTime(m===1?180:940,at);source.frequency.exponentialRampToValueAtTime(m===1?44:500,at+.105);source.connect(out)}
+out.gain.setValueAtTime(m===1?.56:.23,at);out.gain.exponentialRampToValueAtTime(.0001,at+dur);out.connect(ac.destination);source.start();source.stop(at+dur)
+if(!quiet)el.lastChild.animate([{translate:'0 -5vh'},{translate:'0 1.2vh',offset:.36},{translate:'0 0'}],{duration:183,easing:'cubic-bezier(.16,.85,.62,1)'})}
+lever.onclick=()=>{if(clock){clearInterval(clock);clock=0;cells.forEach(c=>c.className='');lever.textContent='▶ RUN PRESS';return}
+ac??=new AudioContext();ac.resume();lever.textContent='■ STOP PRESS';strike();clock=setInterval(strike,228)}
+</script></html>

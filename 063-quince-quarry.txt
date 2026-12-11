@@ -1,0 +1,16 @@
+TITLE
+Quince Quarry
+
+PROMPT
+An edible mineral study without controls. Fill the viewport with juicy cellular facets in warm apricot #ffae75, quince red #b51758 and sherbet #fff5c5. Grow sharp glinting sugar from a seed near the left edge into a molten marmalade quarry. Keep copy to a small inset confectioner's mark and a ratio on the right. The change should cycle like a slow boil.
+
+DESCRIPTION
+A macro section of preserves becomes a landscape of cut gemstones.
+
+VISUAL TECHNIQUES
+Voronoi planes
+Specular glints
+Radial phase front
+
+INTERACTION MODEL
+Observe the sugar advancing across the fruit.

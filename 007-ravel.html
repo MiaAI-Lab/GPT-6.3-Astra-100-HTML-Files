@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang=en><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1"><title>Ravel</title>
+<style>
+body{background:#acf0ce;color:#231048;margin:0;font:900 min(7vw,6vh) system-ui;display:grid;grid-template-columns:repeat(4,1fr);height:100svh}
+header{grid-column:span 4;display:flex;align-items:center;justify-content:space-around;border-bottom:.16em solid;line-height:.9}
+small{font-size:.38em}output{font-size:1.7em;letter-spacing:-.06em}
+button{overflow:hidden;position:relative;border:none;background:linear-gradient(90deg,#23104830 1px,transparent 1px);font:inherit;color:inherit;cursor:pointer;height:65svh}
+button:hover{background:#fff4}button:focus-visible{outline:5px solid #bf0054;outline-offset:-5px}
+i{position:absolute;left:50%;translate:-50% -100%;background:var(--dye);height:100%;width:5px}
+b{position:absolute;top:100%;left:50%;translate:-50% -50%;width:min(15vw,14vh);height:17vh;background:repeating-linear-gradient(175deg,#fff4 0 2px,#0002 3px 5px,transparent 6px 8px),var(--dye);border-block:.21em solid #231048;box-shadow:inset .6em 0 .45em #0003}
+.active b{box-shadow:0 0 0 .18em white,inset .45em 0 .35em #0002}
+.active b:after{content:'◆';color:white;line-height:16vh}
+span{position:absolute;left:50%;bottom:6%;translate:-50%;background:#231048;color:white;width:1.6em;border-radius:.25em;box-shadow:0 .13em #bf0054}
+footer{grid-column:span 4;height:9svh;display:flex;background:repeating-linear-gradient(90deg,#231048 0 2px,transparent 2px 8px)}
+em{width:4%;opacity:.88;background:repeating-linear-gradient(#fff5 0 2px,transparent 2px 7px),var(--dye)}
+header{background:#231048;color:#acf0ce;box-shadow:inset 0 -.12em #dd568d}
+output{color:white;font-variant-numeric:tabular-nums}
+button{background:repeating-linear-gradient(45deg,transparent 0 5px,#2310480c 5px 6px);border-inline:1px dashed #23104844}
+button:after{content:'';position:absolute;top:-.33em;left:50%;translate:-50%;width:.95em;height:.95em;background:radial-gradient(circle,#231048 19%,#fbc573 20% 42%,#231048 44% 65%,transparent 66%)}
+button.active{background:repeating-linear-gradient(-45deg,#fff7 0 4px,#fff4 4px 9px)}
+b{border:none;border-radius:14%;box-shadow:inset .8em 0 .6em #23104870,inset -.5em 0 .3em #23104866;rotate:-6deg}
+b:before{content:'';position:absolute;inset:-8% -13%;background:linear-gradient(90deg,#5b3441,#fbac57 23%,#ffdf85 43%,#a45323 85%,#231048);border:2px solid;border-radius:10%;clip-path:polygon(0 0,100% 0,100% 9%,0 9%,0 91%,100% 91%,100% 100%,0 100%)}
+button:nth-of-type(even) b{rotate:8deg}
+.active b:after{text-shadow:1px 2px #231048}
+span{font-family:monospace;border:3px solid #231048;box-shadow:0 .13em #bf0054,inset 0 0 0 2px #acf0ce}
+footer{border-block:.12em solid #231048;background:repeating-linear-gradient(0deg,#23104833 0 2px,transparent 2px 5px),repeating-linear-gradient(90deg,#231048 0 2px,transparent 2px 8px)}
+</style>
+<header>RAVEL<small>Catch the white ◆<br>Tap or type to weave</small><output id=count>00</output></header>
+<footer id=cloth></footer>
+<script>
+let lanes=[],goal=1,score=0,calm=matchMedia('(prefers-reduced-motion:reduce)').matches
+function change(){lanes[goal].el.className='';goal=(goal+1+Math.floor(Math.random()*3))%4;lanes[goal].el.className='active'}
+let timer
+Array.from('DFJK').forEach((key,j)=>{
+let el=document.createElement('button'),dye=['#bf0054','#fa791e','#00687e','#7530ac'][j]
+el.innerHTML='<i><b></b></i><span>'+key+'</span>';el.style.setProperty('--dye',dye);cloth.before(el)
+let l={el,y:calm?35:0,v:0};lanes.push(l)
+el.onclick=()=>{clearTimeout(timer);if(j===goal){score++;l.v=-6;let e=document.createElement('em');e.style.setProperty('--dye',dye);cloth.append(e);if(cloth.children.length>25)cloth.firstChild.remove()}else score=0
+count.value=String(score).padStart(2,'0');change();if(!calm)timer=setTimeout(()=>{count.value='00';score=0;change()},Math.max(580,2100-score*90))}
+})
+lanes[1].el.className='active'
+onkeydown=e=>{if(!e.repeat)lanes['dfjk'.indexOf(e.key.toLowerCase())]?.el.click()}
+function fall(t){lanes.forEach((l,j)=>{l.v=.89*l.v+.042*(30+j*5-l.y+(j===goal?9:0));l.y+=l.v;l.el.firstChild.style.top=(calm?30+j*6:l.y)+'%'})
+if(!calm)requestAnimationFrame(fall)}
+fall()
+</script></html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Lost Porters</title>
+<style>
+body{margin:0;background:#211624;color:#ffd682;font:700 clamp(14px,2vw,28px) system-ui}
+h1{font:1000 min(10vw,12vh)/.83 system-ui;letter-spacing:-.07em;margin:0;padding:6vh 0 0 14vw;text-transform:uppercase}
+section{position:relative;display:grid;place-items:center;height:92svh;overflow:hidden}
+section:first-of-type{height:72svh}svg{position:absolute;width:100%;height:100%;z-index:-1}
+aside{position:fixed;inset:0 auto 0 0;background:repeating-linear-gradient(#ffd682 0 1px,transparent 1px 2vh);width:3vw}
+i{position:absolute;left:4vw;top:8vh;writing-mode:vertical-rl;letter-spacing:.2em}
+p{position:absolute;bottom:3%;left:15%;width:min(75vw,32em);background:#211624;padding:.6em;border-left:.3em solid #ce5732}
+b{position:fixed;right:10vw;top:32%;background:#ffd682;color:#211624;padding:.8em .35em;writing-mode:vertical-lr;box-shadow:4px 6px #0007;transform-origin:50% -35vh;animation:tug 1.3s cubic-bezier(.3,1.6,.5,1) both}
+b:before{content:'';position:absolute;left:48%;width:2px;background:#ffd682;height:60vh;bottom:99%}
+@keyframes tug{from{transform:rotate(-14deg) translateY(-35vh)}to{transform:rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){b{animation:none}}
+</style><aside></aside><h1>The Lost<br>Porters</h1>
+<script>
+let notes=['Below the carousel. Five hats, all still warm. ↓','A coat for a man nine feet tall. In one pocket a ticket for the previous century.','At the third lock we heard someone asking if the train had come.','No hinges on this side. No handle either, until we dug below the floor.','Bedrock. We turned the handle. On the other side a porter took our bags.']
+for(let j=0;j<5;j++){
+let rocks='',scale=.48+j*.19
+for(let k=-25;k<=25;k++){let y=k*27+370;rocks+='<path d="M-600 '+y+' q300 '+(80*Math.sin(k*.24))+' 580 20 t680 -22" fill="none" stroke="'+(k%6?'#4d2d32':'#773832')+'" stroke-width="'+(3+3*Math.cos(k))+'"/>'}
+for(let m=0;m<420;m++)rocks+='<ellipse cx="'+(Math.random()*1200-600)+'" cy="'+(Math.random()*1400-310)+'" rx="'+(2+m%9)+'" ry="'+(1+m%4)+'" fill="#bb7251" opacity=".3"/>'
+document.body.insertAdjacentHTML('beforeend',`<section><i>CORE / 0${j+1} • ${[8,46,170,632,2300][j]} M</i><svg viewBox="-500 0 1000 740" preserveAspectRatio="xMidYMid slice">${rocks}<g transform="translate(0 350) rotate(${j%2?11:-12}) scale(${scale})" stroke="#211624" stroke-width="9">
+<rect x="-68" y="-197" width="136" height="90" rx="18" fill="none" stroke="#ffd682" stroke-width="26"/>
+<rect x="-238" y="-152" width="476" height="320" rx="36" fill="#7b2924"/>
+<rect x="-238" y="-152" width="476" height="292" rx="36" fill="#ce5732"/>
+<rect x="-220" y="-134" width="440" height="258" rx="20" stroke="#ffd682" stroke-width="2" stroke-dasharray="8 6" fill="none"/>
+<path d="M-238 -65H238"/>${[-158,158].map(x=>`<g transform="translate(${x} 0)"><path stroke-width="44" d="M0 -150V150"/><rect x="-25" y="-91" width="50" height="66" fill="#ffd682"/><path d="M0 -68v20"/></g>`).join('')}
+<text y="68" fill="#ffd682" stroke="none" text-anchor="middle" font-size="72">${['H','IX','?','↓','∞'][j]}</text></g></svg><p>${notes[j]}</p></section>`)}
+</script><b>◉ &nbsp; CLAIM 703</b></html>

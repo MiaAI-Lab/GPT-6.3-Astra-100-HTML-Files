@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1"><title>Detour Desk</title>
+<style>
+body{background:#eff7f5;color:#006d77;margin:3vw;font:600 clamp(13px,1.6vw,27px) Arial;letter-spacing:-.03em}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:1em}
+header{font-size:5.4vw;letter-spacing:-.065em;line-height:1;font-weight:1000;border-bottom:1.4vw solid;padding-bottom:.25em}
+time{font:700 4.6vw monospace}
+aside{background:#f3431a;color:#241209;padding:.55em .9em}
+main{margin:1em 0}
+section{display:grid;align-items:center;grid-template-columns:15% 16% 32% 17% 20%;height:max(10vh,80px);border-bottom:1px solid;animation:on .32s ease-out var(--lag) backwards}
+@keyframes on{from{clip-path:inset(0 100% 0 0);opacity:.45}to{clip-path:inset(0);opacity:1}}
+strong{font:900 5vw/.87 Arial;letter-spacing:-.09em;background:linear-gradient(90deg,#006d77 18%,transparent 18% 21%,#006d77 21% 49%,transparent 49% 52%,#006d77 52%);background-clip:text;color:transparent}
+b{font-size:clamp(16px,3.2vw,60px);letter-spacing:-.045em}
+i{height:100%;position:relative}
+i:before{content:'';display:block;width:10px;background:#006d77;position:absolute;height:101%;left:40%;transform:skewX(var(--tilt))}
+i:after{content:'';position:absolute;top:50%;left:40%;translate:calc(-50% + 5px) -50%;width:2vmin;aspect-ratio:1;background:#eff7f5;border-radius:50%;border:5px solid #006d77}
+section.now i:after{background:#f3431a;box-shadow:0 0 0 1vmin #f3431a56}
+.now{background:#006d7717}
+.now span{background:#f3431a;color:#200b08;padding:.5em;text-align:center}
+em{font:700 clamp(16px,2.4vw,42px) monospace}
+footer{font-size:.82em;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:640px){header{font-size:7vw}time{font-size:6vw}section{grid-template-columns:12% 13% 29% 24% 22%}strong{font-size:7vw}.now span{padding:4px}em{font-size:14px}}
+@media(prefers-reduced-motion:reduce){section{animation:none}}
+#wall{display:grid;grid-template-columns:32% 66%;gap:2%;align-items:center}
+svg{background:#d5e9e7;display:block;width:100%;border-bottom:8px solid #006d77}
+svg circle{fill:#eff7f5;stroke:#006d77;stroke-width:5}
+svg circle.lit{fill:#f3431a;stroke:#eff7f5;stroke-width:8;filter:drop-shadow(0 0 6px #f3431a)}
+header{font-family:Arial;letter-spacing:-.076em}aside{background:repeating-linear-gradient(120deg,transparent 0 14px,#241209 14px 24px) right center/18% 100% no-repeat,#f3431a;padding-right:21%}
+strong{font-size:4.8vw}b{font-size:2.5vw}em{font-size:2.1vw}.now span{padding:.28em;font-size:.93em}
+@media(max-width:760px){#wall{display:flex;flex-direction:column}svg{height:20svh}main{width:100%;margin:.4em 0}section{height:8svh;min-height:44px}strong{font-size:7vw}em{font-size:3.7vw}b{font-size:4.4vw}}
+</style>
+<header>DETOUR DESK<time></time></header><aside>Fallowbridge • Rail closed for repairs. Follow the red marshal to board.</aside>
+<div id="wall"><svg viewBox="0 0 390 530"><defs><pattern id="streets" width="65" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="65" height="44" fill="none" stroke="#eff7f5" stroke-width="6"/></pattern></defs><rect width="390" height="530" fill="url(#streets)"/><path d="M-20 177C108 92 236 414 439 280" stroke="#70b8c7" stroke-width="32" fill="none"/><g stroke="#006d77" fill="none"><path d="M0 462H70L329 203V0M0 100H135L390 355M266 530V388L0 122" stroke-width="4"/><path d="M51 58H182L267 143V256L137 386V471H351" stroke-width="16"/></g><path stroke="#f3431a" stroke-width="11" stroke-dasharray="8 5" d="M133 185L231 283"/><g font-family="Arial" font-size="18" fill="#006d77"><circle cx="51" cy="58" r="14"/><text x="37" y="32">12</text><circle cx="182" cy="58" r="14"/><text x="171" y="32">17</text><circle cx="267" cy="143" r="14"/><text x="294" y="152">32</text><circle cx="267" cy="256" r="14"/><text x="295" y="265">41</text><circle cx="137" cy="386" r="14"/><text x="161" y="395">65</text><circle cx="351" cy="471" r="14"/><text x="339" y="510">88</text></g></svg><main></main></div><footer><div>Quay 06 / coach control</div><div>Tickets accepted both ways</div></footer>
+<script>
+let board=document.querySelector('main')
+;['Oat Hall','Seven Docks','Basin Cross','New Pitt','Lion Works','Cattle Row'].forEach((stop,i)=>{
+let row=document.createElement('section')
+row.style.cssText='--tilt:'+(i%2?17:-17)+'deg;--lag:'+i*.096+'s'
+row.innerHTML='<strong>'+[12,17,32,41,65,88][i]+'</strong><i></i><b>'+stop+'</b><em></em><span></span>';board.appendChild(row)})
+function dispatch(){
+let d=new Date(),s=d.getSeconds(),active=Math.floor(s/10)
+document.querySelector('time').textContent=d.toTimeString().slice(0,8)
+Array.from(board.children).forEach((row,i)=>{
+let wait=(i*10+10-s+60)%60||60
+document.querySelectorAll("svg circle")[i].classList.toggle("lit",i===active);row.classList.toggle('now',i===active)
+row.lastElementChild.textContent=i===active?'Board '+wait+'s':'Bay '+(i+1)
+row.querySelector('em').textContent=new Date(+d+wait*1000).toTimeString().slice(0,8)})}
+dispatch();setInterval(dispatch,250)
+</script></html>

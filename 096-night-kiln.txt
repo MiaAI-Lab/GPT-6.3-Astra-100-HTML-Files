@@ -1,0 +1,14 @@
+TITLE
+Night Kiln
+
+PROMPT
+Descend through an invented ceramic firing log. Place a stretched luminous temperature shaft along the right margin of the cobalt #101c2c furnace. Turquoise #41bdd0 crystals, white #fffbed reflections and #d35840 molten underglow. Start close enough to see the first hairline fractures in the mineral surface light up. Scrolling should raise the indicated temperature and transform the discrete cracked tiles into one moving molten glaze in a continuous transition. Write three terse nocturnal observations from the kiln tender.
+
+DESCRIPTION
+A macro journey through a fictional firing from fracture to flowing enamel.
+
+VISUAL TECHNIQUES
+Voronoi fracture field, warped molten shader, scroll-linked furnace scale.
+
+INTERACTION MODEL
+Scroll deeper to heat the sample. Reverse to return to the fractured surface.

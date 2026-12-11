@@ -1,0 +1,14 @@
+TITLE
+Commuter Ghost
+
+PROMPT
+Take over a dark #132019 station indicator with phosphor #b7f24e destination flaps and orange #ff824b service times. Set split capitals into individual mechanical cells with screws and shadows. Fill a dense staggered rail roster with strange final destinations, platform letters and the passengers' tiny confessions. Flaps must tumble on arrival. Promote a different journey at each local minute, displaying real upcoming times. Make this a haunted timetable with no controls.
+
+DESCRIPTION
+The night platform knows where everyone really went.
+
+VISUAL TECHNIQUES
+Individual hinged DOM glyphs, slot shadows, clock-driven promotion.
+
+INTERACTION MODEL
+Read the current departure and wait for the next minute.

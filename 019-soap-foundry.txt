@@ -1,0 +1,16 @@
+TITLE
+Soap Foundry
+
+PROMPT
+On a milky lilac #efe1ff field inflate a single iridescent soap membrane, like an impossibly thin sculptural petal shot with turquoise #03bfbb and pink #ff538e. Use a continuous flowing liquid contour with pearl highlights and spectral interference stripes. Drag to strain its skin toward the fingertip, pulling color bands along with the membrane. Airy outlined capitals hang behind the film. Keep the instruction delicate and direct.
+
+DESCRIPTION
+A small foundry makes fragile objects out of light.
+
+VISUAL TECHNIQUES
+- Parametric film edge
+- Interference shader
+- Pointer deformation
+
+INTERACTION MODEL
+Drag anywhere to stretch the film or use arrow keys.

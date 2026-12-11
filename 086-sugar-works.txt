@@ -1,0 +1,14 @@
+TITLE
+Sugar Works
+
+PROMPT
+Assemble a ridiculous bubblegum refinery on an isometric #ff9ec0 floor. Outline everything in plum #50104b and pipe sugar through tubes glazed #fcffc2. A striped pressure tank balloons up on entry. Let visitors extend a snaking network of elbows and valves across the grid from that tank, leaving a new candy cap at the outlet. Use giant outlined block slab lettering and a tiny factory instruction line. Include a way to purge the assembly.
+
+DESCRIPTION
+An expandable tangle of sugar pipes on a confectioner's blueprint.
+
+VISUAL TECHNIQUES
+Isometric SVG lattice, line glints, capsule caps, expanding vessel.
+
+INTERACTION MODEL
+Press the floor to connect a new elbow to the nearest grid point or purge the tubes and begin again.

@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Envelope Choir</title>
+<style>
+body{position:fixed;inset:0;overflow:hidden;margin:0;background:repeating-linear-gradient(0deg,#2056bd15 0 1px,transparent 1px 30px),#f9f4e6;color:#2056bd;min-height:100svh;display:grid;place-content:center}
+main{contain:paint;font-size:min(1vw,1.25vh);width:96em;position:relative;height:77em}
+address{font:italic 3.4em/1.1 Georgia,serif;position:absolute;left:6%;top:3%;transform:rotate(-6deg)}
+button{position:absolute;font:inherit;width:39em;height:22em;border:.92em solid;border-image:repeating-linear-gradient(45deg,#2056bd 0 10px,#f9f4e6 10px 20px,#ee3c50 20px 30px,#f9f4e6 30px 40px) 14;background:#ede4c7;color:#2056bd;box-shadow:.5em 1.3em 2.4em #32251f40;cursor:pointer;perspective:70em;transition:translate .4s ease-out}
+button:nth-of-type(1){right:6%;top:5%;rotate:10deg}
+button:nth-of-type(2){left:10%;top:31%;rotate:-9deg}
+button:nth-of-type(3){right:13%;bottom:26%;rotate:-3deg}
+button:nth-of-type(4){left:18%;bottom:4%;rotate:7deg}
+button:hover,button:focus-visible{z-index:4;translate:0 -1em;outline:2px solid #2056bd}
+button:before,button:after{content:'';position:absolute;inset:0;background:#fffaf1;clip-path:polygon(0 0,50% 72%,100% 0);transform-origin:top;transition:transform .8s cubic-bezier(.18,.67,.1,1)}
+button:after{background:#f9f4e6;clip-path:polygon(0 100%,50% 39%,100% 100%)}
+button[aria-pressed=true]:before{transform:rotateX(144deg)}
+button:nth-of-type(even)[aria-pressed=true]:before{transform:rotateX(-151deg)}
+button[aria-pressed=true]{background:#ee3c50;z-index:2}
+button[aria-pressed=true] i{background:#f9f4e6}i{display:block;position:absolute;top:42%;left:7%;font:italic bold 3.65em Georgia,serif;letter-spacing:-.055em;z-index:1;transform:skew(-13deg) rotate(-7deg);border-bottom:.035em solid}
+b{position:absolute;right:4%;top:6%;border:.24em double;border-radius:50%;width:3.7em;height:3.7em;display:grid;place-items:center;color:#ee3c50;font:bold 1.8em monospace;rotate:16deg;animation:stamp .24s backwards;animation-delay:var(--d,0s)}
+@keyframes stamp{from{scale:2.3;opacity:0}}
+@media(max-aspect-ratio:1){main{font-size:min(1.68vw,.93vh);width:51em;height:102em}button:nth-of-type(1){top:19%}button:nth-of-type(2){top:36%;left:2%}button:nth-of-type(3){bottom:22%;right:3%}button:nth-of-type(4){left:6%;bottom:3%}address{font-size:3em;top:1%}i{font-size:3.2em}}
+@media(prefers-reduced-motion:reduce){button,button:before{transition:none}b{animation:none}}
+</style><main><address>My dear,<br>open a letter to hear it sing.<br>Seal it again for silence.</address>
+<button><i>The North Wind</i><b>01</b></button><button style="--d:.22s"><i>East, by sea</i><b>02</b></button><button style="--d:.45s"><i>West of home</i><b>03</b></button><button style="--d:.68s"><i>Due South</i><b>04</b></button></main>
+<script>
+let ctx
+document.querySelectorAll('button').forEach((env,i)=>{
+let voices=null;env.setAttribute('aria-pressed',false)
+env.onclick=()=>{
+ctx??=new AudioContext();ctx.resume()
+let t=ctx.currentTime
+if(voices){for(let [o,g]of voices){g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(0,t,.13);o.stop(t+.85)}voices=null}
+else voices=[[0,7,14],[4,12,19],[-5,2,11],[-12,7,16]][i].map((v,j)=>{
+let o=ctx.createOscillator(),g=ctx.createGain();o.type=j?'sine':'triangle';o.frequency.value=196*2**(v/12)+(j-1)*.35;g.gain.value=0;o.connect(g).connect(ctx.destination);g.gain.setTargetAtTime(.058,t+.06*j,.24);o.start(t);return[o,g]})
+env.setAttribute('aria-pressed',!!voices)}})
+</script></html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang=en><meta charset="utf-8"><title>Wind Compass</title><meta name=viewport content="width=device-width,initial-scale=1">
+<style>
+body{background:#fffbde;color:#245580;margin:0;overflow:hidden}
+main{position:relative;height:100svh;touch-action:none;cursor:crosshair;background:repeating-conic-gradient(#24558055 0 .12deg,transparent .14deg 15deg)}
+svg{position:absolute;top:50%;left:50%;translate:-50% -50%;width:94vmin;fill:#245580}
+button{position:absolute;translate:-50% -50%;border:0;background:conic-gradient(from 0deg at 50% 35%,#de1564 0 90deg,#95133b 90deg 180deg,#de1564 180deg 270deg,#f68da9 270deg);width:11vmin;height:17vmin;clip-path:polygon(50% 0,100% 35%,50% 100%,0 35%);cursor:grab;z-index:3}
+button:focus-visible,button:hover{filter:hue-rotate(65deg)}
+i{position:absolute;height:2px;transform-origin:left;background:#de1564;pointer-events:none;z-index:2}
+b{position:absolute;font:italic max(14px,2.7vmin) Georgia;border-bottom:1px solid;padding:1em .5em;background:radial-gradient(ellipse,#ebcb8c,transparent 72%);animation:drift 5s ease-in-out infinite alternate}
+@keyframes drift{to{translate:1vmin 2vmin}}
+small{position:absolute;translate:-50% -50%;background:#fffbde;color:#95133b;border:1px solid;border-radius:50%;padding:6px;font:italic 14px Georgia}
+@media(prefers-reduced-motion:reduce){b{animation:none}}
+</style>
+<main>
+<b style="left:6%;top:6%">Spindle</b><b style="right:6%;top:4%">Loft</b><b style="left:5%;bottom:9%">Quill</b><b style="right:5%;bottom:7%">Vesper</b>
+<svg viewBox="-260 -260 520 520">
+<defs><path id="north" d="M-210 0A210 210 0 0 1 210 0"/><path id="south" d="M-230 0A230 230 0 0 0 230 0"/></defs>
+<circle r="250" fill="none" stroke="#245580" stroke-width="3"/><circle r="186" fill="#fffbde" stroke="#245580" stroke-dasharray="2 4" stroke-width="12"/>
+<g id="rose"></g>
+<text text-anchor="middle" font-family="Georgia" letter-spacing="6" font-size="28"><textPath href="#north" startOffset="50%">WIND COMPASS</textPath><textPath href="#south" startOffset="50%" font-style="italic" letter-spacing="2">Drag silk to sound the sky</textPath></text>
+</svg><button aria-label="Move kite"></button></main>
+<script>
+const chart=document.querySelector('main'),kite=document.querySelector('button'),still=matchMedia('(prefers-reduced-motion)').matches
+for(let j=0;j<16;j++){
+let d=j%2?92:j%4?136:169
+document.querySelector('#rose').innerHTML+='<g transform="rotate('+j*22.5+')"><path d="M0 0L-17 -30L0 -'+d+'L17 -30Z" fill="#fffbde" stroke="#245580"/><path d="M0 0L-17 -30L0 -'+d+'Z"/></g>'}
+let segments=Array.from({length:24},()=>chart.appendChild(document.createElement('i'))),X=.77,Y=.28,x=still?X:.5,y=still?Y:.5,v=0,w=0,list=[[.5,.5]],count=0
+function fly(t){
+v=(v+(X-x)*.068)*.76;w=(w+(Y-y)*.068)*.76;x=still?X:x+v;y=still?Y:y+w
+let W=innerWidth,H=innerHeight
+kite.style.left=x*W+'px';kite.style.top=y*H+'px';kite.style.rotate=(still?0:Math.sin(t/650)*12+v*700)+'deg'
+let [a,b]=list.at(-1),u=a*W,z=b*H
+segments.forEach((edge,j)=>{let r=(j+1)/segments.length,m=Math.sin(Math.PI*r)*Math.min(48,Math.hypot((x-a)*W,(y-b)*H)*.23),h=(a+(x-a)*r)*W+m*(still?0:Math.cos(t/990-r)-v*8),k=(b+(y-b)*r)*H+m
+edge.style.cssText='left:'+u+'px;top:'+z+'px;width:'+(Math.hypot(h-u,k-z)+1)+'px;rotate:'+Math.atan2(k-z,h-u)+'rad';u=h;z=k})
+if(!still)requestAnimationFrame(fly)}
+fly(0)
+function steer(e){X=Math.max(.06,Math.min(.94,e.clientX/innerWidth));Y=Math.max(.07,Math.min(.93,e.clientY/innerHeight));if(still)fly(0)}
+chart.onpointerdown=e=>{chart.setPointerCapture(e.pointerId);steer(e)}
+chart.onpointermove=e=>{if(chart.hasPointerCapture(e.pointerId))steer(e)}
+function pin(){let [a,b]=list.at(-1),thread=chart.appendChild(document.createElement('i')),dx=(X-a)*innerWidth,dy=(Y-b)*innerHeight;thread.className='old';thread.style.cssText='left:'+a*100+'%;top:'+b*100+'%;width:'+Math.hypot(dx,dy)+'px;rotate:'+Math.atan2(dy,dx)+'rad';let tag=chart.appendChild(document.createElement('small'));tag.textContent='Isle '+ ++count;tag.style.left=X*100+'%';tag.style.top=Y*100+'%';list.push([X,Y])
+if(list.length>13){list.shift();chart.querySelector('.old').remove();chart.querySelector('small').remove()}}
+chart.onpointerup=pin
+kite.onkeydown=e=>{if(e.key=='Enter')pin();else steer({clientX:innerWidth*(X+.04*((e.key=='ArrowRight')-(e.key=='ArrowLeft'))),clientY:innerHeight*(Y+.04*((e.key=='ArrowDown')-(e.key=='ArrowUp')))})}
+onresize=()=>{list=[[.5,.5]];chart.querySelectorAll('.old,small').forEach(n=>n.remove());if(still)fly(0)}
+</script></html>

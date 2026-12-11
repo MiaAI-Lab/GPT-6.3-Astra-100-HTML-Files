@@ -1,0 +1,16 @@
+TITLE
+Funeral for a Match
+
+PROMPT
+Create a one-act memorial on #151515 charcoal with smouldering #faad64 and #c4b7a6 ash. A long real-scale match lies diagonally across a narrow column of elegiac type. Strike a streak across the paper and light a trembling flame. Slowly blacken the wood and bow the ash, leaving a line of smoke and a brief epitaph. Keep the ritual quiet, no controls. Reduced motion holds a lit portrait.
+
+DESCRIPTION
+A small anonymous light gets a funeral in three lines.
+
+VISUAL TECHNIQUES
+- Layered flame forms
+- Moving char boundary
+- Hinging ash
+
+INTERACTION MODEL
+Watch the match spend itself in a recurring miniature ceremony.

@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang=en><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1"><title>Balsa Whale</title>
+<style>
+main:focus-visible{outline:3px double #493126;outline-offset:-6px}
+body{margin:0;background:repeating-linear-gradient(2deg,#d7ad7d,#dfb886 2px,#d7ad7d 5px,#cfa578 10px);color:#493126}
+main{overflow-x:auto;height:100svh;scrollbar-color:#493126 #d7ad7d;scrollbar-width:thin}
+article{width:370vw;position:relative}
+article:before{content:'';display:block;height:6svh;border-block:2px solid;background:repeating-linear-gradient(90deg,#493126 0 2px,transparent 2px 100px),repeating-linear-gradient(90deg,#493126 0 1px,transparent 1px 10px)left bottom/100% 32% no-repeat;animation:rule 1.14s cubic-bezier(.65,.12,.25,1)}
+@keyframes rule{from{width:0}to{width:100%}}
+section{position:sticky;left:0;width:100vw;height:88svh;display:grid;align-content:center}
+svg{width:100%;max-height:68svh;overflow:visible}
+h1{font:italic normal clamp(43px,7vw,97px)/1 Georgia;letter-spacing:-.08em;text-align:center;margin:0 0 .5em}
+p{font:italic bold clamp(18px,2vw,31px) Georgia;color:#164642;margin:0 auto;max-width:87vw;text-align:center}
+@media(prefers-reduced-motion:reduce){article:before{animation:none}}
+</style>
+<main tabindex="0" aria-label="Scroll the bench"><article><section>
+<h1>Balsa Whale</h1>
+<svg viewBox="0 0 1000 420">
+<defs>
+<pattern id="grain" width="99" height="23" patternUnits="userSpaceOnUse"><rect width="99" height="23" fill="#f7d19b"/><path d="M0 3Q33 1 60 4T99 3M0 12Q40 20 99 12M0 18Q82 22 99 18" stroke="#ac6739" opacity=".45" fill="none"/></pattern>
+<linearGradient id="edge"><stop stop-color="#76432d"/><stop offset=".4" stop-color="#dfa970"/><stop offset="1" stop-color="#a26946"/></linearGradient>
+</defs>
+<g stroke="#2c6463" stroke-dasharray="7 5" fill="none"><path d="M21 218H980M275 48V382M707 48V382"/></g>
+<g fill="url(#grain)" stroke="#493126" stroke-width="3">
+<path d="M185 204H815V230H185Z" fill="url(#edge)"/>
+<g id="tail"><path d="M700 201Q795 208 830 82Q905 111 866 200Q947 214 932 293Q873 249 812 259L700 234Z"/><circle cx="774" cy="219" r="9" fill="#493126"/></g>
+<g id="ribs"></g>
+<path d="M286 96C25 52 41 249 93 295Q157 369 286 342Z"/>
+<path d="M78 256Q130 299 217 246" fill="none" stroke-width="6"/>
+<circle cx="206" cy="209" r="17" fill="#2c6463"/><circle cx="211" cy="204" r="4" fill="#fff"/>
+<path id="fin" d="M289 254Q274 328 416 372Q415 294 308 251Z" fill="url(#edge)"/>
+</g>
+<g font-family="Georgia" font-size="18" font-style="italic" fill="#164642"><text x="90" y="70">1 / cheek</text><text x="411" y="48">2 / nine ribs</text><text x="797" y="340">3 / tail pin</text></g></svg>
+<p></p></section></article></main>
+<script>
+let bench=document.querySelector('main'),ribs=document.querySelector('#ribs')
+for(let i=0;i<9;i++){let h=125-1.1*i*i
+ribs.innerHTML+='<g><rect x="-5" y="'+(-h)+'" width="51" height="'+2*h+'" rx="13" fill="url(#edge)"/><rect y="'+(-h)+'" width="42" height="'+(2*h-8)+'" rx="12"/><circle cx="22" r="7" fill="#493126"/></g>'}
+function join(){
+let f=bench.scrollLeft/(bench.scrollWidth-bench.clientWidth)
+if(matchMedia('(prefers-reduced-motion)').matches)f=Math.round(f*4)/4
+Array.from(ribs.children).forEach((rib,i)=>{let loose=Math.min(1,Math.max(0,1-f*12+i));rib.setAttribute('transform','translate('+(286+i*46+(8*i+23)*loose)+' '+(218+loose*(i%2?48:-42))+') rotate('+(loose*(i%2?7:-8))+')')})
+document.querySelector('#tail').setAttribute('transform','translate('+Math.min(52,240*(1-f))+' 0)')
+document.querySelector('#fin').setAttribute('transform','rotate('+(-30*(1-f))+' 290 254)')
+document.querySelector('p').textContent=f<.08?'Slide along the ruler to build a friend →':f<.52?'Start behind the smile. Each rib gets a little shorter.':f<.94?'Gently now. The tail needs room to wag.':'There you are, Pip. The tub is yours.'}
+bench.onscroll=join;bench.onwheel=e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();bench.scrollLeft+=e.deltaY}}
+onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();bench.scrollLeft+=innerWidth*(e.key==='ArrowRight'?.2:-.2)}}
+onresize=join;join()
+</script></html>

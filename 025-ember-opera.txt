@@ -1,0 +1,16 @@
+TITLE
+Ember Opera
+
+PROMPT
+Direct an opera for a cut-paper volcano at dusk. Stack receding torn ridges, gold #ffdf68 proscenium ornaments and theatrical spotlights, curling flocks and an immense #4c255b smoking cone against salmon #ff7963. A scorched curtain burns away. Set an oversized act number behind the scene and one sung line in the footlights. Play three numbered acts from soft overture through explosive lava to an upside-down eclipse marked by an extinguished spotlight. Give each act a distinct silhouette, light and line. Stage keys double as tap controls.
+
+DESCRIPTION
+Three short arias are sung by the shadows of a volcano.
+
+VISUAL TECHNIQUES
+- Polygon paper scenery
+- Choreographed cinders
+- Celestial transformations
+
+INTERACTION MODEL
+Press or tap 1, 2 and 3 to restage the opera.

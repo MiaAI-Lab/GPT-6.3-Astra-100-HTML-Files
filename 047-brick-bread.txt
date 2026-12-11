@@ -1,0 +1,14 @@
+TITLE
+Brick Bread
+
+PROMPT
+Run a skyline bakery where every floor is a sesame loaf. Use a warm #ffbf59 afternoon field, #6c3137 architectural shadows and #fffde9 flour. Set woodcut bakery lettering vertically beside a crane-like conveyor. A hot scored loaf rolls from the oven and oscillates. Press space or tap to drop it. Slice off overhangs and scatter crumbs, making each storey riskier. Keep the bakery open for retries.
+
+DESCRIPTION
+A game of rising dough and declining margins.
+
+VISUAL TECHNIQUES
+Baked gradients, seeded skyline, particle crumbs, moving platform.
+
+INTERACTION MODEL
+Tap at alignment to stack the next floor or restart.

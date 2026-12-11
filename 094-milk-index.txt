@@ -1,0 +1,14 @@
+TITLE
+Milk Index
+
+PROMPT
+Market stall calendar made of glass milk bottles in an open green #077263 crate. Use #fff6e4 porcelain and yellow #f5bd31 cream. Four different intervals of the current local year, month, day and hour are measured by cream settling from the top down. Start all four at equal levels then quietly separate them to their exact fractions. Screen-print each bottle with grocer's percentage figures and raised decimals. Give the dairy a name, a date stamp and a short explanation on the crate.
+
+DESCRIPTION
+A dairy's way to measure how much time has passed this morning.
+
+VISUAL TECHNIQUES
+Polygon-cut glass, crimped caps, numerals with superscript decimals, animated liquid heights.
+
+INTERACTION MODEL
+The display updates automatically on the local clock.

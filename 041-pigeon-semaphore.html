@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang=en><meta charset="utf-8"><title>Pigeon Semaphore</title><meta name=viewport content="width=device-width,initial-scale=1">
+<style>
+body{background:linear-gradient(#c5daf8,#e6f0fe);color:#27313c;margin:0;min-height:100svh;display:grid;align-content:center;gap:6vh;font:bold 15px Courier,monospace}
+body:after{content:'';position:fixed;bottom:0;left:0;right:0;height:22vh;background:repeating-linear-gradient(90deg,#27313c 0 1vw,#54657a 1vw 2vw);clip-path:polygon(0 49%,8% 25%,8% 1%,12% 1%,12% 29%,23% 55%,27% 55%,27% 39%,33% 39%,33% 57%,50% 82%,67% 29%,79% 79%,90% 42%,95% 42%,95% 12%,98% 12%,98% 45%,100% 45%,100% 100%,0 100%);z-index:-1}
+label{display:block;width:84%;margin:auto;text-transform:uppercase;color:#a3244e;border-top:2px dashed;padding-top:1em}
+input{display:block;font:900 clamp(25px,5vw,84px) Courier,monospace;text-transform:uppercase;letter-spacing:.08em;color:#27313c;background:transparent;border:0;border-bottom:4px solid;width:100%;margin:.25em 0}
+input:focus-visible{outline:2px dotted #a3244e}
+main{min-height:262px;overflow:auto;display:flex;width:100vw;scrollbar-color:#a3244e transparent}
+article{flex:0 0 182px;height:262px;position:relative;display:grid;place-items:center}
+article:after{content:'';position:absolute;top:196px;left:0;width:100%;height:4px;background:#27313c;animation:pull .85s cubic-bezier(.15,.82,.42,1)}
+@keyframes pull{from{transform:translateY(27px) scaleY(2)}}
+div{width:66px;height:98px;border-radius:42% 55% 56% 55%;background:linear-gradient(155deg,#27313c 23%,#3b806f 25%,#a3244e 37%,#728aa5 39%,#27313c 91%);box-shadow:0 38px 0 -20px #a3244e;position:relative}
+div:before{content:'';position:absolute;top:-29px;right:0;background:radial-gradient(circle at 70% 32%,#27313c 6%,#fff 7% 12%,#27313c 14%);width:51px;height:54px;border-radius:50%}
+div:after{content:'';position:absolute;top:-8px;right:-19px;border-left:24px solid #a3244e;border-bottom:10px solid transparent}
+i{position:absolute;width:66px;height:32px;border-radius:60% 6% 50%;background:repeating-linear-gradient(15deg,#27313c 0 7px,#637995 8px 11px);top:33px;right:78%;transform-origin:right;animation:flag .48s cubic-bezier(.28,1.64,.5,1)}
+i+i{left:78%;transform-origin:left;border-radius:6% 60% 6% 50%}
+@keyframes flag{from{rotate:0deg}}
+b{position:absolute;bottom:22px;background:#a3244e;color:white;padding:.2em .45em;font-size:19px}
+@media(prefers-reduced-motion:reduce){i,article:after{animation:none}}
+</style>
+<label>Office of Pigeon Semaphore<input aria-label="Telegram" maxlength=36 value="SEND SEED" autocomplete=off>Type A–Z • Pan the wire →</label><main tabindex=0></main>
+<script>
+const line=document.querySelector('main'),field=document.querySelector('input')
+function dispatchBirds(){
+let letters=field.value.toUpperCase().replace(/[^A-Z ]/g,'')
+line.replaceChildren()
+for(let ch of letters){
+let post=line.appendChild(document.createElement('article')),n=ch.charCodeAt(0)-65
+if(n>=0)post.innerHTML='<div><i style="rotate:'+((n%5-2)*32)+'deg"></i><i style="rotate:'+(Math.floor(n/5)*26-65)+'deg"></i></div><b>'+ch+'</b>'
+else post.style.flexBasis='68px'}
+if(document.activeElement===field)line.scrollLeft=line.scrollWidth}
+field.oninput=dispatchBirds;dispatchBirds()
+</script></html>

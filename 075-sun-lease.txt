@@ -1,0 +1,16 @@
+TITLE
+Sun Lease
+
+PROMPT
+A desert surveyor’s live shadow plot, rendered on grainy #f5cb87 sand. Punch survey points into a dense coordinate grid with tabular #5a321e ink, oblique land contours and a stamped #c62117 local-time register. Place an axonometric obelisk among red-dashed parcels. Use a fictional 24-hour sun orbit so its long ground shadow draws the current local time, moving in real seconds.
+
+DESCRIPTION
+A land survey records the position of an imaginary sun that never sets.
+
+VISUAL TECHNIQUES
+Quantized contour lines
+Projected stone monument
+Real-time solar bearing
+
+INTERACTION MODEL
+Watch the shadow and survey register track local civil time.

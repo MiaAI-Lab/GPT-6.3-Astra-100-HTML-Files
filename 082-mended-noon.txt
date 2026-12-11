@@ -1,0 +1,14 @@
+TITLE
+Mended Noon
+
+PROMPT
+Fill the window with a gently slanted patchwork of powder #accde5, poppy #f76660 and #fff7de. Piece stars, half triangles and dotted calico into individual blocks with a true woven surface. Let the bias settle at entry. Across a dark torn seam stitch the local time in outlined digits. Drive an actual needle down a sixty-stitch seam with the current second and change the thread every minute. Give the cloth a small dedication.
+
+DESCRIPTION
+Time mends a household quilt one tiny cross at a time.
+
+VISUAL TECHNIQUES
+Canvas fabric tiles, dashed outlines, thread noise and shaped selvages.
+
+INTERACTION MODEL
+Local hours and minutes are outlined on the cloth. Watch its needle count seconds automatically.

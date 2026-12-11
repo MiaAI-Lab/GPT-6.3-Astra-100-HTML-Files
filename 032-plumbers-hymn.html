@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang=en><meta charset="utf-8"><meta name=viewport content="width=device-width, initial-scale=1"><title>A Plumber’s Hymn</title>
+<style>
+body{margin:0;display:grid;place-items:center;min-height:100svh;color:#1f339f;background:#fafafd;font:italic clamp(18px,4.3vmin,62px)/1.15 Georgia}
+body:before{content:"";position:fixed;inset:0;background:repeating-linear-gradient(transparent 0 calc(12.5% - 5px),#fff 0 calc(12.5% - 3px),#9ca2af 0 12.5%),repeating-linear-gradient(90deg,#fafafd 0 calc(16.667% - 5px),white 0 calc(16.667% - 3px),#9ca2af 0 16.667%);animation:grout 1s cubic-bezier(.16,.65,.42,1);z-index:-2}
+@keyframes grout{from{clip-path:inset(50%)}to{clip-path:inset(0)}}
+main{display:grid;grid-template-columns:1fr 1fr;gap:4vh 0;align-items:center;width:min(96vw,1050px);text-shadow:0 0 4px white,0 0 6px white}
+h1{font:inherit;letter-spacing:-.065em;font-size:2em;line-height:.95;text-align:right;padding-right:5%}
+div{height:19vh;background:linear-gradient(90deg,#7b311c,#ffcba3,#c15c38,#71341d)0 0/5vmin 100% no-repeat;position:relative}
+div:before{content:'';position:absolute;bottom:0;width:50%;height:5vmin;background:linear-gradient(#c15c38,#ffdeac,#c15c38,#733624);border-radius:0 5vmin 0 4vmin}
+div:after{content:'';position:absolute;left:calc(50% - 5vmin);bottom:-3vmin;width:5vmin;height:4vmin;background:linear-gradient(90deg,#823317,#ffceaa,#c15c38);border-bottom:5px double #54261a}
+i{position:absolute;background:radial-gradient(circle at 25% 52%,white 8%,#7895dc 13%,#1f339f 65%);width:3vmin;aspect-ratio:1;border-radius:0 55% 55%;rotate:45deg;left:calc(50% - 4vmin);top:114%;animation:drip 2s cubic-bezier(.72,.06,.98,.41) infinite}
+@keyframes drip{0%{scale:.2}62%{translate:0}100%{translate:0 14vh;opacity:0}}
+time{font-size:2.4em;letter-spacing:-.1em;text-align:center;background:radial-gradient(ellipse 47% 46%,#fafafd 82%,#1f339f 84%,transparent 86%)}
+p{margin:0;text-align:center}
+p:last-child{grid-column:1/-1;background:#1f339f;color:white;text-shadow:none;padding:1em 0;border:6px double #fafafd}
+@media(prefers-reduced-motion:reduce){body:before,i{animation:none}}
+</style>
+<main><h1>A Plumber’s<br>Hymn</h1><div><i></i></div><p>Bless every nut<br>that holds us shut.</p><span></span><time></time><p>By tap and key<br>remember me.</p><p></p></main>
+<script>
+function pray(){
+let date=new Date(),minute=date.getMinutes()
+document.querySelector('time').textContent=date.toTimeString().slice(0,5)
+document.querySelector('main p:last-child').innerHTML=['Give me a hand<br>when gaskets expand.','Shelter my sleep<br>from the elbow’s weep.','Bind up the thread<br>where the old pipe bled.','Keep the floor dry<br>when the cisterns cry.','Guide the small stream<br>through a copper dream.','Teach me to know<br>when to let go.'][minute%6]
+setTimeout(pray,(60-date.getSeconds())*1000-date.getMilliseconds()+20)}
+pray()
+</script></html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang=en><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1"><title>Tin Parliament</title>
+<style>
+body{overflow-x:clip;margin:0;background:#e7ebc0;color:#31482a;font-family:Rockwell,'Courier New',serif;text-align:center}
+h1{font-size:clamp(30px,7vw,12vh);letter-spacing:-.085em;line-height:.95;margin:.34em 0;text-transform:uppercase;text-shadow:1px 2px}
+main{overflow:clip;display:grid;grid-template-columns:1fr 1fr;background:repeating-linear-gradient(transparent 0 23%,#31482a 23% 24%,#bd6506 24% 25%);height:min(72svh,134vw);margin-top:3vh}
+button{padding:0;cursor:pointer;background:transparent;border:none;animation:open .7s cubic-bezier(.2,.7,.25,1.32) backwards}
+button:nth-child(even){transform:scaleX(-1)}
+button:is(:hover,:focus-visible){outline:3px double #31482a;background:#ffffcc}
+svg{display:block;width:100%;height:min(17svh,32vw);overflow:visible}
+@media(max-aspect-ratio:3/4){body{padding-top:9svh}h1{font-size:12vw}}@keyframes open{from{scale:.09 1}}
+@media(prefers-reduced-motion:reduce){button{animation:none}}
+</style>
+<h1>Tin Parliament</h1><b>Give a member the floor.</b>
+<main id=house></main>
+<script>
+let air,quiet=matchMedia('(prefers-reduced-motion:reduce)').matches
+for(let m=0;m<8;m++){
+let seat=document.createElement('button');seat.ariaLabel='Hear member '+(m+1);seat.style.animationDelay=m*.082+'s'
+let w=195+Math.sin(m*4)*81
+seat.innerHTML=`<svg viewBox="0 0 360 120"><defs><linearGradient id="g${m}" x2="0" y2="1"><stop stop-color="#bd6506"/><stop offset=".32" stop-color="#fff9a7"/><stop offset=".65" stop-color="#bd6506"/><stop offset="1" stop-color="#633109"/></linearGradient></defs>
+<g transform="translate(${318-w} 60)" stroke="#31482a" stroke-width="3" fill="url(#g${m})">
+<path d="M0 -7 Q${w*.86} -4 ${w} -55 V55 Q${w*.86} 4 0 7Z"/>
+<ellipse rx="10" ry="17"/><ellipse cx="${w}" rx="24" ry="55"/><ellipse cx="${w+3}" rx="18" ry="46" fill="#31482a"/>
+<path d="M19 -10v20m8 -20v20m8 -20v20 M${w*.54} -13v26"/>
+<path d="M42 8a29 29 0 1 0 56 0h-11a18 18 0 1 1 -34 0Z"/></g></svg>`
+house.append(seat)
+seat.onclick=()=>{
+air??=new AudioContext()
+function blurt(n,delay){
+let horn=air.createOscillator(),v=air.createGain(),t=air.currentTime+delay,f=140*1.14**n
+horn.type='triangle';horn.frequency.setValueAtTime(f*1.5,t);horn.frequency.exponentialRampToValueAtTime(f,t+.13)
+v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.24,t+.037);v.gain.exponentialRampToValueAtTime(.001,t+.42)
+horn.connect(v).connect(air.destination);horn.start(t);horn.stop(t+.45)
+if(!quiet)house.children[n].animate({translate:['0','0 -18%','0'],rotate:['0deg',n%2?'8deg':'-8deg','0deg']},{delay:delay*1000,duration:390})}
+blurt(m,0);blurt(7-m,.248);blurt(7-m,.408)}
+}
+</script></html>

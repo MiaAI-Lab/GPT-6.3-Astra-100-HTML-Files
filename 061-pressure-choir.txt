@@ -1,0 +1,16 @@
+TITLE
+Pressure Choir
+
+PROMPT
+Build a deep navy #071f36 submarine resonance panel. Frame a horizontal gauge of many curved hull ribs with stencilled station numbers and mint #39ded6 pressure marks, frost #ecf4ff signal traces. On arrival sweep down to abyssal depth. Let one explicit audio switch make the hull sing and a depth lever detune the ribs against each other. Sound like a cautious engineer.
+
+DESCRIPTION
+A dive officer listens to the bending steel as the vessel descends.
+
+VISUAL TECHNIQUES
+Vector hull sections
+Beating oscillator bank
+Scaled range control
+
+INTERACTION MODEL
+Switch on the hydrophone. Adjust depth to bend the chord and hull.

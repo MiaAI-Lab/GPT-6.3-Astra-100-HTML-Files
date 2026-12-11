@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Knot Quay</title>
+<style>
+body{margin:0;color:#deffef;background:#050d68;display:grid;grid-template-columns:24% 76%;min-height:100svh;font:italic 3.2vw Georgia,serif}
+nav{padding:8vh 0 3vh 4vw;border-right:1px solid #deffef80;display:flex;flex-direction:column;justify-content:space-around}
+button{font:inherit;font-size:1.65em;background:none;border:none;color:#8994df;text-align:left;cursor:pointer}
+button:hover,button[aria-pressed=true]{color:#fbafdf}button:focus-visible{outline:2px dotted}
+sup{font-size:.46em}p{font:normal max(13px,1.2vw)/1.6 system-ui;margin-right:2em}
+canvas{width:100%;height:100svh;touch-action:none;cursor:ew-resize;background:radial-gradient(ellipse at 50% 67%,#1e51da,transparent 68%),linear-gradient(transparent 70%,#0d36bf 70.2%,#030b50)}
+@media(max-aspect-ratio:1/1){body{display:flex;flex-direction:column-reverse;font-size:5vw}nav{display:grid;grid-template-columns:repeat(3,1fr);padding:4vw;border-top:1px solid}span{grid-column:1/-1}p{grid-column:1/-1}canvas{height:65svh;flex:1;min-height:55svh}}
+</style><nav><span>Knot Quay<sup> ®</sup></span><button>2 ⁄ 3</button><button>2 ⁄ 5</button><button>2 ⁄ 7</button><p>Bath I &nbsp; / &nbsp; Brackish<br>Drag to change winding.</p></nav><canvas></canvas><script>
+let c=document.querySelector('canvas'),g=c.getContext('webgl',{alpha:true,antialias:true}),q=3,target=3,buttons=document.querySelectorAll('button'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+function choose(i){target=3+i*2;buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i==j))}
+buttons.forEach((b,i)=>b.onclick=()=>choose(i));choose(0)
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);move(e)}
+function move(e){if(e.buttons)choose(Math.min(2,Math.max(0,Math.floor(e.offsetX/c.clientWidth*3))))}c.onpointermove=move
+if(g){
+let p=g.createProgram()
+function compile(kind,s){let a=g.createShader(kind);g.shaderSource(a,s);g.compileShader(a);g.attachShader(p,a)}
+compile(g.VERTEX_SHADER,`
+attribute vec2 uv;uniform float t,q,r,flip;uniform vec2 fit;varying vec3 N;
+vec3 core(float a){float d=.52+.23*cos(a*q);return vec3(d*cos(2.*a),d*sin(2.*a),.29*sin(a*q));}
+void main(){
+float a=uv.x,b=uv.y;
+vec3 D=normalize(core(a+.001)-core(a-.001)),X=normalize(cross(D,vec3(0,0,1)));
+N=X*cos(b)+cross(X,D)*sin(b);
+vec3 v=core(a)+N*r;
+float z=t*.22;v.xy=mat2(cos(z),sin(z),-sin(z),cos(z))*v.xy;
+N.xy=mat2(cos(z),sin(z),-sin(z),cos(z))*N.xy;
+v.y=v.y*.69+v.z*.38;
+if(flip<0.){v.y=-1.29-v.y*.72;v.x+=.024*sin(v.y*184.+t*4.)+.036*sin(v.y*56.+t*2.);}
+gl_Position=vec4(v.xy*fit+vec2(0,.24),-v.z,1.);
+}`)
+compile(g.FRAGMENT_SHADER,`precision highp float;varying vec3 N;uniform float flip;
+void main(){vec3 n=normalize(N);float l=dot(n,normalize(vec3(-.4,.7,.6)));
+vec3 col=mix(vec3(.24,.05,.46),vec3(.985,.68,.88),smoothstep(-.7,.75,l));
+col+=vec3(.5,.95,.84)*(pow(abs(n.x),7.)+.85*pow(max(0.,l),35.)+.4*smoothstep(.88,.94,n.z));
+gl_FragColor=vec4(col,flip>0.?1.:.29);}`)
+g.linkProgram(p);g.useProgram(p)
+let m=[],A=Math.PI/300,B=Math.PI/11
+for(let i=0;i<600;i++)for(let j=0;j<22;j++)m.push(i*A,j*B,(i+1)*A,j*B,i*A,(j+1)*B,(i+1)*A,j*B,(i+1)*A,(j+1)*B,i*A,(j+1)*B)
+g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array(m),g.STATIC_DRAW)
+g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0)
+let u=k=>g.getUniformLocation(p,k),set=(k,v)=>g.uniform1f(u(k),v)
+g.enable(g.DEPTH_TEST)
+function frame(ms){
+let t=reduced?0:ms/1000,w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio,1.65),s=Math.min(w,h)
+if(c.width!=Math.round(w*d)||c.height!=Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d);g.viewport(0,0,c.width,c.height)}
+q+=(target-q)*(reduced?1:.085)
+g.uniform2f(u('fit'),s/w*1.06,Math.max(.87,s/h*1.06))
+set('t',t);set('q',q);set('r',(.105-.005*q)*(reduced?1:1-Math.exp(-t*5)))
+g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT)
+for(let f of [-1,1]){set('flip',f);g.drawArrays(g.TRIANGLES,0,m.length/2)}
+requestAnimationFrame(frame)}
+frame(0)
+}else{let a=c.getContext('2d');setInterval(()=>{c.width=c.height=800;a.lineWidth=28;a.strokeStyle='#fbafdf';a.beginPath();for(let j=0;j<630;j++){let b=j*.01,d=220+90*Math.cos(b*target);a.lineTo(400+d*Math.cos(2*b),360+d*Math.sin(2*b))}a.stroke()},150)}
+</script></html>

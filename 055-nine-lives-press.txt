@@ -1,0 +1,16 @@
+TITLE
+Nine Lives Press
+
+PROMPT
+Carve a lucky paper cat in #231616 on a #ef4828 print with #ffdab0 highlights. Give the head a sly waking eye, whisker strokes and exaggerated paper teeth. Hang a fortune from its mouth and split the page with a crooked three by three bank of heavy slab number keys. Each number should slam the teeth shut and stamp a different feline prophecy. Use a print-shop voice.
+
+DESCRIPTION
+A cat dispenses nine peculiar omens through an unruly letterpress.
+
+VISUAL TECHNIQUES
+Vector woodcuts
+Irregular key shadows
+Jaw stamping
+
+INTERACTION MODEL
+Tap a numeral or type 1 through 9.

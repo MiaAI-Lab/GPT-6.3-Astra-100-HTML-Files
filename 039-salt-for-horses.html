@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1"><title>Salt for Horses</title>
+<style>
+body{background:radial-gradient(ellipse,#354fb7,#273794 63%,#202e80);color:#fffdfa;margin:0;display:grid;justify-items:center;align-content:center;min-height:100svh}
+h1{margin:0;line-height:.86;font-size:min(10vw,10vh);letter-spacing:-.055em;text-transform:uppercase;text-shadow:2px 0 #bfd6ff;font-family:Rockwell,Georgia,serif}
+canvas{width:min(93vw,82svh);aspect-ratio:1;cursor:crosshair;touch-action:none;box-shadow:inset 0 0 7vmin #131d6966;outline:1px solid #bfd6ff55;margin:2vh 0}
+canvas:focus-visible{outline:2px solid white}
+div{letter-spacing:.12em;font:italic 16px Georgia;text-align:center}
+</style>
+<h1>Salt for Horses</h1><canvas tabindex=0 aria-label="Sift salt"></canvas><div>Sift with a fingertip. Start at the nose.</div>
+<script>
+let tray=document.querySelector('canvas'),p=tray.getContext('2d'),shape=new Path2D('M60 295 Q47 274 71 246 L139 168 Q145 135 173 113 L154 40 Q194 56 208 99 L237 32 Q253 74 236 105 C398 86 470 239 522 403 Q540 469 587 526 Q377 606 158 519 Q280 402 251 233 Q210 278 170 264 L117 320 Q83 345 60 295 Z M158 184Q172 158 194 172 Q179 196 158 184 Z M73 284 Q66 255 91 266 Q97 276 73 284Z'),quiet=matchMedia('(prefers-reduced-motion)').matches
+function fleck(x,y,s){p.fillStyle=Math.random()<.5?'#bfd6ff':'#fffdfa';p.fillRect(x,y,s,s)}
+function start(){tray.width=tray.height=Math.ceil(tray.clientWidth*Math.min(2.5,devicePixelRatio));p.setTransform(tray.width/620,0,0,tray.height/620,0,0)
+for(let i=0;i<4300;i++){p.globalAlpha=Math.random()*.44;fleck(Math.random()*620,Math.random()*620,1)}
+p.save();p.clip(shape,'evenodd')
+for(let i=0;i<86000;i++){let x=Math.random()*620,y=Math.random()*620;p.globalAlpha=.15+.75*Math.abs(Math.cos(.01*x-.006*y));fleck(x,y,Math.random()*2.7)}
+p.restore();p.globalAlpha=.96;p.strokeStyle='#bfd6ff';p.lineWidth=1;p.setLineDash([1,3]);p.stroke(shape)
+for(let i=0;i<98;i++){let a=Math.random()*165;p.beginPath();p.moveTo(235,110+a*.56);p.bezierCurveTo(425+a,47+a,413,335+a,610,178+a*1.7);p.globalAlpha=Math.random()*.8;p.stroke()}
+p.setLineDash([]);p.globalAlpha=1;fleck(178,175,4)
+p.strokeStyle='#273794';p.lineWidth=3;p.beginPath();p.moveTo(66,301);p.quadraticCurveTo(104,315,121,290);p.stroke()
+sift(99,252)}
+function sift(x,y){
+let a=0,fall=Array.from({length:340},()=>[x+Math.random()*102-51,y+Math.random()*102-51,1+Math.random()*4])
+fall.sort((a,b)=>a[1]-b[1]);function sprinkle(){p.save();p.clip(shape,'evenodd');for(let i=0;i<(quiet?340:9)&&a<340;i++){
+let [u,v,r]=fall[a++];p.globalAlpha=.8;fleck(u,v,r)
+if(r>4.76){p.fillRect(u-7,v,18,1);p.fillRect(u,v-8,1,20)}}
+p.restore();if(a<340)requestAnimationFrame(sprinkle)}sprinkle()}
+onresize=start;start()
+tray.onpointerdown=e=>{tray.setPointerCapture(e.pointerId);paint(e)}
+let last=0
+function paint(e){if(performance.now()-last<32)return;last=performance.now();sift(e.offsetX/tray.clientWidth*620,e.offsetY/tray.clientHeight*620)}
+tray.onpointermove=e=>{if(e.buttons)paint(e)}
+tray.onkeydown=e=>{if(e.key=='Enter')sift(Math.random()*220+180,Math.random()*240+180)}
+</script></html>

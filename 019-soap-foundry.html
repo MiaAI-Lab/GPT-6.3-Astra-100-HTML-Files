@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang=en><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1"><title>Soap Foundry</title>
+<style>
+body{margin:0;background:#efe1ff;color:#5c376b;overflow:hidden}
+h1{position:absolute;inset:0;display:grid;align-content:center;text-align:center;font:normal 17vw/.91 Arial,sans-serif;letter-spacing:.035em;-webkit-text-stroke:1.5px #5c376b;color:transparent;margin:0}
+canvas{width:100%;height:100svh;position:absolute;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}canvas:focus-visible{outline:3px dotted #5c376b;outline-offset:-10px}
+em{position:absolute;bottom:5%;left:8%;font:italic 20px Georgia,serif;pointer-events:none}
+</style>
+<h1>SOAP<br>FOUNDRY</h1><canvas tabindex=0 aria-label="Interference film"></canvas><em>Pull gently.</em>
+<script>
+let film=document.querySelector('canvas'),ctx=film.getContext('webgl',{premultipliedAlpha:false}),x=0,y=0,calm=matchMedia('(prefers-reduced-motion:reduce)').matches
+if(!ctx)film.style.background='radial-gradient(ellipse closest-side,#ff538e77,#03bfbb99,transparent)'
+else{
+let prog=ctx.createProgram()
+function compile(code,type){
+let unit=ctx.createShader(type);ctx.shaderSource(unit,code);ctx.compileShader(unit);ctx.attachShader(prog,unit)}
+compile('attribute vec2 xy; void main(){gl_Position=vec4(xy,0.,1.);}',ctx.VERTEX_SHADER)
+compile(`precision highp float;
+uniform vec2 extent,hand;
+uniform float s;
+void main(){
+vec2 p=(gl_FragCoord.xy-.5*extent)/min(extent.x,extent.y);
+p/=1.-.63*exp(-4.*s);
+p-=hand*(.15+.65*exp(-12.*length(p-hand*.4)));
+float a=atan(p.y,p.x);
+float r=length(p)*2.51+.11*sin(3.*a+s*.41)+.085*cos(2.*a-s*.22);
+float z=sqrt(max(0.,1.-r*r));
+float layer=z*13.+3.*sin(p.y*8.+sin(p.x*9.+z*6.)+.21*s)+p.x*6.;
+vec3 dye=.57+.46*cos(layer+vec3(0.,2.,4.1));
+float gloss=pow(max(0.,dot(normalize(vec3(p*2.,z)),normalize(vec3(-.62,.75,.29)))),44.);
+dye+=.75*gloss+pow(r,34.)*.67;
+float alpha=.68+.27*cos(z*9.)+.2*gloss;
+if(r>1.){dye=vec3(.41,.12,.56);alpha=.21*exp(-18.*(r-1.));}
+gl_FragColor=vec4(dye,alpha);
+}`,ctx.FRAGMENT_SHADER)
+ctx.linkProgram(prog);ctx.useProgram(prog)
+let buffer=ctx.createBuffer();ctx.bindBuffer(ctx.ARRAY_BUFFER,buffer);ctx.bufferData(ctx.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),ctx.STATIC_DRAW)
+ctx.enableVertexAttribArray(0);ctx.vertexAttribPointer(0,2,ctx.FLOAT,false,0,0)
+let locate=k=>ctx.getUniformLocation(prog,k)
+function show(t){
+ctx.uniform2f(locate('hand'),x,y);ctx.uniform1f(locate('s'),calm?4:t/1000);ctx.drawArrays(ctx.TRIANGLE_STRIP,0,4)
+if(!calm)requestAnimationFrame(show)}
+onresize=()=>{let d=Math.min(devicePixelRatio,1.7);film.width=d*film.clientWidth;film.height=d*film.clientHeight;ctx.viewport(0,0,film.width,film.height);ctx.uniform2f(locate('extent'),film.width,film.height);if(calm)show(0)}
+function pull(e){x=e.clientX/innerWidth-.5;y=.5-e.clientY/innerHeight;if(calm)show(0)}
+film.onpointerdown=pull;film.onpointermove=e=>{if(e.buttons)pull(e)}
+onkeydown=e=>{let k=e.key;x=Math.min(.5,Math.max(-.5,x+.06*((k=='ArrowRight')-(k=='ArrowLeft'))));y=Math.min(.5,Math.max(-.5,y+.06*((k=='ArrowUp')-(k=='ArrowDown'))));if(calm)show(0)}
+onresize();if(!calm)show(0)}
+</script></html>

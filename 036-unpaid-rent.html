@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang=en><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1"><title>Unpaid Rent</title>
+<style>
+body{color:#23172b;background:repeating-linear-gradient(120deg,transparent 0 2px,#23172b08 2px 3px),#faa9a0;margin:0;min-height:100svh;display:grid;align-content:center;padding:0 4vw;font:900 2.3vmin Arial}
+h1{font:inherit;display:flex;justify-content:space-between;border-block:4px solid;padding:.5em 0;letter-spacing:.15em}
+main{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+button{color:#faa9a0;background:#23172b;position:relative;border:0;cursor:pointer;padding:0;font:1000 4.35vw system-ui;height:min(20vh,17vw);letter-spacing:-.08em;overflow:hidden}
+button:after{content:attr(data-rate);position:absolute;inset:0;display:grid;place-content:center;letter-spacing:-.095em;font:900 min(9vw,11vh) Arial;color:#23172b;background:linear-gradient(135deg,#faff72 83%,#808338 84%,#fffdb1 92%,transparent 93%);transition:transform .53s cubic-bezier(.73,.01,.18,.99);animation:slap .54s cubic-bezier(.87,0,.87,.39) backwards}
+button:nth-child(even):after{background:repeating-linear-gradient(90deg,#23172b 0 1px,#faff72 1px 3px,#23172b 3px 6px,#faff72 6px 7px)top center/80% 13% no-repeat,linear-gradient(135deg,#faff72 83%,#aeae6d 84%,#fffdb1 92%,transparent 93%);font-family:'Times New Roman';font-style:italic}
+button:nth-child(n+5):after{animation-delay:.21s}
+button:nth-child(n+9):after{animation-delay:.42s}
+@keyframes slap{from{scale:1.8;opacity:0}}
+button:is(:hover,:focus):after,input:checked~main button:after{transform:translate(-110%,-70%) skew(25deg) scaleY(.45)}
+label{margin-top:2vh;justify-self:end;cursor:pointer;display:flex;align-items:center;gap:8px}
+input{appearance:none;position:absolute;bottom:0;left:0}
+label:before{content:'×';font-size:2em;border:3px solid;line-height:1;width:1em;text-align:center}
+input:checked~label:before{background:#23172b;color:#faa9a0}
+input:focus-visible~label,button:focus-visible{outline:4px solid white;outline-offset:-4px}
+@media(max-aspect-ratio:4/5){main{grid-template-columns:1fr 1fr}button{height:12vh;font-size:8vw}button:after{font-size:16vw}body{font-size:3vw}}
+@media(prefers-reduced-motion:reduce){button:after{animation:none;transition:none}}
+</style>
+<h1>UNPAID RENT <span>FEE SCHEDULE / XII</span></h1>
+<input id="evict" type="checkbox"><main>
+<button data-rate="$19">THIS</button><button data-rate="20¢">MONTH</button><button data-rate="$32">YOU</button><button data-rate="$41">PAY</button>
+<button data-rate="80¢">FOR</button><button data-rate="$13">THE</button><button data-rate="$54">AIR</button><button data-rate="$70">YOU</button>
+<button data-rate="$26">USED</button><button data-rate="01¢">TO</button><button data-rate="$38">SAY</button><button data-rate="$99">NO.</button></main><label for="evict">EVICT ALL STICKERS</label></html>

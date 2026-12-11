@@ -1,0 +1,14 @@
+TITLE
+The Lost Porters
+
+PROMPT
+Descend through a geological core of suitcases with a lone yellow baggage tag. Make the coal #211624 ground dense with streaks and stones, cases in #ce5732 leather with #ffd682 hardware. Cut an industrial survey ruler along the left wall with rotated depth codes. Tension the tag string on entry. Scroll to follow the tag deeper into ever larger buried cases, each identified by a chilling miniature lost-property report. Finish the story at bedrock.
+
+DESCRIPTION
+Under the lost property depot lies a much older station.
+
+VISUAL TECHNIQUES
+Layered SVG luggage, sediment curves, fixed swinging ticket.
+
+INTERACTION MODEL
+Vertical travel lowers the ticket through five successive finds.

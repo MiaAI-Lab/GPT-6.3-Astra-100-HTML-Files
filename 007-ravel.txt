@@ -1,0 +1,16 @@
+TITLE
+Ravel
+
+PROMPT
+An arcade loom in mint #acf0ce, raspberry #bf0054 and aubergine #231048. Suspend four tilted, brass-rimmed striped wood bobbins on threads of different colors below a huge aubergine scoreboard. Make them drop and rebound like springs. Catch the highlighted spool with a chunky corresponding key at the foot of its lane. Every hit weaves a colored stripe into a tiny fabric history. Reward streaks, give a slower option for reduced motion, keep the language brisk.
+
+DESCRIPTION
+A four-finger textile game leaves a woven record of the player's reflexes.
+
+VISUAL TECHNIQUES
+- DOM spring integration
+- Ribbed gradients
+- Woven score tape
+
+INTERACTION MODEL
+Press the matching letter or tap the lane with the white bobbin before it changes.

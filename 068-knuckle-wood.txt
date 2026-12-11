@@ -1,0 +1,16 @@
+TITLE
+Knuckle Wood
+
+PROMPT
+A giant carved hand unfolds against walnut #502819. Use deep engraved rings and turned amber #cd8035 cylinders with cream #ffeea8 incised syllables. Invite the visitor to play four audible knocks on the different fingers, recording each above the hand. After four, the giant knocks the sequence back in reverse, glowing at the corresponding joints. Make the text brief and ritualistic.
+
+DESCRIPTION
+A forest giant speaks in mirrored percussion.
+
+VISUAL TECHNIQUES
+Multiple damped harmonics
+Incised letter shadows
+Articulated wood joints
+
+INTERACTION MODEL
+Tap four fingers to play wood knocks and listen to the reverse reply.

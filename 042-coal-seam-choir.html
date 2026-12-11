@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Coal Seam Choir</title><meta name=viewport content="width=device-width,initial-scale=1">
+<style>
+body{margin:0;background:#261819;color:#efe4be;font-family:Georgia;text-align:center;overflow:hidden}
+h1{margin:5vh 0 1vh;font:normal 6.7vw/1 Georgia;letter-spacing:.105em}
+small{font:italic clamp(15px,1.6vw,30px) Georgia;color:#ffaf84}
+main{position:absolute;inset:25% 0 0;display:flex;background:repeating-linear-gradient(173deg,#130b0b 0 4%,#502925 4.1%,#130b0b 4.5% 7%)}
+button{background:repeating-linear-gradient(var(--dip),#ff7947 0 1px,#532c24 2px,#261819 4px 13px,#36201c 13px 17px,#1c1010 17px 38px,#452420 38px 44px);flex:1;position:relative;border:0;cursor:pointer;color:#efe4be;clip-path:polygon(0 0,98% 0,92% 15%,99% 19%,87% 53%,100% 65%,89% 100%,2% 100%,9% 71%,0 37%,11% 26%);animation:crack .88s cubic-bezier(.87,.01,.07,.97) backwards}
+@keyframes crack{from{clip-path:polygon(0 0,100% 0,100% 15%,100% 19%,100% 53%,100% 65%,100% 100%,0 100%,0 71%,0 37%,0 26%);filter:brightness(.33)}}
+span{position:absolute;left:50%;top:4%;transform:translateX(-50%);font:clamp(14px,2vw,24px) Georgia;white-space:nowrap;background:#261819;padding:.16em}
+i{position:absolute;top:var(--depth);left:50%;width:2vmin;height:3.4vmin;transform:translate(-50%);border:.4vmin solid #261819;background:#efe4be;border-radius:45% 45% 6% 6%;box-shadow:0 0 1vmin #ff7947,0 0 5vmin 2vmin #ff794799}
+i:before{content:'';position:absolute;bottom:100%;width:2px;height:80vh;left:48%;background:#efe4be77}
+button:is(:hover,:focus-visible){filter:brightness(1.6);background-color:#ff7947}
+@media(prefers-reduced-motion:reduce){button{animation:none}}
+</style>
+<h1>Coal Seam Choir</h1><small>For the seven below · Play a shaft</small><main></main>
+<script>
+let pit=document.querySelector('main'),audio
+;[110,130.81,146.83,164.81,196,220,261.63].forEach((pitch,index)=>{
+let shaft=pit.appendChild(document.createElement('button'))
+shaft.style.cssText='--dip:'+[168,191,176,158,192,170,186][index]+'deg;--depth:'+ [38,24,45,31,51,19,34][index]+'%'
+shaft.innerHTML='<span>0 '+(index+1)+'</span><i></i>'
+shaft.onclick=()=>{
+audio??=new AudioContext();audio.resume()
+let now=audio.currentTime
+for(let [multiple,volume] of [[1,.12],[2,.054],[3,.032],[4.005,.032],[1.5,.049],[6.01,.015]]){
+let tone=audio.createOscillator(),gain=audio.createGain()
+tone.frequency.value=pitch*multiple
+gain.gain.setValueAtTime(0,now);gain.gain.linearRampToValueAtTime(volume,now+.24);gain.gain.exponentialRampToValueAtTime(.0001,now+3.5)
+tone.connect(gain);gain.connect(audio.destination);tone.start();tone.stop(now+3.6)}
+if(!matchMedia('(prefers-reduced-motion)').matches)shaft.lastElementChild.animate([{offset:.64,top:'91%',filter:'brightness(2.5)'},{offset:1,top:'var(--depth)'}],{duration:3200,easing:'cubic-bezier(.29,.45,.28,1)'})}})
+</script></html>

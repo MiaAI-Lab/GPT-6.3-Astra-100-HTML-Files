@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang=en><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Low Tide Letters</title>
+<style>
+body{margin:0;height:265vh;background:#fff1ec;color:#a62b47}
+article{position:fixed;inset:0;background:radial-gradient(#a62b4730 .6px,transparent .9px) 0/7px 9px;font:italic min(6.4vw,5svh) Georgia,serif}
+p{position:absolute;left:9%;top:3%;transform:rotate(-5deg)}
+p+p{top:49%;left:auto;right:10%;rotate:8deg}
+small{font-size:.63em}
+svg{position:fixed;width:100%;height:100%;inset:0}
+</style>
+<article><p><small>West beach, 6 June</small><br>Would you come back<br>if I put the stairs in?<br>　　　　　Lou</p>
+<p>Lou, my darling,<br>I never minded the ladder.<br>It was the way you pulled<br>it up behind you.<br>　　　　　　　　M.</p></article>
+<svg viewBox="0 0 900 900" preserveAspectRatio="none"><defs><linearGradient id="sea" x2="0" y2="1"><stop stop-color="#64c4b4"/><stop offset=".32" stop-color="#067974"/><stop offset="1" stop-color="#002c43"/></linearGradient></defs><g id="surf"></g></svg>
+<script>
+let ink=''
+for(let j=0;j<115;j++){
+let d=''
+for(let i=-40;i<=940;i+=4){
+let y=11*j+39*Math.cos(i*.011+j*.067)+21*Math.sin(i*.023-j*.045)+8*Math.cos(i*.06+j*.24)+Math.random()*5
+d+=(d?'L':'M')+i+' '+y.toFixed(1)}
+ink+='<path d="'+d+(j?'':'V1400H-40Z')+'" fill="'+(j?'none':'url(#sea)')+'" stroke="#fff1ec" stroke-width="'+(j<6?5:1)+'" opacity="'+(j?Math.random()*.7+.1:1)+'"/>'
+}
+for(let i=0;i<900;i++){let x=Math.random()*900;ink+='<circle cx="'+x+'" cy="'+(39*Math.cos(x*.011)+21*Math.sin(x*.023)+Math.random()**3*142+12)+'" r="'+Math.random()*5+'" fill="none" stroke="#fff1ec"/>'}
+surf.innerHTML=ink
+let calm=matchMedia('(prefers-reduced-motion:reduce)').matches
+function tide(t){surf.setAttribute('transform','translate(0 '+(376+482*scrollY/(document.body.offsetHeight-innerHeight)+(calm?0:13*Math.sin(t/850)))+')');if(!calm)requestAnimationFrame(tide)}
+if(calm)onscroll=()=>tide(0)
+tide(0)
+</script><div style="position:absolute;top:82svh;width:100%;text-align:center;color:white;font:italic 22px Georgia,serif">Scroll with the ebb ↓</div></html>

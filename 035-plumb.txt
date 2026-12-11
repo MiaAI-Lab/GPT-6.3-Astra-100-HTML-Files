@@ -1,0 +1,14 @@
+TITLE
+Plumb
+
+PROMPT
+Build a surveyor's proof of a leaning office. In #cfc6bc gritty daylight, push enormous foreshortened #28221e window bays down the left half. On the right hang a turned lead plummet from a red #e43621 string above a vernier measuring rail. Start with a loose swing through datum. Drag the bob and let go to sketch its pendulum arc under gravity. Typeset the tilt as a measured fraction against the wall.
+
+DESCRIPTION
+A field test for gravity on a suspicious site.
+
+VISUAL TECHNIQUES
+Perspective facade, angular integration, fading graphite trace.
+
+INTERACTION MODEL
+Drag or nudge the instrument and watch its error decay.

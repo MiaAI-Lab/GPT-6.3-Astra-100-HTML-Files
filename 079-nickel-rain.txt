@@ -1,0 +1,14 @@
+TITLE
+Nickel Rain
+
+PROMPT
+Set a round pocket mint of blackened #28302e steel into a ribbed green field. Cut radial teeth around its edge. Put #8bfbb1 pins inside, a square mechanical counter and a brass winding control. Strike five-cent pieces in #e6ae55 with a curved milled legend. Ricochet the first coin off the pins on entry. Each wind creates a new shower that falls between the pins, bounces off the rim and finally drops through the collection slot. Keep copy terse as cast machine instructions.
+
+DESCRIPTION
+A palm-sized mechanism that pays out as often as its owner wants.
+
+VISUAL TECHNIQUES
+DOM collisions, radial machining marks, embossed numerals and brass bevels.
+
+INTERACTION MODEL
+Wind the mint to shower the pegs and increment the collected cents.

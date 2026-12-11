@@ -1,0 +1,16 @@
+TITLE
+Hunger Star
+
+PROMPT
+Ignite a hungry sun in aubergine vacuum #17081a. Wrap its eclipsed disc with a writhing, filamentary #ff4a16 and #ffe37a corona. Place a tiny spaced Greek designation inside the dark disc with a terse instruction to feed it. Each touch should twist a local vortex and fling incandescent matter around the nearest limb. Make the initial ignition quick and violent.
+
+DESCRIPTION
+A solar feeding ritual played out across a living eclipse.
+
+VISUAL TECHNIQUES
+Polar coordinates
+Sine domain warping
+Hot exponential falloff
+
+INTERACTION MODEL
+Touch the sky or press Enter to inject a flare.

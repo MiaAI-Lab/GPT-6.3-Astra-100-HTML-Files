@@ -1,0 +1,14 @@
+TITLE
+Long Lunch
+
+PROMPT
+One ludicrously long noodle curls down a #fc6038 chilli field linking a flour mill to a soup bowl. Use fried #551600 block printing, buttery #ffeead cord, off-axis action verbs and tiny comic directions. Chopsticks pluck the noodle open to start. Scroll down to chase the highlighted strand into a bowl of broth that fills and bubbles as the journey ends.
+
+DESCRIPTION
+A kitchen epic follows a strand of dough.
+
+VISUAL TECHNIQUES
+Stroked noodle path, soup clipping, scroll progress.
+
+INTERACTION MODEL
+Travel down the noodle to pour the broth.

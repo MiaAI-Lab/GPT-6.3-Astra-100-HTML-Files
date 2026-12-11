@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang=en><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1"><title>Tangelo Bureau</title>
+<style>
+body{margin:0;background:#ffd5ad;display:grid;place-content:center;min-height:100svh;color:#512009}
+main{width:min(94vw,140vh);display:grid;grid-template-columns:repeat(5,1fr)}
+button{border:0;background:none;padding:0;position:relative;cursor:crosshair;transition:rotate .23s ease-out}
+button:hover{rotate:-7deg}button:focus-visible{outline:4px dashed #512009}
+canvas{display:block;width:100%;filter:drop-shadow(.4vw 1vw .43vw #81280980)}
+section{grid-column:span 2;background:#fff5c8;transform:rotate(4deg);box-shadow:1px 8px 14px #51200950;margin:6%;padding:5%;border:3px double;font:bold min(1.5vw,2.2vh) Arial,sans-serif;align-self:center}
+strong{font:1000 3.6em/.79 system-ui;letter-spacing:-.08em;display:block;margin-bottom:.22em}
+@media(max-aspect-ratio:1){main{grid-template-columns:repeat(3,1fr)}section{font-size:2.6vw}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+<main id=crate><section><strong>TANGELO<br>BUREAU</strong>EXPORT 04 / Stamp each fruit.</section></main>
+<script>
+let ports=['MOTH BAY','NEW EDEN','OLD MOON','WIND END','NOON KEY','NORTH OZ'],serial=60
+for(let i=0;i<13;i++){
+let b=document.createElement('button'),c=document.createElement('canvas'),g=c.getContext('2d')
+b.ariaLabel='Stamp fruit '+(i+1);crate.append(b);b.append(c);c.width=c.height=500
+g.translate(250,250);g.rotate(Math.random()*1.8-.9)
+let l=g.createRadialGradient(-92,-101,3,0,0,232)
+;['#ffb929','#ff7910','#fd4800','#c32e02','#f94b00'].forEach((a,j)=>l.addColorStop([0,.48,.75,.96,1][j],a))
+g.fillStyle=l;g.arc(0,0,232,0,7);g.fill()
+for(let k=0;k<11500;k++){let x=Math.random()*460-230,y=Math.random()*460-230;if(x*x+y*y<52500){g.fillStyle=k%2?'#79160045':'#fff49e55';g.fillRect(x,y,2,3)}}
+g.fillStyle='#234c20';g.fill(new Path2D('M0 -160Q68 -268 212 -200Q120 -96 0 -160'))
+g.strokeStyle='#acba39';g.lineWidth=3;g.stroke(new Path2D('M0 -160Q110 -202 188 -197'))
+let blank=g.getImageData(0,0,500,500)
+b.onclick=()=>{
+g.putImageData(blank,0,0);g.save();g.rotate(-.4);g.translate(0,28);g.fillStyle='#fff5c8';g.beginPath();g.arc(0,0,126,0,7);g.fill();g.fillStyle=g.strokeStyle='#512009';g.textAlign='center'
+for(let r of [75,116]){g.beginPath();g.arc(0,0,r,0,7);g.stroke()}
+g.font='900 52px Arial';g.fillText(++serial,0,17);let s=ports[serial%6]+' • PASS • ';b.ariaLabel='Stamped '+s
+g.font='bold 31px Arial';for(let a of s){g.fillText(a,0,-84);g.rotate(6.283/s.length)}g.restore()
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)c.animate({scale:[1,.88,1]},270)}
+if(i==1||i==9)b.click()
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)b.animate({transform:['translateY(-50%) rotate(-80deg)','none']},{duration:520,delay:i*51,easing:'cubic-bezier(.1,.8,.5,1.2)',fill:'backwards'})
+}
+</script></html>

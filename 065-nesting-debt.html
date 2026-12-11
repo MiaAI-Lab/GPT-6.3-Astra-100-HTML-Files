@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Nesting Debt</title>
+<style>
+body{background:linear-gradient(#d4f7ff 66%,#9adbd8 66%);display:grid;place-content:center;min-height:100svh;margin:0;font:bold 2.4vmin Arial,sans-serif;color:#036960}
+main{width:min(90vw,103vh);perspective:140vh}
+header,section{border:2vmin solid #036960;outline:2px dashed #d4f7ff;outline-offset:-1.2vmin;background:repeating-linear-gradient(90deg,#03696022 0 2%,transparent 2% 5%),#bde1be;border-radius:5vmin;position:relative;box-shadow:inset 0 1em 2em #03545288,0 2vmin #02433c}
+header{height:27vh;display:flex;align-items:center;justify-content:space-around;transform-origin:bottom;animation:lid 1.25s cubic-bezier(.17,.76,.25,1)}
+@keyframes lid{from{transform:rotateX(-160deg)}}
+section{height:36vh;overflow:hidden;box-shadow:inset 0 1em 2em #03545288,0 4vmin #02433c,0 6vmin 5vmin #03696066}
+h1{background:#f99c0b;border:6px solid white;padding:.6em;line-height:.86;font:1000 5.4vmin/.85 Arial;letter-spacing:-.06em;clip-path:polygon(8% 0,92% 0,100% 50%,92% 100%,8% 100%,0 50%);margin:0;color:#073536}
+b{border-radius:100%;width:18vmin;aspect-ratio:1;background:#036960;color:white;border:4px solid;display:grid;place-content:center;text-align:center;border-style:double}
+i{position:absolute;left:0;top:0;border-radius:13%;background:linear-gradient(90deg,transparent 16%,#764122 16% 23%,transparent 23% 77%,#764122 77% 84%,transparent 84%),var(--c);box-shadow:inset 0 -.1em #0003,0 .1em .1em #03696088;display:grid;place-content:center;font:bold 30% monospace}
+i:before{content:"";position:absolute;inset:-19% 33% 96%;border:.08em solid #47321e}
+nav{display:flex;justify-content:center;gap:4%;margin-top:7vmin}
+button{background:#f99c0b;border:.23em outset #ffc562;padding:.6em 1em;color:#142e1f;font:900 max(14px,2.4vmin) Arial;cursor:pointer}
+button:focus-visible{outline:3px dashed #142e1f;outline-offset:3px}
+button:hover{background:#fff3b5}button:active{border-style:inset}
+@media(prefers-reduced-motion){header{animation:none}}
+</style>
+<main><header><h1>NESTING<br>DEBT</h1><b>ONE<br>BAG<br>ONLY</b></header><section></section><nav><button id=pack>PACK A BAG</button><button id=empty>DECLARE</button></nav></main>
+<script>
+const trunk=document.querySelector('section'),bags=[]
+pack.onclick=()=>{
+let el=document.createElement('i'),s=Math.max(.061,.28*.89**bags.length)
+el.style.setProperty('--c',['#f99c0b','#ed7b61','#f4e1b8','#218592'][bags.length%4])
+trunk.append(el);bags.push({el,s,x:.3+Math.random()*.3,y:-.1,dx:Math.random()*.013-.0065,dy:0,rot:Math.random()*120-60})
+if(bags.length>46)bags.shift().el.remove()}
+empty.onclick=()=>{trunk.replaceChildren();bags.length=0}
+for(let j=0;j<5;j++)pack.click()
+function drop(){
+let w=trunk.clientWidth,h=trunk.clientHeight
+for(let b of bags){
+let d=Math.min(w*b.s,h*.64),floor=1-d*.69/h
+b.dy+=.0016;b.y+=b.dy;b.x+=b.dx
+if(b.y>floor||matchMedia('(prefers-reduced-motion)').matches){b.y=floor;b.dy*=-.57;b.dx*=.8;b.rot*=.71}
+if(b.x<0||b.x>1-d/w){b.x=Math.max(0,Math.min(1-d/w,b.x));b.dx*=-.8}
+b.el.style.width=d+'px';b.el.style.height=d*.67+'px';b.el.style.fontSize=d*.42+'px'
+b.el.style.transform='translate('+b.x*w+'px,'+b.y*h+'px) rotate('+b.rot+'deg)'}
+requestAnimationFrame(drop)}
+drop()
+</script></html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Pinstripe</title>
+<style>
+body{background:#f2f2ef;color:#212229;margin:0;font:2.1vw/1.3 "Times New Roman",serif}
+svg{position:sticky;float:right;width:61%;height:100svh;top:0}
+article{width:29%;padding:0 5%;height:100svh;display:flex;flex-direction:column;justify-content:center;text-align:justify}
+h1{font:normal 10vw/.82 Times,serif;letter-spacing:-.08em;margin:.25em 0}
+small{letter-spacing:.35em;font-size:.54em;border-bottom:1px solid;padding:.8em 0}
+#lapel{transform-origin:300px 383px;animation:join 1.45s cubic-bezier(.22,.75,.29,1)}
+@keyframes join{from{rotate:-28deg}}
+@media(orientation:portrait){svg{position:fixed;width:100%;height:61svh}article{padding:61svh 8vw 0;width:84%;height:39svh;font-size:2.5vh}h1{font-size:7vh}small{font-size:1.5vh}}
+@media(prefers-reduced-motion){#lapel{animation:none}}
+</style>
+<svg viewBox="0 0 600 760" preserveAspectRatio="none">
+<defs>
+<pattern id="wall" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#f2f2ef"/><path d="M5 0V10" stroke="#212229" stroke-width="2"/></pattern>
+<pattern id="cloth" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-13)"><rect width="10" height="10" fill="#212229"/><path d="M5 0V10" stroke="#8e92a5"/></pattern>
+</defs>
+<rect width="600" height="760" fill="url(#wall)"/>
+<g id="coat" stroke="#212229" stroke-width="3">
+<path fill="url(#cloth)" d="M0 760 51 204Q54 154 102 142L240 85H361L514 147Q540 151 550 231L600 760Z"/>
+<path fill="#f2f2ef" d="M215 105 300 395 390 109 346 65H253Z"/>
+<path fill="#212229" d="M275 130H325L312 162 339 282 300 392 265 288 286 162Z"/>
+<path fill="#f2f2ef" d="M253 64 300 128 250 189 222 90ZM346 64 300 128 350 189 378 90Z"/>
+<path id="lapel" fill="url(#cloth)" d="M250 73 160 161 207 182 158 196 300 421Z"/>
+<use href="#lapel" transform="translate(600) scale(-1 1)"/>
+<path d="M403 270L492 259 490 276 403 289ZM127 760 147 296M485 760 461 300M300 407V760" stroke="#8e92a5" fill="#212229"/>
+<circle cx="317" cy="452" r="9" fill="#8e92a5"/><circle cx="317" cy="539" r="9" fill="#8e92a5"/>
+</g></svg>
+<article><small>ESSAY &nbsp; / &nbsp; XVII</small><h1>Pin<br><i>stripe</i></h1>He arrived at the office in a suit the colour of the lift doors. By lunch he had learnt the grain of the walls.</article>
+<article><small>ON FITTING IN</small><h1>By<br><i>five</i></h1>His secretary could pass a letter through him. At six the cleaner found his pen suspended in the air.</article>
+<script>
+onscroll=()=>{let z=Math.min(1,scrollY/innerHeight)
+document.getElementById('cloth').setAttribute('patternTransform','rotate('+(-13*(1-z))+')')
+document.getElementById('coat').style.opacity=1-z**2}
+onscroll()
+</script></html>

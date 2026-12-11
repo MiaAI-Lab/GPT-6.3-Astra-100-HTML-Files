@@ -1,0 +1,16 @@
+TITLE
+The Bellkeeper
+
+PROMPT
+A haunted belfry on mulberry #400f2d. Suspend three ornamental bronze #ffbb53 bells from unseen ropes at different elevations along an arc, largest in the middle. Let the pendulums settle. Beneath them set a tall cream #ffe8cb serif invocation. Each toll should shimmer with metallic partials and summon a pale face inside that bell, alongside one line of the vanished keeper’s testimony. No sound until a visitor rings.
+
+DESCRIPTION
+Three witnesses to a disappearance speak through a bell tower.
+
+VISUAL TECHNIQUES
+- Scalloped metal silhouettes
+- Ghostly negative space
+- Inharmonic synthesis
+
+INTERACTION MODEL
+Ring each bell and read the account it gives.

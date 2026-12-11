@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang=en><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1"><title>Tumble Dry</title>
+<style>
+body{margin:0;min-height:100svh;background:repeating-linear-gradient(55deg,#f5ebfb 0 2px,#ede1f2 2px 3px);display:grid;place-content:center;overflow:hidden;color:#723b71;text-align:center;font:500 12px system-ui;letter-spacing:.24em}
+svg{width:99vmin;height:84vmin;overflow:visible}
+rect{animation:round 1.68s cubic-bezier(.6,-.05,.14,1) both}
+@keyframes round{from{rx:0}to{rx:160px}}
+text{font:500 23px system-ui;letter-spacing:9px;fill:#723b71}
+use{animation:wash 6s cubic-bezier(.23,.68,.31,.98) var(--d) infinite alternate}
+@keyframes wash{0%,21%{translate:0 -204px}50%{translate:0 -214px}78%{translate:0 -264px}100%{translate:0 -204px}}
+path.fold{animation:knead 5s ease-in-out var(--d) infinite alternate}
+@keyframes knead{from{transform:scale(.85,1.1)}to{transform:scale(1.2,.74)}}
+p{margin:0}
+@media(prefers-reduced-motion:reduce){use,path.fold,rect{animation:none}use{translate:0 -204px}}
+</style>
+<svg viewBox="-285 -285 570 570">
+<defs>
+<path id="tub" d="M-21 -13L-16 14H16L21 -13M-19 -6Q-14 0 -9 -6T1 -6T11 -6T20 -6"/>
+<path id="iron" d="M-19 12Q-18 -3 -7 -3H14L12 -13H-9M14 -3L18 12H-19Z"/>
+<path id="dry" d="M-15 -15H15V15H-15ZM-13 0A13 13 0 1 0 13 0A13 13 0 1 0 -13 0"/>
+<path id="bleach" d="M0 -18L18 14H-18Z"/>
+<path id="seal" d="M-285 0A285 285 0 0 1 285 0"/>
+</defs>
+<rect x="-160" y="-160" width="320" height="320" fill="#fdf9ff" stroke="#954e94" stroke-width="8" rx="160"/>
+<circle r="176" stroke="#227f85" stroke-width="2" stroke-dasharray="1 5" fill="none"/>
+<g id="load"></g><g id="care" fill="none" stroke-width="3"></g>
+<text text-anchor="middle"><textPath startOffset="50%" href="#seal">TUMBLE DRY</textPath></text>
+</svg><p>OP. 09 &nbsp; DELICATE CYCLE</p>
+<script>
+let shapes=['tub','iron','dry','bleach'],load=document.querySelector('#load'),care=document.querySelector('#care')
+for(let j=0;j<24;j++){
+let tone=j%2?'#954e94':'#227f85'
+care.innerHTML+='<g transform="rotate('+15*j+')"><use href="#'+shapes[j%4]+'" stroke="'+tone+'" style="--d:'+(-j*.43)+'s"/></g>'
+load.innerHTML+='<g transform="rotate('+(j*15)+')"><path class="fold" style="--d:'+(-j*.38)+'s" d="M0 -133C98 -115 103 47 0 72S-42 -56 0 -133Z" stroke="'+tone+'" stroke-width="1.6" fill="'+tone+'" fill-opacity=".12"/></g>'}
+</script></html>

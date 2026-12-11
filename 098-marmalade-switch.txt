@@ -1,0 +1,14 @@
+TITLE
+Marmalade Switch
+
+PROMPT
+Operate a curving freight yard for jam. A berry #ff7764 painted board, cream #f7efba trestles, deep #551434 rails. Three tiny pantry sheds carry reverse labels for apricot, damson and quince. Roll a glass jar down the common line on entry, stopping at a fork. Show a narrow manifest of upcoming jars. The operator selects a siding with numbered keys or touch, sending the jar smoothly to a pantry. Six correct deliveries finish the shift. Bounce a misdirected jar back to the junction.
+
+DESCRIPTION
+A little dispatch challenge at the orchard packing station.
+
+VISUAL TECHNIQUES
+Canvas Bézier railway, reusable jar drawing, animated route feedback and live manifest.
+
+INTERACTION MODEL
+Match the jar initial to the shed using 1–3 or the labeled routes. Restart after six.

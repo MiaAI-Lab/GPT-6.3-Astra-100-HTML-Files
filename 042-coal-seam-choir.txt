@@ -1,0 +1,14 @@
+TITLE
+Coal Seam Choir
+
+PROMPT
+An underground pipe organ grows from torn #261819 mine faces. Seven unequal vertical shafts break apart from a solid rock face. In the cracks draw ember #ff7947 strata, small #efe4be miners' numerals spaced by hand, and dangling lamps. Play each column to send a blazing lamp down its depth, trailing a solemn chord. Write the title like a mine dedication. Let notes overlap.
+
+DESCRIPTION
+The pit is a cathedral measured in depth and pitch.
+
+VISUAL TECHNIQUES
+Clipped strata, lamp fall, synthetic organ partials.
+
+INTERACTION MODEL
+Strike numbered shafts for descending light and sustained chords.

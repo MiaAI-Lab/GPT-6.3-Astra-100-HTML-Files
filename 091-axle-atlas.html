@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Axle Atlas</title><style>
+body{background:linear-gradient(90deg,#86a1fa24 1px,transparent 1px),linear-gradient(#86a1fa24 1px,#fafbff 1px);background-size:22px 22px;margin:0;display:grid;place-content:center;min-height:100svh;color:#193867;font:clamp(15px,1.5vw,24px) system-ui}
+svg{width:min(96vw,83vh);display:block;margin:auto}
+h1{font-size:1.15em;letter-spacing:.4em;margin:0;text-align:center}
+output{display:block;padding:.7em 1em;max-width:33em;text-align:center;border-top:3px double}
+g[tabindex]{cursor:pointer;animation:explode .84s cubic-bezier(.5,.03,.08,1.14)}
+g[tabindex]:is(:focus,:hover,[aria-pressed=true]) path{fill:#86a1fa}
+g[tabindex][aria-pressed=true] g{animation:turn 12s linear infinite}
+text{font:700 19px monospace;fill:#193867;stroke:none;letter-spacing:.13em}
+#trace{stroke-dasharray:1;animation:lay 2s ease-out}
+@keyframes lay{from{stroke-dashoffset:1}}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes explode{from{transform:translate(320px,320px) scale(.2)}}
+@media(prefers-reduced-motion:reduce){svg *{animation:none!important}}
+</style>
+<h1>AXLE ATLAS</h1><svg viewBox="0 0 640 640" fill="none" stroke="#193867">
+<circle cx="320" cy="320" r="311" stroke-dasharray="1 5.51" stroke-width="9"/><circle cx="320" cy="320" r="297"/><circle cx="320" cy="320" r="211" stroke-width="13" stroke="#86a1fa"/><circle cx="320" cy="320" r="129"/>
+<g transform="translate(320 320)"><path d="M-310 0H310M0-310V310"/><circle r="38" stroke-width="10"/><circle r="24" fill="#86a1fa"/><path id="trace" stroke-width="2" pathLength="1"/></g></svg>
+<output></output>
+<script>
+const plate=document.querySelector('svg'),trace=document.getElementById('trace'),lore=['Skipped every fourth cobble.','Bucked at the smell of rain.','Took left turns unassisted.','Shed a tooth in the village square.','Rang a high C going uphill.','Arrived a day before its rider.']
+function polar(a,r){return [r*Math.cos(a),r*Math.sin(a)]}
+let nodes=[]
+for(let n=0;n<6;n++){
+let angle=Math.PI*n/3-Math.PI/2,[x,y]=polar(angle,211),teeth=8+n*3,line=[],spokes=''
+for(let j=0;j<teeth*4;j++)line.push(polar(j*Math.PI/(2*teeth),([74,74,61,61][j%4])+Math.sin(j*Math.PI/teeth*(n+1))*5).join(','))
+for(let j=0;j<n+3;j++)spokes+='<path d="M0 0V52" stroke-width="8" transform="rotate('+j*360/(n+3)+')"/><circle cy="52" r="4" fill="#fafbff" transform="rotate('+j*360/(n+3)+')"/>'
+plate.insertAdjacentHTML('beforeend',`<g tabindex="0" role="button" aria-label="Part ${n+1}" transform="translate(${320+x} ${320+y})"><circle r="81" fill="#fafbff"/><g stroke-width="3"><path d="M${line.join('L')}Z" fill="#fafbff"/><circle r="50" fill="#fafbff"/>${spokes}<circle r="21" fill="#86a1fa"/><circle cx="${n+2}" r="9" fill="#fafbff"/></g><text transform="rotate(${n*60})" text-anchor="middle" y="101">P·0${n+1}</text></g>`)
+let node=plate.lastChild;nodes.push(node)
+function inspect(){
+nodes.forEach(v=>v.setAttribute('aria-pressed',v===node))
+let d=''
+for(let k=0;k<=1000;k++){let a=k*Math.PI/500,ratio=n+2;d+=(k?'L':'M')+(81*Math.cos(a)+39*Math.cos(a*ratio))+','+(81*Math.sin(a)-39*Math.sin(a*ratio))}
+trace.setAttribute('d',d);trace.style.animation='none';trace.getBoundingClientRect();trace.style.animation=''
+document.querySelector('output').textContent='0'+(n+1)+' / '+teeth+' teeth — '+lore[n]}
+node.onpointerenter=node.onfocus=node.onclick=inspect;if(!n)inspect()}
+</script></html>

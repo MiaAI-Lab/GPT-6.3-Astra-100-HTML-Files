@@ -1,0 +1,16 @@
+TITLE
+Nesting Debt
+
+PROMPT
+Swing open a vintage trunk in an airport sky #d4f7ff. Use dark jade #036960 leather, golden #f99c0b hardware, woven lining and stacked destination stickers. Ask the visitor to pack a bag inside a bag. A click launches a small suitcase into the lower half with a rolling bounce, progressively shrinking with every arrival. Give customs a way to empty the case.
+
+DESCRIPTION
+A luggage allowance expands inward, one miniature vacation at a time.
+
+VISUAL TECHNIQUES
+Perspective lid
+Leather corner caps
+Gravity with bounce damping
+
+INTERACTION MODEL
+Choose Pack to send a suitcase tumbling in and Declare to empty the luggage.

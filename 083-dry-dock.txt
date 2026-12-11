@@ -1,0 +1,14 @@
+TITLE
+Dry Dock
+
+PROMPT
+Build a striped red #c62350 lighthouse against a lake #73d9d4 sky. Use sharp navy #172e47 shadows, a swinging lamp, seabirds, a rock shelf and scalloped wave crests. Set geometric dock lettering down in the waves. Hover, focus or press the tower to accordion its porthole walls to one side, revealing three impossible rooms for a solitary keeper. Name them like whimsical rental listings. Let the light swing across on entry.
+
+DESCRIPTION
+A vertical dollhouse with a private universe inside each floor.
+
+VISUAL TECHNIQUES
+CSS cutouts, repeating water, dimensional shutters and tiny room diagrams.
+
+INTERACTION MODEL
+Hold the tower open to see its improbable amenities.

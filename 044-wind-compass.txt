@@ -1,0 +1,14 @@
+TITLE
+Wind Compass
+
+PROMPT
+Unspool a #de1564 silk kite on a #fffbde linen navigator's compass. Engrave a many-point #245580 rose with curved cartographer serif lettering, rhumb lines and four drifting corner islands. Drag to explore the imaginary archipelago. The thread should bend under wind and inertia between the pivot and the kite, leaving named waypoints whenever released. Make the first gesture an automatic flight.
+
+DESCRIPTION
+A small kite sews an imaginary chart into existence.
+
+VISUAL TECHNIQUES
+Radial geometry, vector inscriptions, spring-linked DOM kite.
+
+INTERACTION MODEL
+Drag or use arrow keys to chart a course.

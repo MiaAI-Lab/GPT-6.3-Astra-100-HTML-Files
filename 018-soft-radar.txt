@@ -1,0 +1,16 @@
+TITLE
+Soft Radar
+
+PROMPT
+Build a dark #101f10 pollen tracker with a lime #bcfc45 phosphor sweep, tender pink #f789d7 burrs and a squared technical tally beside the scope. Sweep once to calibrate. Scatter tiny spore clusters in an etched circular grid. The navigator jogs a beam left or right and locks an aligned specimen into a growing herbarium. Give each captured specimen a code. Reward completion with a fresh field. Match keyboard play with physical touch keys.
+
+DESCRIPTION
+A field console for a night shift at the pollen observatory.
+
+VISUAL TECHNIQUES
+- Conic persistence trail
+- Radial specimen positions
+- Phosphor glow
+
+INTERACTION MODEL
+Steer with arrows and capture with space or the panel controls.

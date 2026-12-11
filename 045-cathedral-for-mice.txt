@@ -1,0 +1,14 @@
+TITLE
+Cathedral for Mice
+
+PROMPT
+Enter the green cheese cathedral through a pinhole that rapidly widens. In #1d270b shadow and #bbce35 ripe rind, model a succession of perforated arches, ending in #ffffad light. Fly through their deep pores as the reader scrolls. Compress enormous capitals into the arches. Tell the story of an order of mice who ate their way to daylight, one chapter per tunnel.
+
+DESCRIPTION
+A scrolling mouse pilgrimage through a cheese wheel.
+
+VISUAL TECHNIQUES
+Procedural depth layers, signed apertures, animated iris.
+
+INTERACTION MODEL
+Scroll down into the nave and out the last hole.

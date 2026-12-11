@@ -1,0 +1,14 @@
+TITLE
+The Mother Mold
+
+PROMPT
+Teach a fictional foundry apprentice why a bronze pear can be hollow. Use antique initials in #aa542b, #f2dfbd paper and deep #395748 patina. Keep a large engraved pear suspended by its stem, swinging at first, then separate its concentric shells as the reader scrolls through workshop notes on the outer mold, wax and core. Label each layer exactly where it lands.
+
+DESCRIPTION
+An apprentice's notebook pulls a pear apart into its negative spaces.
+
+VISUAL TECHNIQUES
+Hatched section fills, sticky plates, scroll-linked translation.
+
+INTERACTION MODEL
+Scroll to open the mold and read the material sequence.

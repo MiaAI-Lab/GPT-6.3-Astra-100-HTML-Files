@@ -1,0 +1,16 @@
+TITLE
+Tangelo Bureau
+
+PROMPT
+Turn the window into a tightly packed export crate on peach #ffd5ad with oranges #fd4800, bitter brown #512009 and waxy green leaves. Render every pore and cast shadow. Roll the fruit into staggered rows and hide a bureaucratic packing slip among them. On pressing an orange, punch a cream circular seal with a new imaginary port, numbered and inked in bold curved letters. Keep the clerk’s voice officious.
+
+DESCRIPTION
+Fresh citrus awaits customs clearance for distant ports.
+
+VISUAL TECHNIQUES
+- Dimpled radial shading
+- Rotated glyph stamps
+- Offset packing
+
+INTERACTION MODEL
+Select fruit by touch or keyboard to assign new ports.

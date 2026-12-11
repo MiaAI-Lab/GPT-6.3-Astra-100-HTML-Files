@@ -1,0 +1,16 @@
+TITLE
+Pith
+
+PROMPT
+Make a tiny dictionary feel like travelling down an elevator shaft. Fill the screen with the tightest possible poster grotesk in cream #fff9dd, scarlet #f33326 and near-black #410d05. Start with PITH compressed into a shouting block. Scroll through its counterforms into deeper synonyms, from rind to marrow to an essential one-word answer. Offset a diagonal knife cut through each word. Pair a turning asterisk and a narrow barcode with the entries. Use exquisite terse physical definitions. The final word holds still.
+
+DESCRIPTION
+A short descent through the meanings of an orange’s soft lining.
+
+VISUAL TECHNIQUES
+- Full-screen letter scaling
+- Layered optical transitions
+- Sticky perspective
+
+INTERACTION MODEL
+Scroll slowly to dive into each definition, then reverse.

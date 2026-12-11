@@ -1,0 +1,14 @@
+TITLE
+Jubilee Engine
+
+PROMPT
+Stage a carnival procession of mechanical paper roosters through a monumental arch in #ffbe19 sun yellow, #cf174a red and #162373 blue. Snap a many-pointed sunburst open on arrival. Set a scalloped festival name over the gate. Draw the roosters with combs, curled layered tail feathers, articulated knees, wheels, rivets and striped bodies. Give the visitor a visible crank to conduct a brassy synthesized fanfare. The music must set the birds in marching motion under falling paper confetti. Stop on request.
+
+DESCRIPTION
+A public holiday for clockwork poultry. The procession waits for its conductor.
+
+VISUAL TECHNIQUES
+SVG cut-paper marionettes, trigonometric gait, layered harmonics and rhythmic fanfare.
+
+INTERACTION MODEL
+Engage the crank to hear and see the parade. Disengage to rest the ensemble.

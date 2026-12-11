@@ -1,0 +1,14 @@
+TITLE
+A Plumber's Hymn
+
+PROMPT
+Make a tiny bathroom chapel, with an alternating column of italic couplets embedded in glazed white #fafafd tiles, cobalt #1f339f water and a copper #c15c38 pipe. Let grout spread from the center and a drop swell on a brass spout. Set local hour and minute into the verse and change the last rhyming couplet every minute. The voice is someone praying quietly over a leak.
+
+DESCRIPTION
+The room keeps its own liturgy by the kitchen clock.
+
+VISUAL TECHNIQUES
+Ceramic bevels, reflective elbow joint, timed droplet.
+
+INTERACTION MODEL
+Wait for a minute boundary to hear the verse change silently.

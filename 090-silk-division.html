@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Silk Division</title>
+<style>
+body{margin:0;background:radial-gradient(#62264c,#310e3c 70%);display:grid;place-items:center;height:100svh;color:#fcbd79}
+figure{margin:0;width:min(73vw,112vh);aspect-ratio:1.45;box-shadow:0 4vh 7vh #16071d;position:relative;border:5px double #fcbd79;outline:7px solid #56b1ae;animation:drift 9s ease-in-out infinite alternate}
+canvas{display:block;width:100%;height:100%;position:absolute;background:repeating-conic-gradient(#fcbd79 0deg 8deg,#310e3c 8deg 12deg,#56b1ae 12deg 14deg)}
+figure:before,figure:after{content:'';position:absolute;width:4vw;top:0;bottom:0;right:101%;background:repeating-linear-gradient(#fcbd79 0 1px,transparent 1px 4px);mask:repeating-radial-gradient(ellipse 12% 1% at right,#000 0 70%,#0006 75% 100%)}
+figure:after{left:101%;right:auto}
+figcaption{position:absolute;bottom:0;left:50%;translate:-50% 50%;letter-spacing:.15em;background:#310e3c;padding:.4em 1em;border:1px solid;font:small-caps 13px Georgia,serif;white-space:nowrap}
+@keyframes drift{from{translate:0 -1vh}to{translate:0 1vh}}
+@media(max-aspect-ratio:1){figure{aspect-ratio:.63;width:min(79vw,48vh)}}
+@media(prefers-reduced-motion:reduce){figure{animation:none}}
+</style><figure><canvas></canvas><figcaption>silk &nbsp; • &nbsp; f(z) = 1 / z</figcaption></figure>
+<script>
+const rug=document.querySelector('canvas'),loom=rug.getContext('webgl'),pause=matchMedia('(prefers-reduced-motion:reduce)').matches
+if(loom){
+let program=loom.createProgram()
+function addShader(source,k){let s=loom.createShader(k);loom.shaderSource(s,source);loom.compileShader(s);loom.attachShader(program,s)}
+addShader('attribute vec2 a; void main(){gl_Position=vec4(a,0.,1.);}',loom.VERTEX_SHADER)
+addShader(`precision highp float;
+uniform vec2 res;
+uniform float t,weave;
+const vec3 damson=vec3(.192,.055,.235),copper=vec3(.99,.745,.474),teal=vec3(.337,.694,.682);
+void main(){
+vec2 pixel=floor(gl_FragCoord.xy/weave)*weave;
+vec2 p=(pixel-res*.5)/min(res.x,res.y)*2.;
+vec2 b=res/min(res.x,res.y)-abs(p);
+float d=min(b.x,b.y);
+vec2 r=p-.045*vec2(cos(t),sin(t));
+vec2 inv=vec2(r.x,-r.y)/max(dot(r,r),.00001);
+float a=atan(inv.y,inv.x),l=log(length(inv)+.0001);
+float flower=cos(8.*a)+.37*cos(16.*a);
+float ring=abs(fract(l*1.14-t*.15+flower*.105)-.5);
+float lattice=sin(20.*a+ring*22.)*sin(20.*a-ring*22.);
+vec3 c=mix(damson,teal,step(.18,ring));
+c=mix(c,copper,step(.34,ring));
+if(abs(lattice)<.09||mod(ring,.083)<.012)c=copper;
+if(lattice>.57)c=damson;
+if(d<.157){
+float edge=b.x<b.y?p.y:p.x;
+float diamonds=abs(fract(edge*8.)-.5)+abs(d-.078)*7.;
+c=diamonds<.42?teal:damson;
+if(abs(diamonds-.47)<.065||diamonds<.145||abs(d-.077)>.062)c=copper;
+if(mod(d,.074)<.009)c=damson;
+}
+float thread=sin(pixel.x*2.3)*cos(pixel.y*2.1);
+c*=.89+.16*thread+.13*cos(p.x*26.+t+sin(p.y*7.));
+gl_FragColor=vec4(c,1.);
+}`,loom.FRAGMENT_SHADER)
+loom.linkProgram(program);loom.useProgram(program)
+let plane=loom.createBuffer();loom.bindBuffer(loom.ARRAY_BUFFER,plane);loom.bufferData(loom.ARRAY_BUFFER,new Float32Array([-1,-1,-1,1,1,-1,1,1]),loom.STATIC_DRAW)
+loom.vertexAttribPointer(0,2,loom.FLOAT,false,0,0);loom.enableVertexAttribArray(0)
+function fit(){let scale=Math.min(devicePixelRatio,1.8);rug.width=rug.clientWidth*scale;rug.height=rug.clientHeight*scale;loom.viewport(0,0,rug.width,rug.height);loom.uniform2f(loom.getUniformLocation(program,'res'),rug.width,rug.height)}
+fit();onresize=fit
+function weave(ms){loom.uniform1f(loom.getUniformLocation(program,'t'),pause?0:ms*.00034);loom.uniform1f(loom.getUniformLocation(program,'weave'),pause?1:1+Math.floor(14*Math.exp(-ms/255)));loom.drawArrays(loom.TRIANGLE_STRIP,0,4);requestAnimationFrame(weave)}
+weave(0)}
+</script></html>

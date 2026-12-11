@@ -1,0 +1,16 @@
+TITLE
+Butter Hours
+
+PROMPT
+Turn local time into a breakfast still life on a custard #ffe6ab gingham cloth. A perspective butter dish holds a rich yellow #ffb62b pat in 24 segments. Cut hours slide loose in a ragged stack. Lay a gleaming knife across the rim with an entrance arc. Write the dairy name in fatty italic #6a2516 letters, accompanied by the precise current serving time. Make it wholesome and a little silly.
+
+DESCRIPTION
+A day is served up in hourly portions on a diner table.
+
+VISUAL TECHNIQUES
+- Isometric CSS faces
+- Glazed dish shadows
+- Calendar-aware slicing
+
+INTERACTION MODEL
+Observe the local time and count the detached pats.

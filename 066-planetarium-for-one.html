@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Planetarium for One</title>
+<style>
+body{margin:0;background:#190466;min-height:100svh;display:grid;place-items:center;color:#fde3ce}
+svg{width:min(98vw,117vh);overflow:visible}
+text{fill:currentColor;font:25px Georgia,serif;letter-spacing:4px}
+#pleats path{transform-origin:350px 405px;animation:fan 1.4s cubic-bezier(.35,.03,.24,1)}
+@keyframes fan{from{transform:rotate(0deg)}}
+@media(prefers-reduced-motion){#pleats path{animation:none}}
+</style>
+<svg viewBox="0 0 700 545">
+<defs>
+<path id="arc" d="M38 405A312 312 0 0 1 662 405"/>
+<mask id="punch"><rect width="700" height="540" fill="white"/><ellipse id="port" cx="350" cy="214" rx="42" ry="69" fill="black"/></mask>
+</defs>
+<text text-anchor="middle"><textPath id="stamp" href="#arc" startOffset="50%"></textPath></text>
+<path d="M65 405A285 285 0 0 1 635 405Z" fill="#0c013b"/>
+<g id="stars" fill="#fde3ce"></g>
+<g id="pleats" mask="url(#punch)"></g>
+<ellipse id="rim" cx="350" cy="214" rx="43" ry="70" fill="none" stroke="#fde3ce" stroke-width="4"/>
+<path d="M52 405H648L605 426H95Z" fill="#fde3ce"/>
+<circle cx="350" cy="405" r="33" fill="#190466" stroke="#fde3ce" stroke-width="4"/>
+<circle cx="350" cy="405" r="11" fill="#fde3ce"/>
+<text x="350" y="490" text-anchor="middle">Planetarium for One</text>
+</svg>
+<script>
+let get=id=>document.getElementById(id)
+for(let n=0;n<1600;n++){
+let a=Math.random()*Math.PI,d=Math.sqrt(Math.random())*279
+get('stars').insertAdjacentHTML('beforeend','<circle cx="'+(350+d*Math.cos(a))+'" cy="'+(405-d*Math.sin(a))+'" r="'+(.45+Math.random()**5*2.6)+'"/>')}
+for(let n=0;n<36;n++){
+get('pleats').insertAdjacentHTML('beforeend','<path fill="'+['#97bafa','#667ed9','#c3d7ff','#4854ba'][n%4]+'" d="M350 405H'+(n%2?69:56)+'L'+(n%2?58:68)+' 379Z"/>')
+get('pleats').lastChild.style.transform='rotate('+5*n+'deg)'}
+function minute(){
+let now=new Date(),angle=146*now.getMinutes()/59-73
+get('stamp').textContent='✦     YOUR SKY    /    '+now.toTimeString().slice(0,5)+'     ✦'
+for(let id of ['port','rim'])get(id).setAttribute('transform','rotate('+angle+' 350 405)')}
+minute();setInterval(minute,1000)
+</script></html>

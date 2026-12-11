@@ -1,0 +1,16 @@
+TITLE
+Sea Change
+
+PROMPT
+Float scattered blue #003c69 lines of verse in a wide bright #cbe9fa estuary. Use book type of varying sizes with rust #bf4220 time and accents, a low drifting paper boat, receding wavelets. The words must act like individual buoys with gravity and damping, finding the surface on arrival. Once per real clock second let a word of the poem change in the wash, as though the tide rewrites a memory.
+
+DESCRIPTION
+The time of day and the words for someone absent share one horizon.
+
+VISUAL TECHNIQUES
+- Buoyancy on DOM words
+- Perspective water marks
+- Live poetic substitutions
+
+INTERACTION MODEL
+The local second alters the poem without input.

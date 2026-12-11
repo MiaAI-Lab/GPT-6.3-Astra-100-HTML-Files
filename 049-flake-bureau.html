@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang=en><meta charset="utf-8"><title>Flake Bureau</title><meta name=viewport content="width=device-width,initial-scale=1">
+<style>
+body{background:#ddebfa;color:#2f498a;margin:0;display:grid;min-height:100svh;grid-template-columns:60% 40%;font:600 14px Georgia}
+main{display:grid;place-content:center;background:repeating-linear-gradient(90deg,#2f498a22 0 1px,transparent 1px 25px),repeating-linear-gradient(#2f498a22 0 1px,transparent 1px 25px)}
+main canvas{width:min(60vw,86vh);aspect-ratio:1}
+aside{align-self:center;padding:4vw}
+h1{font:small-caps 5vw/.8 Georgia;letter-spacing:-.05em;margin:.4em 0}
+p{letter-spacing:.15em;text-transform:uppercase}
+button{cursor:pointer;color:inherit;background:transparent;font:inherit;border:0;border-top:1px solid;display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:5px}
+button:focus-visible,button:hover,button[aria-current=true]{background:#fff9;outline:1px solid}
+button canvas{width:52px}
+#issue{border:6px double;width:128px;height:128px;border-radius:50%;font:900 16px/.98 Georgia;letter-spacing:.12em;color:#824297;justify-content:center;margin:2vh auto;box-shadow:0 0 0 3px #ddebfa,0 0 0 4px #824297}
+output{font-size:16px;text-align:center}
+@media(max-width:760px){body{display:flex;flex-direction:column}main canvas{width:min(91vw,49vh)}aside{width:89%;position:relative}h1{font-size:9vw}#issue{position:absolute;right:4vw;top:0;width:82px;height:82px;font-size:11px}p{font-size:10px}main{padding-bottom:12px}}
+</style>
+<main><canvas></canvas><output></output></main>
+<aside><p>Ministry of winter</p><h1>Flake Bureau</h1><p>Register • last five</p><nav></nav><button id="issue">ISSUE<br>FROST<br>PATENT</button></aside>
+<script>
+let panel=document.querySelector('main canvas'),ledger=document.querySelector('nav'),active,run=0
+function plate(canvas,seed,f){
+let size=canvas.width=canvas.height=Math.round(canvas.clientWidth*Math.min(2.4,devicePixelRatio)),ctx=canvas.getContext('2d')
+ctx.setTransform(size/560,0,0,size/560,size/2,size/2)
+let k=seed,random=()=>((k=k*48271%2147483647)/2147483647),angle=(35+seed%31)*Math.PI/180
+ctx.lineJoin='round';ctx.lineCap='round';ctx.strokeStyle='#2f498a'
+function stem(length,depth,stage){
+stage=Math.max(0,stage)
+ctx.lineWidth=[1,2,3,7][depth]
+ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-length*Math.min(1,stage));if(stage>0)ctx.stroke()
+if(!depth)return
+let n=depth===3?7:3
+for(let j=1;j<=n;j++){
+let along=(j+random()*.3)/(n+1),extent=length*(.12+random()*.28)*(1-along*.5)
+let save=k
+for(let s of [-1,1]){
+k=save;ctx.save();ctx.translate(0,-length*along);ctx.rotate(s*angle);stem(extent,depth-1,(stage-along)*2.5);ctx.restore()}}}
+for(let a=0;a<6;a++){k=seed;ctx.rotate(Math.PI/3);stem(230,3,f)}
+ctx.strokeStyle='#824297';ctx.lineWidth=2
+for(let r of [24,40,255]){ctx.beginPath();for(let i=0;i<=6;i++)ctx.lineTo(Math.sin(i*Math.PI/3)*r,Math.cos(i*Math.PI/3)*r);ctx.stroke()}}
+function select(row){
+if(active)active.removeAttribute('aria-current')
+active=row;row.setAttribute('aria-current','true')
+let start=performance.now(),id=++run
+document.querySelector('output').value='Plate '+row.seed+' • six axes • '+(35+row.seed%31)+'° branching'
+function grow(t){if(id!==run)return;let f=matchMedia('(prefers-reduced-motion)').matches?2:Math.min(2,(t-start)/660);plate(panel,row.seed,f);if(f<2)requestAnimationFrame(grow)}
+requestAnimationFrame(grow)}
+function issue(){
+let row=document.createElement('button')
+row.seed=100000+Math.floor(Math.random()*899999)
+row.innerHTML='<canvas></canvas>W–'+row.seed+'<span>'+['Fern','Crown','Needle'][row.seed%3]+'</span>'
+ledger.prepend(row);if(ledger.children.length>5)ledger.lastElementChild.remove()
+plate(row.firstElementChild,row.seed,2)
+row.onclick=()=>select(row);select(row)}
+document.querySelector('#issue').onclick=issue;for(let i=0;i<5;i++)issue()
+onresize=()=>plate(panel,active.seed,2)
+</script></html>

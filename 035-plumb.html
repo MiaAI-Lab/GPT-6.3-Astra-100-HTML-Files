@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang=en><meta charset="utf-8"><title>Plumb</title><meta name=viewport content="width=device-width,initial-scale=1">
+<style>
+body{background:#cfc6bc;color:#28221e;font:600 15px Arial;margin:0;overflow:hidden}
+aside{position:absolute;inset:-8% 57% -10% -20%;background:repeating-linear-gradient(#cfc6bc 0 2.5vh,#625e57 2.5vh 4vh,transparent 4vh 12vh),repeating-linear-gradient(90deg,#625e57 0 .7vw,#cfc6bc .7vw 1.4vw,#28221e 1.4vw 7vw);transform:perspective(750px) rotateY(17deg) skew(-5deg);box-shadow:1.5vw 0 #28221e}
+aside:after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent,#cfc6bc66)}
+h1{position:absolute;left:6%;top:6%;background:#28221e;color:#cfc6bc;padding:.15em;margin:0;font:900 12vw/.95 Arial;letter-spacing:-.09em}
+p{position:absolute;bottom:5%;left:6%;background:#cfc6bc;padding:1em;border-left:6px solid #e43621}
+main{position:absolute;top:12%;height:56%;left:71%;border-left:2px dashed}
+div{position:absolute;top:0;width:3px;background:#e43621;height:100%;transform-origin:top}
+div:before{content:'';position:absolute;top:-1vh;left:-1vh;width:2vh;height:2vh;background:#28221e;border-radius:50%}
+button{position:absolute;top:100%;width:11vmin;height:17vmin;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#28221e,#79746d,white 30%,#28221e 74%,#79746d);border:0;clip-path:polygon(40% 0,60% 0,60% 13%,100% 27%,100% 40%,50% 100%,0 40%,0 27%,40% 13%);touch-action:none;cursor:grab}
+button:hover,button:focus-visible{background:#e43621}
+output{position:absolute;right:4%;top:3%;font-size:4vmin;font-variant-numeric:tabular-nums}
+footer{position:absolute;bottom:6%;right:4%;width:44%;height:4%;border-bottom:2px solid;background:repeating-linear-gradient(90deg,#28221e 0 1px,transparent 1px 2%)}
+i{position:absolute;width:4px;height:4px;border-radius:50%;background:#e43621}
+</style>
+<aside></aside><h1>PLUMB</h1><p>Bay 7<br>Rake ¹⁄₁₂<br><br>Pull the lead</p><main><div><button aria-label="Pull the lead"></button></div></main><output></output><footer></footer>
+<script>
+let rod=document.querySelector('div'),bob=rod.firstElementChild,calm=matchMedia('(prefers-reduced-motion)').matches,limit=()=>Math.min(.64,.31*innerWidth/innerHeight),angle=calm?0:-limit(),speed=0,held=false,prev=0
+bob.onpointerdown=e=>{bob.setPointerCapture(e.pointerId);held=true;speed=0}
+bob.onpointermove=e=>{if(held)angle=Math.max(-limit(),Math.min(limit(),Math.atan2(.71*innerWidth-e.clientX,e.clientY-.12*innerHeight)))}
+bob.onlostpointercapture=()=>held=false
+bob.onclick=e=>{if(!e.detail)angle=limit()}
+let dots=Array.from({length:42},()=>document.body.appendChild(document.createElement('i'))),n=0
+function swing(t){
+let d=Math.min(.033,(t-prev)/1000);prev=t
+if(!held){speed+=(-9*Math.sin(angle)-speed*(calm?4:.48))*d;angle+=speed*d}
+rod.style.transform='rotate('+angle+'rad)'
+document.querySelector('output').value=(angle*180/Math.PI).toFixed(2)+'°'
+if(!calm){let dot=dots[n++%42];dot.style.left=.71*innerWidth-Math.sin(angle)*rod.clientHeight+'px';dot.style.top=.12*innerHeight+Math.cos(angle)*rod.clientHeight+'px';dots.forEach((v,j)=>v.style.opacity=((42+j-n%42)%42)/42)}
+requestAnimationFrame(swing)}requestAnimationFrame(swing)
+</script></html>

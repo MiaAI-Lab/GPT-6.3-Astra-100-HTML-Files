@@ -1,0 +1,14 @@
+TITLE
+Types of Thunder
+
+PROMPT
+A loud punctuation foundry for building beats. Hammer colossal blackweight glyphs onto a hot signal #f14e33 baseline on soot #201b1a. Bone #fff5ce numbers and punch marks. Let the opening exclamation slam into its slot. Eight editable beats cycle through percussive marks and a rest. Give play a huge visible mechanical lever and make each sounding mark hit the anvil exactly with a different synthesized drum. Copy should be a foundry operator's vocabulary.
+
+DESCRIPTION
+Punctuation alone conducts a tiny independent drum line.
+
+VISUAL TECHNIQUES
+Envelope-shaped filtered noise, pitch drop, beat-synced typographic impact.
+
+INTERACTION MODEL
+Tap a slot to cycle its sound. Start the press to hear the score, then stop to silence.

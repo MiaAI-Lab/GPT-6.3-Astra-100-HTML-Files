@@ -1,0 +1,16 @@
+TITLE
+Archive of Breaths
+
+PROMPT
+Curate four last winds in bottles on shelves. In smoke #37313a use real looking highlights, cork grain and luminous pink #efa9a5 or lilac #d5cee5 wisps. Print accession dates and places in old typewriter lettering beside a sober archive heading. Condense the vapour in each unique vessel on entry. Touch a named specimen to uncover a last whispered message as condensation writing.
+
+DESCRIPTION
+A climate archive preserves the last breath from each of four vanished places.
+
+VISUAL TECHNIQUES
+CSS glass refraction
+Staggered condensation
+Soft-focus type
+
+INTERACTION MODEL
+Touch, hover or tab through the bottles to transcribe the winds.

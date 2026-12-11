@@ -1,0 +1,14 @@
+TITLE
+Ferrotype
+
+PROMPT
+Black #200c09 magnetic slurry with copper #cb5422 edges under a gold #ffd998 strip light. Fill the entire assay table with a liquid surface bristling into two circular forests of needles. Drag a second magnetic probe toward the fixed pole. Its spikes should press and deform around the other. Slowly raise the tips on entry. Add one oblique paper slip in narrow punched type with a sample number and an instruction to the lab assistant.
+
+DESCRIPTION
+Opposed forces leave intricate traces on a copper emulsion.
+
+VISUAL TECHNIQUES
+Fragment distance field, polar distortion, simulated specular lighting.
+
+INTERACTION MODEL
+Drag across the emulsion or nudge the movable pole with arrows.

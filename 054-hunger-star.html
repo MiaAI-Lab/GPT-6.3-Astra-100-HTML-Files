@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Hunger Star</title>
+<style>
+body{background:#17081a;margin:0}
+button{position:fixed;inset:0;width:100%;border:0;background:radial-gradient(circle,#17081a 24vmin,#ffe37a 25vmin,#ff4a16 26vmin,#17081a 45vmin);cursor:crosshair;color:#ffe37a;font:clamp(11px,2vmin,20px) Georgia,serif;letter-spacing:.32em;line-height:3}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}button:focus-visible{outline:2px dotted;outline-offset:-7px}
+button:hover{color:white}
+</style>
+<button><canvas></canvas>ΑΛΦΑ<br><small>feed a flare</small></button>
+<script>
+let c=document.querySelector('canvas'),g=c.getContext('webgl'),b=c.parentElement
+if(g){
+let p=g.createProgram()
+function add(k,s){let h=g.createShader(k);g.shaderSource(h,s);g.compileShader(h);g.attachShader(p,h)}
+add(g.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}')
+add(g.FRAGMENT_SHADER,`precision highp float;
+uniform vec2 size;
+uniform float t,hit,ang;
+void main(){
+vec2 v=(gl_FragCoord.xy-.5*size)/min(size.x,size.y);
+float r=length(v),a=atan(v.y,v.x),d=r-.284;
+float q=exp(-hit*1.15)*pow(max(0.,cos(a-ang-hit*.75)),10.);
+float x=a+q*sin(20.*d-hit*4.)+.18*sin(12.*r-t*.25), f=0.;
+for(int i=1;i<7;i++){
+float k=float(i);
+x+=.17*sin(k*7.*x+50.*d-t*k*.43)/k;
+f+=sin(x*19.*k+12.*sin(d*6.+x*4.)+t*.41*k)/k;
+}
+float z=abs(d-.009*f-.09*q);
+float h=(.55+.22*f+q)*exp(-z*(17.-q*9.))+1.25*exp(-z*130.)+.7*exp(-abs(d)*140.);
+h*=smoothstep(-.025,.002,d)*smoothstep(.0,.8,t);
+vec3 col=vec3(.09,.03,.102)+vec3(h*1.6,h*h*.37,h*h*h*.061);
+col+=.26*step(.998,fract(sin(dot(floor(gl_FragCoord.xy/2.),vec2(71.81,318.1)))*3518.))*smoothstep(.31,.52,r);
+gl_FragColor=vec4(col,1.);}`)
+g.linkProgram(p);g.useProgram(p)
+let at=g.getAttribLocation(p,'a');g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,-1,3,3,-1]),g.STATIC_DRAW);g.enableVertexAttribArray(at);g.vertexAttribPointer(at,2,g.FLOAT,false,0,0)
+let quiet=matchMedia('(prefers-reduced-motion)').matches,start=performance.now(),last=-10000,angle=1
+function draw(){
+let scale=Math.min(devicePixelRatio,1300/innerWidth,1200/innerHeight)
+if(c.width!==Math.round(innerWidth*scale)||c.height!==Math.round(innerHeight*scale)){c.width=Math.round(innerWidth*scale);c.height=Math.round(innerHeight*scale);g.viewport(0,0,c.width,c.height)}
+g.uniform2f(g.getUniformLocation(p,'size'),c.width,c.height)
+for(let [k,n] of Object.entries({t:quiet?3:(performance.now()-start)/1000,hit:(performance.now()-last)/1000,ang:angle}))g.uniform1f(g.getUniformLocation(p,k),n)
+g.drawArrays(g.TRIANGLES,0,3)}
+b.onclick=e=>{angle=e.detail?Math.atan2(innerHeight/2-e.clientY,e.clientX-innerWidth/2):angle+1;last=performance.now();draw()}
+onresize=draw
+function play(){draw();if(!quiet)requestAnimationFrame(play)}play()
+}else b.onclick=()=>b.style.filter='hue-rotate('+Math.random()*55+'deg)'
+</script></html>

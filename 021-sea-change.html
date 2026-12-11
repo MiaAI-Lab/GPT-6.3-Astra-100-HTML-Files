@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang=en><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1"><title>Sea Change</title>
+<style>
+body{height:100svh;margin:0;background:linear-gradient(#cbe9fa 35%,#fff9e3 47%,#95c5e2 47%,#cbe9fa);overflow:hidden;color:#003c69}
+main{position:fixed;inset:0}
+time{position:absolute;top:12%;left:7%;color:#a33416;font:italic 24px Georgia,serif;border-top:1px solid;padding-top:6px}
+p{position:absolute;top:25%;left:7%;font:clamp(20px,4vw,6vh) Palatino,Georgia,serif;white-space:nowrap}
+p:nth-of-type(2){top:49%;left:25%;font-style:italic}
+p:nth-of-type(3){top:71%;left:12%;font-size:min(6vw,7vh)}
+span{display:inline-block;margin-right:.25em}
+i{position:absolute;top:41%;right:8%;width:16vmin;height:8vmin;background:linear-gradient(125deg,#bf4220 37%,#9f2c16 37% 58%,#bf4220 58%);clip-path:polygon(0 36%,32% 50%,49% 0,69% 48%,100% 32%,77% 100%,22% 100%)}
+b{position:absolute;height:1px;background:#fff;opacity:.75}
+@media(max-width:540px){p:nth-of-type(2){left:8%}p{font-size:5.8vw}}
+</style>
+<main id=bay><time id=watch></time><i></i><p>My brother left me</p><p>the weight of a wave</p><p>and a name for salt.</p></main>
+<script>
+let tide=[],last=-1,quiet=matchMedia('(prefers-reduced-motion:reduce)').matches
+for(let i=0;i<480;i++){
+let stroke=document.createElement('b'),q=Math.random()**2
+stroke.style.cssText='left:'+Math.random()*100+'%;width:'+Math.random()*(1+q*8)+'%;top:'+(47+53*q)+'%'
+bay.prepend(stroke)}
+for(let line of bay.querySelectorAll('p')){
+let words=line.innerText.split(' ');line.innerText=''
+for(let word of words){let s=document.createElement('span');s.innerText=word;line.append(s);tide.push({s,y:35+Math.random()*55,v:0})}}
+let boat=bay.querySelector('i')
+function float(t){
+let now=new Date(),sec=now.getSeconds()
+if(last!=sec){
+last=sec;watch.textContent=now.toTimeString().slice(0,8)
+let i=[1,5,8,11][sec%4],item=tide[i]
+item.s.textContent=[['brother','father','sister'],['weight','shape','taste'],['wave','lake','storm'],['name','word','song']][sec%4][Math.floor(sec/4)%3]
+item.v=-3.5}
+if(!quiet){
+tide.forEach((m,j)=>{
+let phi=t*.00144+j*.66
+m.v=.91*m.v+.018*(14*Math.sin(phi)-m.y);m.y+=m.v
+m.s.style.transform='translateY('+m.y+'px) rotate('+Math.cos(phi)*6+'deg)'})
+boat.style.transform='translateY('+Math.sin(t/680)*6+'px) rotate('+Math.cos(t/680)*7+'deg)'
+requestAnimationFrame(float)}else setTimeout(float,500)}
+float(0)
+</script></html>

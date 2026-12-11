@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang=en><meta charset="utf-8"><title>The Mother Mold</title><meta name=viewport content="width=device-width,initial-scale=1">
+<style>
+body{margin:0;background:#f2dfbd;color:#395748;font:clamp(18px,2vw,31px)/1.36 Palatino,Georgia,serif}
+figure{position:sticky;top:0;height:100svh;width:61%;margin:0;float:left;background:radial-gradient(#aa542b55 .7px,transparent 1px)0 0/5px 5px,#f2dfbd;display:grid;align-items:center}
+svg{width:100%;max-height:100%;fill:#395748;font:italic 22px Georgia}
+article{margin-left:63%;padding-right:5%}
+section{min-height:90svh;display:grid;align-content:center}
+h1{font:normal 7vw/.84 Georgia;letter-spacing:-.07em;margin:.32em 0}
+h2{font-size:1.75em;margin:.2em 0;letter-spacing:-.055em}
+p{margin:0;border-top:1px solid;padding-top:.6em}
+p:first-letter{float:left;font-size:3em;line-height:.8;color:#aa542b;padding-right:4px}
+small{color:#85391f;letter-spacing:.12em;font-size:.65em}
+#pendulum{transform-origin:340px 18px;animation:hang 2s cubic-bezier(.2,.51,.42,1)}
+@keyframes hang{0%{rotate:-13deg}35%{rotate:7deg}67%{rotate:-3deg}100%{rotate:0deg}}
+@media(max-width:740px){figure{float:none;width:100%;height:46svh;overflow:hidden}article{margin:0 8vw;padding:0}section{min-height:60svh}h1{font-size:15vw}svg{height:46svh}}
+@media(prefers-reduced-motion:reduce){#pendulum{animation:none}}
+</style>
+<figure><svg viewBox="0 0 680 530">
+<defs>
+<pattern id="cross" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0M0 0L7 7" stroke="#395748" stroke-width=".8"/></pattern>
+<linearGradient id="patina"><stop stop-color="#395748"/><stop offset=".35" stop-color="#d4ca90"/><stop offset=".8" stop-color="#395748"/><stop offset="1" stop-color="#173c30"/></linearGradient>
+<path id="fruit" d="M0 -149C-70 -148 -43 -69 -87 15C-141 119 -66 168 0 155C82 163 123 105 86 18C49 -73 61 -148 0 -149Z"/></defs>
+<g id="pendulum"><path d="M340 8Q302 57 341 145" stroke="#395748" fill="none" stroke-width="11"/>
+<path d="M324 59Q434 -9 487 67Q395 106 324 59" fill="url(#cross)" stroke="#395748"/>
+<g stroke="#395748" stroke-width="2">
+<g id="shell"><use href="#fruit" fill="#f2dfbd"/><use href="#fruit" fill="url(#cross)"/><use href="#fruit" transform="scale(.83)" fill="#f2dfbd"/></g>
+<g id="heart"><use href="#fruit" fill="#aa542b"/><use href="#fruit" fill="url(#cross)"/></g>
+<g transform="translate(340 265) scale(.84)"><use href="#fruit" fill="url(#patina)"/><path d="M-25 -106Q-26 -22 -58 53Q-69 103 -31 120" stroke="#f2dfbd" stroke-width="5" fill="none"/></g></g></g>
+<g id="labels" text-anchor="middle"><text x="117" y="476">I. Mold</text><text x="340" y="476">II. Bronze</text><text x="560" y="476">III. Core</text></g>
+</svg></figure>
+<article>
+<section><small>FOUNDRY READER • VI</small><h1>The<br>Mother<br>Mold</h1><p>A pear should sit lightly in the palm. Even a pear made of bronze. Scroll to open the casting.</p></section>
+<section><h2>I. The skin</h2><p>Every freckle in the wax leaves a tiny hollow in the outer mold. When we break that shell away, the freckles come back in metal.</p></section>
+<section><h2>II. The exchange</h2><p>Wax once filled the space you see in green. Heat carried it away. Bronze took its place, right down to the dimple under the stem.</p></section>
+<section><h2>III. The absence</h2><p>Inside, a core kept the bronze out. Once the metal cooled, we picked the core away through a hole in the base. Air weighs so little.</p></section></article>
+<script>
+function openMold(){let f=matchMedia('(prefers-reduced-motion)').matches?1:Math.min(1,scrollY/(innerHeight*.71));f=f*f*(3-2*f)
+document.querySelector('#shell').setAttribute('transform','translate('+(340-222*f)+' 265) scale(' +(.83+.17*f)+')')
+document.querySelector('#heart').setAttribute('transform','translate('+(340+220*f)+' 265) scale(.66)')
+document.querySelector('#labels').style.opacity=Math.max(0,3*f-2)}
+onscroll=openMold;openMold()
+</script></html>

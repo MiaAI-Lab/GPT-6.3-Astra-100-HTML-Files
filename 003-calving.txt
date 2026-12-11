@@ -1,0 +1,15 @@
+TITLE
+Calving
+
+PROMPT
+Make a dark polar ravine in #072e43, #80ffe4 and #c4edff. Put huge condensed vertical CALVING on one wall and tuck a glaciologist’s pull instruction along its edge. Light hairline fissures like trapped air with broken refraction, varying water depth, blue shadows and jagged ice. A thin split creeps open on arrival. Pull across the ice to force the walls apart at different speeds, exposing deep ocean ripples. Ominous stillness.
+
+DESCRIPTION
+A fracture runs the height of the window, under the reader’s control.
+
+VISUAL TECHNIQUES
+- Fractal ice ridges
+- Parallax and refracted caustics
+
+INTERACTION MODEL
+Drag horizontally or adjust the focused range to divide the shelf.

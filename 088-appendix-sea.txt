@@ -1,0 +1,14 @@
+TITLE
+Appendix Sea
+
+PROMPT
+Publish a one-line maritime story swallowed by its own footnotes. Ink #183c82, vellum #fbebba and red references #ed5539. Set an extravagantly scaled sloping clause with gently bobbing superscripts and much smaller justified legal glosses. Give the first note only a margin, then expand the later notes over the stationary clause like a rising tide. Write increasingly absurd qualifications in a pedantic voice. Close with an erratum that undoes the entire book.
+
+DESCRIPTION
+A drowning sentence and an editor determined to clarify it.
+
+VISUAL TECHNIQUES
+Sticky book leaf, growing marginalia, counters, text ornament.
+
+INTERACTION MODEL
+Scroll through the widening notes until the sentence disappears. Reverse to recover the original text.

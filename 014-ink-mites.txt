@@ -1,0 +1,16 @@
+TITLE
+Ink Mites
+
+PROMPT
+Treat an entire ivory #ededeb sheet as a living culture. Let #171719 ink grow hungry fractal fans, torn capillaries and tiny #808084 satellite stains. Start with a black bloom off centre and a second, smaller contaminant. Type a terse quarantine instruction on strips of blotting paper at a slight angle. Press fresh paper to seed more. Every expanding vein must stop when it touches another colony. Aim for beautiful menace.
+
+DESCRIPTION
+A compromised lab report is slowly colonized by ink.
+
+VISUAL TECHNIQUES
+- Branching stochastic walks
+- Occupancy testing
+- Absorbent paper grain
+
+INTERACTION MODEL
+Tap clear areas to spread the organism. A clean sheet command sterilizes the field.

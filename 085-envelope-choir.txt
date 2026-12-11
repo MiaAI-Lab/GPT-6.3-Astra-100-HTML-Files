@@ -1,0 +1,14 @@
+TITLE
+Envelope Choir
+
+PROMPT
+Scatter four overlapping airmail envelopes on a pale #f9f4e6 writing desk. Mix #2056bd blue and #ee3c50 red diagonal selvedges, italic longhand addresses to the winds and postmarks striking down in order. Each letter is a playable sustained chord. Let opposite flaps lift in contrary motion as the harmony changes and allow any combination to be opened and closed. Write the instructions as a tiny personal note.
+
+DESCRIPTION
+Letters meant for distant winds sing in harmony when unsealed.
+
+VISUAL TECHNIQUES
+Folded polygon paper, rubber stamps, synthesized voice clusters.
+
+INTERACTION MODEL
+Tap a wind to open or hush that letter. All begin silent.

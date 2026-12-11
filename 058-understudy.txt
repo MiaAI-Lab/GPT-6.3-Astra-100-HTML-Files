@@ -1,0 +1,16 @@
+TITLE
+Understudy
+
+PROMPT
+Cut a diagonal white spotlight across a pure #ffd52a stage. Stretch UNDER and STUDY in enormous black #141009 condensed type across opposite edges. Stand a lone actor in the light with a long ink shadow stretching downstage. On focus, touch or hover promote their shadow to a magnificent spiked crown. Include tiny, brusque casting instructions, in white on black.
+
+DESCRIPTION
+A playbill lets an understudy try on a royal role without changing costume.
+
+VISUAL TECHNIQUES
+Spotlight clipping
+Shadow polygon interpolation
+Condensed headline scaling
+
+INTERACTION MODEL
+Hover or focus the actor to see the king.

@@ -1,0 +1,15 @@
+TITLE
+Night Shift Receipt
+
+PROMPT
+A pawnshop appraises the seconds remaining today. Feed a single warm #ece7dc thermal receipt out of an unseen till onto a #231f24 counter. Use densely dotted ink, a curled torn edge, faded barcode stock, and an urgent #d64551 unredeemed stamp. In local real time, calculate the hours, minutes and spare seconds still for sale, total decreasing every second. The copy is wistful and matter-of-fact.
+Surround the receipt with tactile oversized pawned objects half in darkness. Include an antique winding key, an old brass pocket watch with engraved Roman numerals and a tagged ring. Let the pocket watch hands move with the local hour. Cast raking shadows and preserve a narrow glimpse of the objects on mobile.
+
+DESCRIPTION
+A till tallies the stock of a single day.
+
+VISUAL TECHNIQUES
+Thermal dot texture, perforations and typeset live arithmetic.
+
+INTERACTION MODEL
+Watch inventory turn over automatically at local midnight.

@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Common Ground</title><style>
+body{margin:0;background:#432a94;display:grid;grid-template-columns:1fr 3fr;font:700 clamp(15px,1.55vw,27px) system-ui;color:#432a94}
+aside{padding:2vw;display:flex;flex-direction:column;justify-content:space-between;background:#fffd78}
+h1{font-size:4.7vw;line-height:.91;letter-spacing:-.07em;margin:0}
+button{color:#fffd78;background:#432a94;border:0;font:inherit;padding:.7em;cursor:pointer}
+button:is(:hover,:focus-visible){background:#d3b3ff;color:#432a94}
+main{position:relative;height:100svh;overflow:hidden;cursor:copy}
+main:focus-visible{outline:4px dotted white;outline-offset:-5px}
+section{position:absolute;inset:0;background:#d3b3ff;pointer-events:none}
+section:nth-child(3n){background:repeating-linear-gradient(46deg,#432a9466 0 1px,transparent 1px 7px),#d3b3ff}
+section:nth-child(4n){background:radial-gradient(#432a9480 1px,#d3b3ff 1.5px)0 0/9px 9px}
+section.new{background:repeating-linear-gradient(90deg,#fffd78 0 7px,#432a9455 7px 8px),#fffd78}
+b{position:absolute;transform:translate(-50%,-50%);font:700 clamp(12px,1.6vw,30px) monospace;white-space:nowrap;background:#d3b3ff;border-radius:50%;padding:.25em}
+b:before{content:'⊕';display:block;text-align:center;font:900 1.5em/1 Arial,sans-serif}
+@media(max-width:710px){body{display:block}aside{height:17svh;display:grid;grid-template-columns:1fr 1fr;gap:.4em}h1{font-size:8vw;grid-row:1/3}p{margin:0}main{height:78svh}}
+</style><aside><h1>COM<br>MON<br>GRO<br>UND</h1><p>Stamp the map<br>for public passage.</p><button>Restore survey</button></aside><main tabindex="0" aria-label="Add right of way"></main>
+<script>
+let map=document.querySelector('main'),plots=[],calm=matchMedia('(prefers-reduced-motion:reduce)').matches,run=0
+function file(x,y,added=false){
+let zone=document.createElement('section');zone.innerHTML='<b>'+String.fromCharCode(65+plots.length%26)+'·'+(10+plots.length)+'</b>';zone.className=added?'new':'';map.append(zone)
+plots.push({x,y,a:x,b:y,u:calm?0:(Math.random()-.5)*26,v:calm?0:(Math.random()-.5)*26,zone})}
+function redraw(){
+let w=map.clientWidth,h=map.clientHeight
+for(let p of plots){
+p.u+=(p.a-p.x)*.061;p.v+=(p.b-p.y)*.061
+for(let q of plots)if(q!==p){
+let dx=p.x-q.x,dy=p.y-q.y,d=Math.hypot(dx,dy)||.001,k=Math.max(0,Math.sqrt(w*h/plots.length)*.79-d)*.13
+p.u+=k*dx/d;p.v+=k*dy/d}
+p.u*=.73;p.v*=.73;p.x=Math.max(18,Math.min(w-18,p.x+p.u));p.y=Math.max(22,Math.min(h-22,p.y+p.v))}
+for(let p of plots){
+let poly=[[0,0],[w,0],[w,h],[0,h]]
+for(let q of plots)if(p!==q){
+let dx=q.x-p.x,dy=q.y-p.y,cut=([x,y])=>(x-(p.x+q.x)/2)*dx+(y-(p.y+q.y)/2)*dy,next=[]
+poly.forEach((v,j)=>{let r=poly[(j+1)%poly.length],d=cut(v),e=cut(r);if(d<=0)next.push(v);if((e<0)!=(d<0))next.push(v.map((k,n)=>k+(r[n]-k)*d/(d-e)))})
+poly=next}
+p.zone.style.clipPath='polygon('+poly.map(([x,y])=>(x*.98+p.x*.02)+'px '+(y*.98+p.y*.02)+'px').join(',')+')'
+p.zone.firstChild.style.left=p.x+'px';p.zone.firstChild.style.top=p.y+'px'}
+if(--run>0)requestAnimationFrame(redraw)}
+function settle(){if(run<=0){run=calm?1:47;redraw()}else run=48}
+function restore(){
+map.replaceChildren();plots=[];let s=71
+for(let k=0;k<22;k++){s=s*16807%2147483647;let x=(s%100)/100;s=s*16807%2147483647;file(x*map.clientWidth,(s%100)/100*map.clientHeight)}
+settle()}
+map.onclick=e=>{if(plots.length>=46){plots[0].zone.remove();plots.shift()}file(e.offsetX+.05,e.offsetY,true);settle()}
+map.onkeydown=e=>{if(e.key=='Enter')map.onclick({offsetX:Math.random()*map.clientWidth,offsetY:Math.random()*map.clientHeight})}
+onresize=restore;document.querySelector('button').onclick=restore;restore()
+</script></html>

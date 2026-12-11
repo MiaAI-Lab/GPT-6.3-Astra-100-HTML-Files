@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang=en><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1"><title>Long Lunch</title>
+<style>
+body{margin:0;background:#fc6038}svg{display:block;max-width:900px;width:100%;margin:auto;fill:#551600;font:1000 95px system-ui;letter-spacing:-6px}
+text{paint-order:stroke;stroke:#fc6038;stroke-width:7px}.note{font:700 20px Arial;letter-spacing:0}
+#sticks{animation:tug .84s cubic-bezier(.23,1.6,.4,1);transform-origin:280px 285px}
+@keyframes tug{from{rotate:-30deg;translate:0 70px}}
+circle{transform-box:fill-box;transform-origin:center;animation:simmer 1.3s ease-out infinite alternate}
+@keyframes simmer{to{translate:0 -21px;scale:.6}}
+@media(prefers-reduced-motion:reduce){circle,#sticks{animation:none}}
+</style>
+<svg viewBox="0 0 600 1860" role="img" aria-label="Long lunch. Follow the noodle from the mill to the soup.">
+<defs><path id="strand" d="M60 560C-40 230 650 175 468 456S70 616 164 762S631 704 533 914S56 927 66 1127S626 1101 506 1362S80 1470 168 1587Q366 1668 478 1562T235 1552"/>
+<clipPath id="broth"><ellipse cx="300" cy="1600" rx="233" ry="70"/></clipPath></defs>
+<text x="20" y="110" style="font-size:120px">LONG</text><text x="130" y="208" style="font-size:120px">LUNCH</text>
+<text class="note" x="23" y="254">Chase the strand ↓</text>
+<g transform="translate(70 436)"><path d="M-24 134L0 0L62 -50L120 0L144 134Z"/><path fill="#ffeead" d="M53 0L-58 -68L-75 -31L55 10L-12 109L21 127L67 13L175 73L191 41L68 0L131 -98L98 -116Z"/></g>
+<use href="#strand" fill="none" stroke="#551600" stroke-width="31"/>
+<use id="progress" href="#strand" fill="none" stroke="#ffeead" stroke-width="20" stroke-linecap="round"/>
+<g id="sticks"><path d="M220 326L569 210L578 232Z M254 346L583 267L588 289Z"/></g>
+<text transform="translate(240 542)rotate(-25)">MILL!</text><text class="note" x="236" y="577">Reduce wheat to dust.</text>
+<text transform="translate(35 744)rotate(-13)">PULL!</text>
+<g transform="translate(344 694) rotate(14)"><rect width="164" height="83" rx="40"/><path stroke="#fc6038" stroke-width="7" d="M62 6V64M93 5V67M124 9V61"/></g>
+<text class="note" x="50" y="897">Further. A little further.</text>
+<text transform="translate(109 1045)rotate(9)">FOLD!</text>
+<text class="note" x="155" y="1135">All that work, halved.</text>
+<text transform="translate(40 1410)rotate(-18)">SLURP!</text>
+<path d="M50 1600Q88 1820 300 1820T550 1600" />
+<ellipse cx="300" cy="1600" rx="245" ry="82" fill="#ffeead"/>
+<g clip-path="url(#broth)"><rect id="soup" x="55" y="1670" width="480" height="155"/><g fill="#fc6038"><circle cx="175" cy="1641" r="18"/><circle cx="427" cy="1610" r="23"/><circle cx="345" cy="1651" r="9"/></g>
+<path fill="none" stroke="#ffeead" stroke-width="11" d="M70 1582Q138 1643 271 1598T507 1601M116 1605Q254 1687 440 1577"/></g>
+<text class="note" x="300" text-anchor="middle" style="stroke:none" y="1740" fill="#ffeead">Serves one. Just.</text>
+</svg><script>
+function pour(){let f=matchMedia('(prefers-reduced-motion)').matches?1:scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)
+document.getElementById('soup').setAttribute('y',1670-Math.max(0,f-.7)*470)
+document.getElementById('progress').setAttribute('stroke-dasharray',(1200+f*3000)+' 5000')}
+onscroll=onresize=pour;pour()
+</script></html>

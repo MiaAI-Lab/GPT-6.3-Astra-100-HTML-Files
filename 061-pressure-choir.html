@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Pressure Choir</title>
+<style>
+body{margin:0;min-height:100svh;display:grid;place-content:center;background:repeating-linear-gradient(#0002 0 1px,transparent 1px 4px),#071f36;color:#39ded6;font:bold clamp(12px,1.6vw,24px) monospace}
+main{width:92vw;border:1px solid;padding:1.5vw;background:linear-gradient(90deg,#39ded611 1px,transparent 1px) 0 0/5% 100%}
+header,section{display:flex;justify-content:space-between;align-items:center;gap:2vw}
+h1{margin:0;font:1000 4vw/.96 Arial;letter-spacing:-.05em;color:#ecf4ff;background:linear-gradient(#ecf4ff 48%,transparent 48% 53%,#ecf4ff 53%);background-clip:text;-webkit-text-fill-color:transparent}
+output{font-size:4vw}
+svg{display:block;width:100%;height:52vh;margin:3vh 0;border-block:1vh double}
+button{padding:1em;background:#39ded6;border:2px solid;color:#071f36;cursor:pointer;font:inherit}
+button:hover,button[aria-pressed=true]{background:#ecf4ff}
+:focus-visible{outline:3px solid #ecf4ff;outline-offset:4px} input::-moz-range-thumb{background:#ecf4ff;width:2em;height:4em;border:0}
+input{width:38%;appearance:none;background:repeating-linear-gradient(90deg,#39ded6 0 1px,transparent 1px 5%);height:3em;cursor:ew-resize}
+input::-webkit-slider-thumb{appearance:none;background:#ecf4ff;width:2em;height:4em}
+@media(orientation:portrait){h1,output{font-size:6vw}section{flex-wrap:wrap}input{width:68%}button{width:100%}}
+</style><main><header><h1>PRESSURE<br>CHOIR</h1>SS–04 / HULL<output></output></header>
+<svg viewBox="0 0 900 400" preserveAspectRatio="none" stroke="#39ded6" fill="none"><path d="M0 200H900M450 0V400" stroke-dasharray="7 4"/></svg>
+<section>DEPTH<input type=range aria-label="Depth in metres" min=80 max=6000 value=3600><button>HYDROPHONE / OFF</button></section></main>
+<script>
+const s=document.querySelector('svg'),lever=document.querySelector('input'),power=document.querySelector('button')
+let ribs=[],audio,gain,tones=[],on=false,depth=0,quiet=matchMedia('(prefers-reduced-motion)').matches
+for(let i=-25;i<=25;i++){
+s.insertAdjacentHTML('beforeend','<ellipse cx="'+(450+i*13)+'" cy="200" rx="88" ry="112" stroke-width="'+(i%5?.7:3)+'"/>');ribs.push(s.lastChild)}
+s.insertAdjacentHTML('beforeend','<path stroke="#ecf4ff" stroke-width="2"/>')
+power.onclick=()=>{
+if(!audio){
+audio=new AudioContext();gain=audio.createGain();gain.gain.value=0;gain.connect(audio.destination)
+for(let n of [1,1.006,1.5,2,2.013,3.02]){let voice=audio.createOscillator();voice.connect(gain);voice.start();tones.push([voice,n])}}
+on=!on;power.ariaPressed=on;power.textContent='HYDROPHONE / '+(on?'ON':'OFF');gain.gain.setTargetAtTime(on?.045:0,audio.currentTime,.18)}
+function update(){
+depth+=(lever.value-depth)*(quiet?1:.086)
+document.querySelector('output').value=Math.round(depth)+' M'
+if(Math.abs(lever.value-depth)<.01)depth=Number(lever.value);let d=depth/6000,t=quiet?0:performance.now()*.004
+ribs.forEach((e,i)=>{let p=Math.sin(Math.PI*i/50)**.55;e.setAttribute('ry',24+p*(166-64*d)+Math.cos(i*.5+t)*(on?9:2));e.setAttribute('rx',27+p*85*(1-d*.35))})
+let wave='M'
+for(let i=0;i<900;i+=2)wave+=i+' '+(200+(on?56:9)*Math.sin(.05*i+t)*Math.sin(i*.01*d+t*.3))+' '
+s.lastChild.setAttribute('d',wave)
+tones.forEach(([v,n],i)=>v.frequency.setTargetAtTime(n*(120-d*58)+i*d*1.4,audio.currentTime,.05))
+setTimeout(update,quiet?160:32)}
+update()
+</script></html>

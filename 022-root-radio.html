@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang=en><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1"><title>Root Radio</title>
+<style>
+body{background:linear-gradient(#ffd9a9 28%,#42132a 28%);margin:0;display:flex;align-items:center;height:100svh}
+svg{width:59%;height:100%;background:radial-gradient(#ff986535 1px,transparent 2px) 0/21px 13px}
+aside{width:30%;padding:3%;background:#a5da72;color:#42132a;transform:skewY(-6deg);box-shadow:9px 15px #7b3442;border-radius:2em}
+h1{font:1000 min(6vw,10vh)/.83 system-ui;letter-spacing:-.09em;margin:0 0 .3em}
+button{background:#42132a;color:#ffeddb;border:0;border-radius:40px;font:800 clamp(15px,2vw,3vh) system-ui;display:block;margin:.45em 0;width:100%;text-align:left;padding:.5em 1em;cursor:pointer}
+button:before{content:'○';margin-right:.8em}
+button[aria-pressed=true]{background:#ff9972;color:#42132a}
+button[aria-pressed=true]:before{content:'●'}
+button:hover,button:focus-visible{outline:4px solid white}
+#hush{background:transparent;color:inherit;font-size:16px;text-align:right}
+#hush:before{content:'■'}
+path{transform-origin:bottom;transform-box:fill-box}
+.leaf{animation:shoot .88s cubic-bezier(.17,1.6,.4,1)}
+@keyframes shoot{from{scale:1 .08}}
+@media(max-aspect-ratio:1){body{flex-direction:column;background:linear-gradient(#ffd9a9 15%,#42132a 15%)}svg{height:48%;width:100%}aside{width:78%;padding:5%}h1{font-size:8vw}button{margin:.25em 0}}
+@media(prefers-reduced-motion:reduce){.leaf{animation:none}}
+</style>
+<svg viewBox="0 0 600 640" preserveAspectRatio="xMidYMin meet" id=garden></svg>
+<aside><h1>Root Radio</h1><button>Carrot / bass</button><button>Radish / tick</button><button>Turnip / kick</button><button id=hush>Hush</button></aside>
+<script>
+let tracks=[0,0,0],deck,step=0,plants=[],buttons=document.querySelectorAll('button')
+for(let j=0;j<3;j++){
+let art=''
+for(let i=-2;i<=2;i++)art+=`<path class="leaf" transform="rotate(${i*22})" d="M0 20Q-45 -110 0 -163Q47 -72 0 20" fill="${i%2?'#397033':'#a5da72'}" stroke="#386628" stroke-width="3"/>`
+let length=[346,161,225][j]
+for(let k=0;k<17;k++)art+=`<path d="M0 70q${k*14-112} 130 ${k*7-49} ${length+Math.sin(k)*66}" fill="none" stroke="#e36446"/>`
+art+=`<path d="M0 0C-160 -35 -58 ${length*.83} 0 ${length}C65 ${length*.79} 153 -19 0 0" fill="${['#e36446','#ff4d7a','#ffe9b4'][j]}"/>`
+for(let y=35;y<length*.8;y+=22)art+=`<path d="M-38 ${y}q17 5 30 0" stroke="#42132a70" stroke-width="4"/>`
+garden.innerHTML+=`<g transform="translate(${108+194*j} 185)"><g>${art}</g></g>`
+buttons[j].onclick=()=>{deck??=new AudioContext();tracks[j]^=1;buttons[j].ariaPressed=!!tracks[j]}}
+hush.onclick=()=>tracks.forEach((t,i)=>{if(t)buttons[i].click()})
+setInterval(()=>{
+tracks.forEach((on,i)=>{
+if(!on||!['10010010','01110101','10001000'][i][step].includes('1'))return
+let note=deck.createOscillator(),gain=deck.createGain(),start=deck.currentTime
+note.type=i?'sine':'triangle';note.frequency.value=[[110,0,0,146,0,0,98,0][step],1420,175][i]
+note.frequency.exponentialRampToValueAtTime([83,800,40][i],start+.11)
+gain.gain.value=[.17,.065,.28][i];gain.gain.exponentialRampToValueAtTime(.0001,start+[.34,.055,.24][i])
+note.connect(gain).connect(deck.destination);note.start();note.stop(start+.35)
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)garden.children[i].firstChild.animate({translate:['0','0 17px','0']},155)})
+step=(step+1)%8},174)
+</script></html>

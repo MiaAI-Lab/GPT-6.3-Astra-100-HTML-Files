@@ -1,0 +1,16 @@
+TITLE
+Peel Museum
+
+PROMPT
+Create a diagonal mint #ddffaf sticker collection for fossils that might evolve tomorrow. Give three eccentric creatures white vinyl borders, dark olive #37460d names and pink #e54a92 anatomy. A corner lifts in invitation. Hover or focus to peel the entire sticker and see the negative skeleton underneath. Use the excitable voice of a young collector.
+
+DESCRIPTION
+Peelable wonders reveal their speculative anatomy.
+
+VISUAL TECHNIQUES
+Layered masks
+Conic fossils
+Paper curl clipping
+
+INTERACTION MODEL
+Hover, touch or focus each sticker for the bones.

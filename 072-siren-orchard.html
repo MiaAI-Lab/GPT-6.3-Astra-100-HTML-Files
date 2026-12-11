@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Siren Orchard</title>
+<style>
+body{margin:0;background:#fbf9b4;color:#006144;min-height:100svh;display:grid;grid-template-columns:1fr 2fr;align-items:center;font:italic 3vmin Georgia}
+aside{padding:5vw}
+h1{font:italic 9vmin/.84 Georgia;margin:0 0 .55em;letter-spacing:-.07em}
+main{position:relative;width:94%;height:min(84vh,57vw);background:linear-gradient(90deg,transparent 49%,#006144 49% 51%,transparent 51%);display:grid;grid-template-columns:repeat(4,1fr)}
+button{cursor:pointer;border:0;background:transparent;color:inherit;font:inherit;padding:0}
+aside button{background:#006144;color:#fbf9b4;padding:.7em 1.4em;clip-path:polygon(0 50%,12% 0,100% 0,100% 100%,12% 100%)}
+aside button:focus-visible,aside button:hover{background:#a10b34}
+main button{position:relative;background:linear-gradient(transparent 12%,#006144 12% 15%,transparent 15%);animation:grow .88s cubic-bezier(.22,.7,.17,1)}
+@keyframes grow{from{clip-path:inset(0 50%)}to{clip-path:inset(0)}}
+main button:after,main button:before{content:"";position:absolute;background:#006144;top:0;width:42%;height:19%;border-radius:100% 0;left:51%;rotate:17deg}
+main button:after{scale:-1 1;left:8%;rotate:-21deg}
+i{position:absolute;inset:26% 19% 10%;border:2px dashed #006144;border-radius:50%;display:grid;place-content:center}
+i:before{content:"+"}
+i:after{content:"";position:absolute;left:47%;bottom:100%;width:6%;height:24%;background:#006144}
+main button:hover i{background:#ffe35d}
+main button.ripe i{border:0;background:radial-gradient(ellipse at 29% 57%,#ffbfb4 0 6%,transparent 7%),#eb1751;border-radius:50% 50% 56% 56%/70% 70% 35% 35%;box-shadow:inset -1.6vmin -1vmin #b10d43}
+.ripe i:before{content:""}
+@media(orientation:portrait){body{grid-template-columns:1fr;align-content:center;font-size:4vmin}main{height:56vh;margin:auto}h1{font-size:10vmin}aside{padding-bottom:9vmin}}
+@media(prefers-reduced-motion){main button{animation:none}}
+</style>
+<aside><h1>Siren Orchard</h1>Plant a singing pear.<p><button>Play harvest</button></p></aside><main></main>
+<script>
+let audio,trees=[],calm=matchMedia('(prefers-reduced-motion)').matches
+function play(n){
+let f=220*2**([0,3,5,7,10,12,15,17,19,22,24,27][n]/12),t=audio.currentTime
+for(let r of [1,2,3]){
+let g=audio.createGain(),v=audio.createOscillator();v.frequency.setValueAtTime(f*r*.87,t);v.frequency.exponentialRampToValueAtTime(f*r,t+.13);v.connect(g).connect(audio.destination)
+g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.16/r,t+.12);g.gain.exponentialRampToValueAtTime(.0001,t+1.15);v.start();v.stop(t+1.2)}
+if(!calm)trees[n].firstChild.animate({scale:['.66','.95 1.15','1.15 .95','1']},{duration:620,easing:'ease-out'})}
+for(let j=0;j<12;j++){
+let bud=document.createElement('button');bud.ariaLabel='Sing pear '+(j+1);bud.innerHTML='<i></i>'
+if([1,3,4,6,9].includes(j))bud.className='ripe'
+bud.onclick=()=>{audio??=new AudioContext();bud.className='ripe';play(j)}
+trees.push(document.querySelector('main').appendChild(bud))}
+document.querySelector('aside button').onclick=()=>{audio??=new AudioContext();let delay=0;trees.forEach((b,n)=>{if(b.className)setTimeout(()=>play(n),delay+=184)})}
+</script></html>

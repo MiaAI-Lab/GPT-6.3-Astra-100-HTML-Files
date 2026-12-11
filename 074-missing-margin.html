@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Missing Margin</title>
+<style>
+body{margin:0;background:#ffc5ba;color:#720027;min-height:100svh;display:grid;place-content:center;font:18px Georgia}
+article{width:min(92vw,139vh);display:grid;grid-template-columns:2fr 1fr;gap:2vw;align-items:center}
+article>div{order:2}h1{font:normal 7.5vmin/.8 Georgia;letter-spacing:-.08em;margin:0 0 .55em}
+output{font:italic 1em Georgia}
+main{background:#3d1239;box-shadow:0 1em 2em #72002766;border:1vmin solid #720027;display:grid;grid-template-columns:repeat(6,1fr);align-items:end}
+button{height:40vh;writing-mode:vertical-rl;position:relative;font:bold 3vmin Georgia;letter-spacing:-.04em;background:linear-gradient(90deg,#0004,transparent 10%,#fff2 24%,transparent 58%,#0004),#720027;color:#ffe7ab;border:0;border-right:2px solid #3d1239;padding:0;box-shadow:0 1vh #521b26;cursor:pointer;animation:shelve .71s cubic-bezier(.35,.01,.27,1.25) both}
+button:nth-child(3n){background-color:#3d1239}
+button:nth-child(3n+1){background-color:#ffa889;color:#3d1239}
+button:before{content:attr(data-vol);position:absolute;inset:auto 6% 3%;writing-mode:horizontal-tb;font:normal 2vmin Georgia;border-block:4px double}
+button:after{content:"";position:absolute;inset:4% 6% auto;border-top:6px double}
+button:hover,button:focus-visible{outline:3px solid white;outline-offset:-4px;filter:brightness(1.14)}
+sup{position:absolute;top:13%;right:5%;background:#ffed8d;color:#3d1239;writing-mode:horizontal-tb;border-radius:100%;padding:.2em .36em;font:italic bold 2.6vmin Georgia}
+@keyframes shelve{from{translate:0 -12vh;rotate:7deg}}
+@media(orientation:portrait){article{grid-template-columns:1fr}article>div{order:0}h1 br{display:none}h1{font-size:10vmin}button{height:33vh;font-size:4.6vmin}sup{font-size:4vmin}body{font-size:16px}}
+@media(prefers-reduced-motion){button{animation:none}}
+</style>
+<article><div><h1>Missing <br><i>Margin</i></h1>Find footnote ¹ three times. Use the arrows and Enter, or pick a spine.<p><output>Still at large.</output></p></div><main></main></article>
+<script>
+let stack=document.querySelector('main'),note=document.createElement('sup'),target=4,count=0,label=document.querySelector('output')
+note.textContent='1'
+let books=['Silent C','Errata','Soft G','Afterwords','Longhand','The Index','Thin Ink','An Aside','Second Draft','Wide Lines','Final Proof','Lost Letters'].map((title,i)=>{
+let book=document.createElement('button');book.textContent=title;book.dataset.vol=String(i+1).padStart(2,'0')
+book.style.height=(matchMedia("(orientation:portrait)").matches?25+i%6*1.6:30+i%6*1.7)+'svh';book.style.animationDelay=.062*i+'s'
+book.onclick=()=>{
+if(count===3){count=0;label.value='Escaped again.'}
+else if(target!==i){label.value=target>i?'Try a later volume.':'Try an earlier volume.';return}
+else if(++count===3){label.value='Filed at last. Pick a spine to release it.';note.remove();return}
+else label.value=count+' of 3 · It jumped!'
+target=(target+5+Math.floor(Math.random()*6))%12;books[target].append(note)
+if(!matchMedia('(prefers-reduced-motion)').matches)note.animate({translate:['0 -3em','0']},{duration:360,easing:'ease-out'})}
+return stack.appendChild(book)})
+books[target].append(note)
+onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();let i=books.indexOf(document.activeElement);books[(Math.max(i,0)+12+({ArrowRight:1,ArrowLeft:-1,ArrowUp:-6,ArrowDown:6}[e.key]))%12].focus()}}
+</script></html>

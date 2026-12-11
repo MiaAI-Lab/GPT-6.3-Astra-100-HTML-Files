@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Drift Catalog</title>
+<style>
+html{height:100%;background:#001f2b}body{margin:0;background:radial-gradient(ellipse at 42% -10%,#297c7d,#085861 30%,#001f2b 76%);color:#f4a5ad;position:fixed;inset:0;overflow:hidden;perspective:90vh}
+section{position:absolute;display:flex;justify-content:center;bottom:0;align-items:end;width:140vw;left:-20vw;border-bottom:2vh solid #00131c;transform:rotate(-12deg) translateY(-2vh) rotateX(18deg);animation:lift 2.1s cubic-bezier(.23,.79,.46,1)}
+section:first-child{bottom:30%;opacity:.52;transform:rotate(9deg) translateZ(-19vh)}
+section:nth-child(2){bottom:49%;opacity:.26;transform:rotate(-11deg) translateZ(-30vh)}
+span{font:small-caps bold clamp(13px,2.4vh,36px) Georgia,serif;writing-mode:vertical-rl;letter-spacing:.06em;box-sizing:border-box;padding:.6em .3em;min-width:3vw;background:linear-gradient(90deg,#0005,transparent 23%,#fff2 40%,#0005 96%);box-shadow:inset 0 0 0 2px #001f2b;border-block:6px double #30857f}
+body:after{content:'';position:absolute;inset:0;background:repeating-conic-gradient(from 120deg at 41% -20%,transparent 0deg 8deg,#80ffe712 10deg,transparent 13deg),linear-gradient(#30857f44,transparent 30%,#001f2b99);pointer-events:none}
+article{position:absolute;left:0;top:0;width:6em;height:8.2em;padding:.65em;background:linear-gradient(132deg,#f4a5ad,#f5cbaf 55%,#cb737c);color:#001f2b;font:italic clamp(11px,1.7vh,25px) Palatino,serif;box-shadow:.2em .5em 1.4em #001f2b70;border-radius:8% 4% 2% 9%;will-change:transform}
+article:after{display:block;content:'';height:73%;margin-top:.6em;background:repeating-linear-gradient(#001f2b99 0 1px,transparent 1px .34em);mask:linear-gradient(90deg,black 47%,transparent 47% 53%,black 53%)}
+h1{position:absolute;top:6%;left:7%;font:400 clamp(29px,7vw,115px)/.85 Palatino,serif;letter-spacing:.04em;color:#fff0dd;text-shadow:0 1px 6px #001f2b,0 0 18px #001f2b;z-index:2;margin:0}
+@keyframes lift{from{translate:0 21vh}}
+@media(prefers-reduced-motion:reduce){section{animation:none}}
+</style><section></section><section></section><section></section><h1>Drift<br>Catalog</h1>
+<script>
+let lex='absence bellrope coast door echo ferry garden harbor island jetty key landfall memory north oar passage quiet return shore tower undertow village wake xebec yesterday zero'.split(' ')
+document.querySelectorAll('section').forEach((row,j)=>{
+for(let k=0;k<44;k++){
+let book=document.createElement('span');book.textContent=lex[(k+8*j)%26];book.style.backgroundColor=['#052c34','#30857f','#175362','#123343','#562937'][Math.floor(Math.random()*5)];book.style.height=(23+Math.random()*13)+'vh';book.style.rotate=(Math.sin(k)*5)+'deg';row.append(book)}})
+let leaves=Array.from({length:innerWidth<600?7:14},(_,j)=>{
+let node=document.createElement('article');node.textContent=lex[(j*5)%26];document.body.append(node)
+return{node,x:innerWidth*((j*.618+.47)%1)-35,y:innerHeight*(.05+(j*.31)%1),v:0,u:0,t:j*1.86,s:.46+.53*(j%4)/3}})
+let last=0,still=matchMedia('(prefers-reduced-motion: reduce)').matches
+function float(ms){
+let dt=Math.min(.045,(ms-last)*.001);last=ms
+for(let l of leaves){
+l.t+=dt*.75;l.v+=(18+28*l.s-l.v)*dt*.54;l.u+=(48*Math.sin(l.t*1.45)-l.u)*dt*1.28;l.y-=dt*l.v;l.x+=dt*l.u
+if(l.y<-200){l.y=innerHeight*.87;l.x=Math.random()*(innerWidth-70);l.v=0}
+l.node.style.opacity=Math.min(1,(l.y+110)/170,l.s+.17)
+l.node.style.transform='translate3d('+l.x+'px,'+l.y+'px,0) scale('+l.s+') rotate('+Math.sin(l.t)*51+'deg) rotateY('+Math.cos(l.t*.76)*68+'deg) rotateX('+Math.sin(l.t*.91)*56+'deg)'}
+if(!still)requestAnimationFrame(float)}
+float(0)
+</script></html>

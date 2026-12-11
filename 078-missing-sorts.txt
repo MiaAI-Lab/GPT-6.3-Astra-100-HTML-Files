@@ -1,0 +1,14 @@
+TITLE
+Missing Sorts
+
+PROMPT
+Make a wry little newspaper game about a strike by individual pieces of type. Set #3b221b on sepia #e6c4a7, with correction red #ad2c08. A ragged black masthead, enormous two-line headline, ruled broadsheet columns, decorative drop cap and printer's ornaments frame holes in the first paragraph. Let missing sorts twitch sideways on arrival. Provide a tray of metal type and physical key entry. Each restoration prints in red. When the type goes back to work print an entirely different front page in triumph.
+
+DESCRIPTION
+The news itself is on strike at the Evening Mole. The reader doubles as compositor.
+
+VISUAL TECHNIQUES
+Hairline rules, overprinted ink, tight serif tracking, deckled grain.
+
+INTERACTION MODEL
+Type or tap the next missing character. Wrong sorts bounce. The completed edition can be reset.

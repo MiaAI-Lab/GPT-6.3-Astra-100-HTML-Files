@@ -1,0 +1,14 @@
+TITLE
+Flood Office
+
+PROMPT
+Give the viewer charge of a threatened paper mill. Present a circular pale mint #a2f9cd aerial delta survey under a municipal seal. Fine contours, directional ticks, tiny alder plantations, a chimney mill. Use boxed #673f53 official capitals and #007894 river ink. Pour a branching flood in from the upper watershed. Drawing a dike across it must immediately divert the branching water around both ends, leaving the affected acreage dry. Put a live risk gauge beside the circular survey in a plum console. Offer to erase all dikes.
+
+DESCRIPTION
+A living map for the diversion office of a fictional river.
+
+VISUAL TECHNIQUES
+Canvas terrain, branching descent simulation and buffered map layers.
+
+INTERACTION MODEL
+Draw embankments with finger or pointer. Clear to see the unprotected mill.

@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Horsepower</title>
+<style>
+body{margin:0;background:radial-gradient(circle,#484135,#202020 62%);display:grid;place-items:center;min-height:100svh}
+svg{width:min(100%,104vh);touch-action:none;cursor:grab;outline-offset:-4px}
+svg:active{cursor:grabbing}svg:focus-visible{outline:1px dashed #e5cf95}
+text{font:italic 27px Georgia;fill:#e5cf95}
+#drive{transform-origin:360px 500px}
+</style>
+<svg tabindex="0" role="slider" aria-label="Horse crank" aria-valuemin="0" aria-valuemax="360" viewBox="0 0 720 675">
+<defs>
+<linearGradient id="metal" x2="40%" y2="100%"><stop stop-color="#d88457"/><stop offset=".33" stop-color="#e5cf95"/><stop offset=".55" stop-color="#a16237"/><stop offset=".94" stop-color="#673820"/><stop offset="1" stop-color="#e5cf95"/></linearGradient>
+<g id="cog" stroke="#e5cf95"><circle r="62" fill="#241e19" stroke-width="10" stroke-dasharray="6 4"/><circle r="52" fill="url(#metal)"/><circle r="44" fill="#241e19"/><path d="M0 -48V48M-48 0H48M-33 -33L33 33M33 -33L-33 33" stroke="url(#metal)" stroke-width="9"/><circle r="12" fill="url(#metal)"/></g>
+</defs>
+<path d="M88 593H632L663 648H57Z" fill="#241e19" stroke="#d88457" stroke-width="5"/>
+<text x="360" y="630" text-anchor="middle">Horsepower Nº 6  ·  Turn the wheel</text>
+<path d="M360 595V253" stroke="url(#metal)" stroke-width="28"/>
+<g id="far" opacity=".64"></g>
+<g id="body" fill="url(#metal)" stroke="#e5cf95" stroke-width="3">
+<path d="M243 226Q160 130 115 202T26 302Q89 324 153 246L122 292Z"/>
+<path d="M178 274Q172 159 305 222L429 216Q475 74 559 115L587 73 589 131 655 220 627 248 555 209 518 193 515 290Q496 347 429 325L286 335Q182 361 178 274Z"/>
+<path d="M553 113Q463 39 361 193L408 174 394 204 443 183Z"/><circle cx="574" cy="158" r="8" fill="#202020"/>
+<path d="M537 180L580 128M611 179L584 220M337 229L368 318" fill="none"/>
+<use href="#cog" x="258" y="272"/><use href="#cog" x="452" y="265"/>
+</g>
+<g id="near"></g><path id="rod" stroke="#e5cf95" stroke-width="12"/>
+<g id="drive"><use href="#cog" transform="translate(360 500) scale(1.42)"/><circle cx="421" cy="500" r="18" fill="#d88457" stroke="#e5cf95" stroke-width="4"/></g>
+</svg>
+<script>
+let svg=document.querySelector('svg'),a=0,held=false,get=id=>document.getElementById(id)
+function turn(t){
+a=t;let dy=Math.sin(2*a)*12
+svg.setAttribute('aria-valuenow',Math.round((a*180/Math.PI+360)%360))
+get('body').setAttribute('transform','translate(0 '+dy+')')
+get('drive').style.transform='rotate('+a+'rad)'
+get('rod').setAttribute('d','M360 '+(310+dy)+'L'+(360+61*Math.cos(a))+' '+(500+61*Math.sin(a)))
+for(let s of [0,1]){
+let line=''
+for(let i=0;i<2;i++){
+let x=258+i*194,y=269+dy,r=a+i*2.7+s*2.4,k=x+62*Math.cos(r)+(i?-18:23),j=y+86+18*Math.sin(r),u=k+76*Math.cos(r+.82),v=j+91-37*Math.sin(r)
+let d='M'+x+' '+y+'L'+k+' '+j+' '+u+' '+v
+line+='<path d="'+d+'" fill="none" stroke="#733c22" stroke-width="25"/><path d="'+d+'" fill="none" stroke="#e5cf95" stroke-width="11"/><circle cx="'+k+'" cy="'+j+'" r="19" fill="url(#metal)"/><path d="M'+u+' '+v+'l-17 22h51l-18 -22Z" fill="#d88457"/>'}
+get(s?'near':'far').innerHTML=line}}
+svg.onpointermove=e=>{if(held){let p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());turn(Math.atan2(p.y-500,p.x-360))}}
+svg.onpointerdown=e=>{held=true;svg.setPointerCapture(e.pointerId);svg.onpointermove(e)}
+svg.onpointerup=svg.onpointercancel=()=>held=false
+svg.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();turn(a+(e.key=='ArrowLeft'?-.23:.23))}}
+let begin=performance.now()
+function start(now){let f=Math.min(1,(now-begin)/1450);if(!held){turn(-5*(1-f)**2);if(f<1)requestAnimationFrame(start)}}
+turn(0);if(!matchMedia('(prefers-reduced-motion)').matches)requestAnimationFrame(start)
+</script></html>

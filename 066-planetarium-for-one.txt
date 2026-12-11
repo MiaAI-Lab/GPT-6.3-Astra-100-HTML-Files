@@ -1,0 +1,16 @@
+TITLE
+Planetarium for One
+
+PROMPT
+Make a folded-paper sky clock on #190466 blueprint. Fan pale #97bafa pleats into a hemisphere with a peach #fde3ce die-cut window. Surround the upper arc with local hour and minute text. Place minute stars beneath the slot and rotate it so the pierced constellations change once per minute. Write like a personal dedication to a solitary observer.
+
+DESCRIPTION
+A small paper theatre offers a single seat to watch the sky turn.
+
+VISUAL TECHNIQUES
+SVG pleat fan
+Text on arc
+Moving aperture mask
+
+INTERACTION MODEL
+Wait for the local minute to turn and expose another patch of stars.

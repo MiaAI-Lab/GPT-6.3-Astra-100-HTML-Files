@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang=en><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1"><title>Pith</title>
+<style>
+body{margin:0;height:510svh;background:#f33326;font:900 5vw/.78 Arial,sans-serif}
+main{position:sticky;top:0;height:100svh;overflow:hidden}
+section{position:absolute;inset:0;display:grid;place-content:center;color:#fff9dd;background:#f33326;text-align:center;transform-origin:49% 48%}
+section:nth-child(even){background:#410d05;color:#f33326}
+section:nth-child(3){background:#fff9dd;color:#410d05}
+strong{display:block;font:1000 34vw/.91 system-ui;letter-spacing:-.104em;padding-right:.09em;transform:scaleY(1.3);animation:squeeze .84s cubic-bezier(.7,0,.13,1)}
+section:nth-child(2) strong{font-size:17vw}
+section:nth-child(3) strong{font-size:30vw}
+small{font-size:clamp(15px,2.1vw,4vh);line-height:1.2;position:absolute;bottom:6%;width:100%;left:0}
+i{position:absolute;left:4%;top:5%;font-size:21px;border-bottom:5px solid}
+@keyframes squeeze{from{letter-spacing:.1em}}
+@media(max-aspect-ratio:1){strong{transform:scaleY(2.7)}}
+@media(prefers-reduced-motion:reduce){strong{animation:none}}
+section{background-image:repeating-linear-gradient(105deg,transparent 0 3px,#410d0511 3px 4px)}strong{position:relative;font-size:min(33vw,48vh);line-height:.85;letter-spacing:-.085em;transform:scaleY(1.12)}strong:after,strong:before{position:absolute;inset:0;content:attr(data-word);clip-path:polygon(0 68%,100% 42%,100% 52%,0 78%);translate:-.022em 0;color:#410d05;pointer-events:none}strong:after{translate:.029em -.011em;color:inherit}section:nth-child(even) strong:before{color:#fff9dd}section:nth-child(2) strong{font-size:min(16.6vw,40vh)}section:nth-child(3) strong{font-size:min(28vw,43vh)}section:after{content:"✳";position:absolute;right:4%;top:3%;font:7vmin Arial;rotate:var(--twist)}section:before{content:"";position:absolute;left:4%;bottom:5%;width:8%;height:6%;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 5px)}small{left:14%;width:72%}i{font-size:clamp(14px,2vw,4vh)}
+@media(max-aspect-ratio:1){strong{transform:scaleY(2.1)}}
+</style>
+<main><section><i>n. 01 ↓ Scroll</i><strong>PITH</strong><small>The white wool under the rind.</small></section>
+<section><i>n. 02</i><strong>MARROW</strong><small>The soft part a bone protects.</small></section>
+<section><i>n. 03</i><strong>CORE</strong><small>What the knife goes around.</small></section>
+<section><i>v. 04</i><strong>BE</strong><small>All that remains when the nouns run out.</small></section></main>
+<script>
+let reduced=matchMedia('(prefers-reduced-motion: reduce)')
+onresize=onscroll=()=>{let z=3*scrollY/(document.body.offsetHeight-innerHeight)
+document.querySelectorAll('section').forEach((s,i)=>{
+let n=z-i;s.querySelector("strong").dataset.word=s.querySelector("strong").textContent;s.style.setProperty("--twist",(reduced.matches?0:n*260)+"deg")
+s.style.transform=reduced.matches?'none':'scale('+Math.pow(8,Math.max(-1,Math.min(1,n)))+')'
+s.style.opacity=i===0?1:Math.min(1,Math.max(0,1+n*2.4))
+s.style.visibility=n>1||n<-.48?'hidden':'visible'
+})};onresize()
+</script></html>

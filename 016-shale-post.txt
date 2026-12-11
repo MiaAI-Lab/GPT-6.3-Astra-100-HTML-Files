@@ -1,0 +1,16 @@
+TITLE
+Shale Post
+
+PROMPT
+Make a horizontal postal journey through time on clay #dcc4a6 with oxblood #673832 and deep patina #274941. Lay three huge scalloped stamps across a faulted rock face, each with a hand-engraved coiling ammonite, fractional denominations and a different dead-letter report from the rock. Sediment settles. As the visitor scrolls sideways, the cancelling rings should descend and align as part of the fossil itself. Provide a way to advance without a trackpad.
+
+DESCRIPTION
+A letter to the vanished sea travels by geological post.
+
+VISUAL TECHNIQUES
+- Spiral shell ribs
+- Perforated edging
+- Scroll-linked cancellations
+
+INTERACTION MODEL
+Swipe the strip or advance via the postmaster’s arrow.

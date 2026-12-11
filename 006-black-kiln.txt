@@ -1,0 +1,16 @@
+TITLE
+Black Kiln
+
+PROMPT
+Stage one glowing ceramic vessel in a scorched void #180e08. Fire its curved sides with fierce ember #ff4f21 and honey #ffd68a, bloom from dim to furnace hot. Make the pot genuinely dimensional with a hot elliptical lip, throwing grooves, flecks of ash and a dark foot. Inscribe glowing local hour and minute into the belly. Grow a different irregular molten drip every second round the collar. Let smoke curl upward. No other text.
+
+DESCRIPTION
+A wheel-thrown clock measures a minute in cooling glaze.
+
+VISUAL TECHNIQUES
+- Scanline pottery profile
+- Procedural glazes
+- Translucent smoke strokes
+
+INTERACTION MODEL
+Watch local seconds accumulate as distinct runs of glaze that reset each minute.

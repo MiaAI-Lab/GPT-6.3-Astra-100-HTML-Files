@@ -1,0 +1,16 @@
+TITLE
+Horsepower
+
+PROMPT
+Build a brass mechanical horse on a charcoal #202020 foundry plinth. Use sculpted copper #d88457 and pale gold #e5cf95 contours, serial italics on the base, toothed wheels and pinned linkages. Mesh the gears on entry. Provide a large knurled crank below the belly. Dragging it through a revolution should drive all four articulated legs in a gallop, with the body heaving over the piston.
+
+DESCRIPTION
+A miniature horse runs only when its keeper turns the crank.
+
+VISUAL TECHNIQUES
+Segmented vector limbs
+Rotary crank geometry
+Studded metallic gradients
+
+INTERACTION MODEL
+Drag around the flywheel, or focus it and use arrow keys.

@@ -1,0 +1,14 @@
+TITLE
+Salt for Horses
+
+PROMPT
+Develop a ghost pony on a single indigo #273794 salt tray, with white #fffdfa and pale #bfd6ff crystals. Shape an elegant horse in profile, swept mane and intelligent eye, built of thousands of granular marks. Pour a first handful down its muzzle. Sift at any point to bloom new starry crystals, making the impossible image appear only within its outline. Bleach the name in a slab woodcut face and write instructions like a stable hand's secret.
+
+DESCRIPTION
+Fingertips turn a handful of salt into a blue photographic memory.
+
+VISUAL TECHNIQUES
+Bézier silhouette masking, seeded granulation, crystal stars.
+
+INTERACTION MODEL
+Brush or tap the horse to deposit salt. Use Enter for a full sprinkling.

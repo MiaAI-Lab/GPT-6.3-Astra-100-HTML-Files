@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang=en><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1"><title>Larch Air</title>
+<style>
+body{margin:0;min-height:100svh;display:grid;place-content:center;background:linear-gradient(118deg,#ddd2ad,#f4efde 37% 66%,#b1ad79);color:#305832;font-family:'Times New Roman',serif}
+main{width:94em;height:63em;position:relative;font-size:min(1vw,1.43vh)}
+h1{font:normal 17em/.7 'Times New Roman',serif;letter-spacing:-.094em;margin:0;position:absolute;top:.36em;left:.12em}
+p{position:absolute;left:1.8em;top:9em;font:italic 2.35em/1.35 Georgia,serif}
+section{position:absolute;bottom:0;right:3%;width:39em;height:12em;background:linear-gradient(95deg,#c3b483,#f4efde 32%,#b6a777);box-shadow:-3em 2em 4em #503d1840}
+section:before{content:'';position:absolute;inset:-2em 0 auto;height:4em;border-radius:50%;background:#faf7eb}
+section+section{right:38%;height:5em;width:30em;--oil:#96a653}
+article{position:absolute;bottom:100%;width:68%;height:31em;left:16%;background:linear-gradient(112deg,transparent 21%,#fff9 25%,transparent 29%) 120% 0/300% 100%,radial-gradient(ellipse at 57% 38%,#f4efde55,transparent 53%),linear-gradient(90deg,#192e0899,#fff8 8%,transparent 18% 74%,#13250088 91%,#fff6),var(--oil,#305832);border-radius:43% 43% 18% 18%;box-shadow:inset 0 -2em 2em #102900c9,inset 1em 1em 1em #fff7,-3em .7em 1em #18230450;animation:glint 3s cubic-bezier(.13,.77,.47,1) both}
+section+section article{height:20em;border-radius:50% 50% 38% 38%;animation-delay:.55s}
+article:before{content:'';position:absolute;bottom:96%;left:36%;width:28%;height:22%;background:linear-gradient(90deg,#77521a,#fff4b7,#8a5a13 75%,#e9c56e);border-radius:9%;border-bottom:1em solid #372700}
+b{background:#f4efde;position:absolute;top:38%;left:20%;width:60%;text-align:center;font:normal 2.6em/2.8 Georgia,serif;box-shadow:0 1px #413512}
+i{position:absolute;bottom:122%;left:46%;width:28%;height:42%;border-radius:100%;border-left:2px solid white;animation:scent 5s ease-in-out infinite}
+i+i{animation-delay:-2.3s;scale:-1 1}
+@keyframes glint{to{background-position:0 0}}
+@keyframes scent{0%{opacity:0;translate:-12% 55%}46%{opacity:1}100%{opacity:0;translate:-74% -34%;rotate:32deg}}
+@media(max-aspect-ratio:4/5){main{height:122em}h1{font-size:27em}p{font-size:4em;left:1em}section{scale:1.3;transform-origin:bottom right}section+section{right:52%}}
+@media(prefers-reduced-motion:reduce){article,i{animation:none}}
+</style>
+<main><h1>larch air</h1><p>Crushed needles on warm wood.<br>A little resin on the wrist.</p>
+<section><article><i></i><i></i><b>heartwood</b></article></section><section><article><i></i><i></i><b>tip</b></article></section></main></html>

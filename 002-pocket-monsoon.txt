@@ -1,0 +1,16 @@
+TITLE
+Pocket Monsoon
+
+PROMPT
+Sew a single dark denim #10356b shield pocket into an entire screen of lemon #ffdf31 twill. Work at product scale. Swing the pocket from a top corner, add contrast topstitching, brass rivets and a cream #effbff laundry tag in heavy grotesk. Give care instructions for an actual storm. A fluffy cloud peeks out of the pocket and pulls free on hover or tap, exposing fast diagonal rain.
+
+DESCRIPTION
+A weatherproof garment has acquired weather of its own.
+
+VISUAL TECHNIQUES
+- Twill gradients
+- Clipped seams
+- Layered cloud shadows
+
+INTERACTION MODEL
+Hover, focus or tap to release the shower.

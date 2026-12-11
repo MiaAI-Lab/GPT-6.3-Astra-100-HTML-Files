@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Shuttlecock Club</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{margin:0;background:#143627;overflow:hidden;font:700 15px Arial}
+button{display:block;position:relative;width:100%;height:100svh;background:linear-gradient(transparent 54%,#d4ff4736 54% 76%,transparent 76%);color:#d4ff47;border:0;cursor:pointer;font:inherit;touch-action:manipulation}
+button:focus-visible{outline:4px solid white;outline-offset:-6px}
+button:before{content:'';position:absolute;inset:65% 0 14%;background:repeating-linear-gradient(90deg,#f7ffd888 0 1px,transparent 1px 13px),repeating-linear-gradient(#f7ffd888 0 1px,transparent 1px 13px);border-block:6px solid #f7ffd8}
+h1{position:absolute;inset:4% 0 auto;margin:0;letter-spacing:-.09em;font:1000 min(10vw,14vh)/.84 system-ui;text-transform:uppercase;animation:spring 1.2s cubic-bezier(.5,0,1,1) infinite alternate}
+@keyframes spring{to{translate:0 12%}}
+output{font:900 21vmin/.8 Arial;position:absolute;left:0;right:0;bottom:48%;color:#f7ffd8;opacity:.52}
+i{position:absolute;top:0;left:0;width:9vmin;height:14vmin;transform-origin:50% 84%;background:repeating-linear-gradient(90deg,#f7ffd8 0 17%,#143627 17% 21%);clip-path:polygon(0 0,100% 0,70% 69%,75% 79%,65% 96%,50% 100%,32% 94%,25% 79%,30% 69%)}
+i:after{content:'';position:absolute;inset:66% 0 0;background:#d4ff47;border-top:5px solid #143627}
+b{position:absolute;inset:auto 0 5%;letter-spacing:.05em}
+@media(prefers-reduced-motion:reduce){h1{animation:none}}
+button{isolation:isolate;overflow:hidden;background:linear-gradient(transparent 54%,#d4ff4736 54% 76%,transparent 76%),repeating-conic-gradient(from -55deg at 50% 15%,#ffffff08 0 6deg,transparent 6deg 11deg),linear-gradient(#10261a,#143627 43%,#436941 43%,#1d4b2d)}
+button:before{background:repeating-linear-gradient(45deg,#f7ffd888 0 1px,transparent 1px 10px),repeating-linear-gradient(-45deg,#f7ffd888 0 1px,transparent 1px 10px);box-shadow:inset 0 -3vmin #0f2a1b88;z-index:-1}
+button:after{position:absolute;content:"";inset:43% 0 0;background:#f7ffd899;clip-path:polygon(27% 0,73% 0,100% 71%,100% 75%,72% 1%,28% 1%,0 75%,0 71%);z-index:-2}
+h1{font:1000 min(9vw,12vh)/.82 system-ui;letter-spacing:-.075em;transform:skew(-11deg);text-shadow:0 .06em #163c26,0 .075em #d4ff47}
+output{background:#d4ff47;color:#143627;opacity:1;right:auto;left:0;top:46%;bottom:auto;padding:.08em .45em .08em .18em;font:900 italic 10vmin/.92 Arial;clip-path:polygon(0 0,100% 0,83% 100%,0 100%)}
+mark{position:absolute;inset:26% 0 57%;background:radial-gradient(ellipse at 50% 25%,#f7ffd8 0 12%,transparent 13%),radial-gradient(ellipse at 50% 90%,#94b367 0 32%,transparent 33%),#13341f;background-size:2vmin 2.8vmin;clip-path:polygon(0 0,24% 52%,76% 52%,100% 0,100% 100%,0 100%);z-index:-2;border-bottom:1vmin solid #112817}
+mark:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 16%,#13341f 16% 18%),linear-gradient(#14362766,#14362788)}
+em{position:absolute;width:10vmin;height:7vmin;background:radial-gradient(white 35%,#d4ff47 48%,transparent 54%) 0 0/25% 50%;top:8%;left:5%;box-shadow:0 0 5vmin #f7ffd855;transform:rotate(17deg)}em+em{left:auto;right:5%;rotate:-34deg}
+u{position:absolute;top:69%;left:33%;width:14vmin;height:19vmin;border:1vmin solid #d4ff47;border-radius:50%;transform:rotate(29deg);background:repeating-linear-gradient(90deg,white 0 1px,transparent 1px 1.6vmin),repeating-linear-gradient(white 0 1px,transparent 1px 1.6vmin);box-shadow:1vmin 1vmin #14362788;pointer-events:none;z-index:-1}
+u:after{content:"";position:absolute;top:100%;height:36vmin;width:1.6vmin;background:#d4ff47}
+b{background:#143627;padding:.55em}
+</style>
+<button><mark></mark><em></em><em></em><u></u><h1>Shuttle<br>Cock Club</h1><output>0</output><b>Tap in the lime band · Space to hit</b></button>
+<script>
+const court=document.querySelector('button'),statusLine=document.querySelector('b'),calm=matchMedia('(prefers-reduced-motion)').matches
+let x=.89,y=.35,v=-.96,u=-.34,score=0,best=0,dead=false,time=0,trace=[]
+let feathers=Array.from({length:10},()=>court.appendChild(document.createElement('i')))
+function tick(t){let dt=Math.min(.035,(t-time)/1000)*(calm?.45:1);time=t
+if(!dead){document.querySelector("u").style.left=(x*100-8)+"%";x+=dt*u;y+=v*dt;v+=dt*1.85
+if(x<.1||x>.9)u=-u
+if(y>.87){dead=true;statusLine.textContent='Fault! Tap to serve · Best '+best}
+trace.unshift([x,y,v]);trace.length=Math.min(36,trace.length)
+feathers.forEach((f,i)=>{let [a,b,c]=trace[Math.min(i*3,trace.length-1)];f.style.opacity=i>score||calm&&i?0:i?.45-i*.04:1;f.style.transform='translate('+a*court.clientWidth+'px,'+b*court.clientHeight+'px) translate(-50%,-84%) rotate('+(u*90+c*24)+'deg) scale('+(1-i*.08)+')'})}
+requestAnimationFrame(tick)}
+court.onclick=()=>{if(dead){dead=false;score=0;x=.89;y=.35;v=-.96;u=-.34;statusLine.textContent='Tap in the lime band';trace=[]}
+else if(y>=.54&&y<=.76&&v>0){v=-1.28;u=(x>.5?-1:1)*(.27+Math.random()*.21);best=Math.max(best,++score);statusLine.textContent='In play · Best '+best}
+document.querySelector('output').value=score}
+onkeydown=e=>{if(e.code=='Space'){e.preventDefault();if(!e.repeat)court.click()}}
+requestAnimationFrame(tick)
+</script></html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wobbly Republic</title>
+<style>
+body{background:radial-gradient(ellipse at 50% 145%,#fff281 0 44%,transparent 44.1%),#36beed;margin:0;height:100svh;display:grid;place-items:center;color:#113655;font:1000 min(.95vw,1.03vh) Arial,sans-serif}
+h1{font-size:10em;line-height:.78;text-transform:uppercase;text-align:center;transform:skew(-12deg,-4deg);letter-spacing:-.08em;color:#fff281;text-shadow:.055em .06em #bc3c1d,.08em .09em #113655;margin:0}
+main{position:relative;width:90em}
+section{background:#fff281;box-shadow:0 1em #bc3c1d;border:.45em solid;width:100%;height:4em;position:relative;display:flex;justify-content:space-around;align-items:center;box-sizing:border-box}
+span{font-size:2.6em}
+main:before{content:'';position:absolute;left:35%;top:-1em;border:solid transparent;border-width:0 13.5em 18em;border-bottom-color:#113655}
+main:after{content:'';position:absolute;width:5em;height:5em;border-radius:50%;background:radial-gradient(#113655 25%,#faf9ed 26% 52%,#bc3c1d 53%);top:-.5em;left:42.5em}
+i{position:absolute;width:7em;margin-left:-3.5em;bottom:100%;height:10em;background:linear-gradient(90deg,#fff281 75%,#eb902b 75%)}
+i:after{content:'';position:absolute;background:#113655;left:1em;bottom:0;width:2em;height:4em;box-shadow:1em -4.7em 0 -.35em white}
+i:before{content:'';position:absolute;bottom:99%;left:-1em;border:solid transparent;border-width:0 4.5em 6em;border-bottom-color:#bc3c1d}
+i:last-child{background:repeating-linear-gradient(45deg,white 0 1.7em,#bc3c1d 1.7em 3em);height:14em}
+footer{text-align:center;font-size:max(14px,2.5em);margin-top:3vh}
+button{font:inherit;font-size:1.6em;color:white;background:#113655;border:0;padding:.14em .6em .26em;box-shadow:0 .14em #bc3c1d;cursor:pointer}
+button:is(:hover,:focus-visible){background:#bc3c1d;outline:.1em solid white}
+p{margin:1em auto .6em}button:last-child{font-size:1em;padding:.6em}
+body{position:relative;isolation:isolate;overflow-x:clip;background:radial-gradient(circle at 19% 20%,#fff281 0 5em,transparent 5.13em),#36beed}
+body:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(160deg,#1087b3,#fff281);clip-path:polygon(0 40%,10% 47%,18% 37%,31% 56%,49% 40%,66% 55%,83% 39%,93% 55%,100% 49%,100% 100%,0 100%)}
+body:after{content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(ellipse 80% 50% at 55% 115%,#fff281 0 10%,#e9b442 10.5% 11%);clip-path:polygon(0 62%,25% 72%,51% 69%,80% 62%,100% 66%,100% 100%,0 100%)}
+i{box-shadow:inset -.5em 0 #11365544;background:repeating-linear-gradient(0deg,#fffbdd 0 .33em,#ffedac .33em 1em)}
+i:nth-of-type(2){height:13em;background:#ffdb58}i:nth-of-type(3){height:8em}i:last-child{border-top:1em solid #113655}
+i:nth-of-type(2):after{box-shadow:2em -4.7em 0 -.4em #113655,-.4em -4.7em 0 -.4em #113655,1em -8.5em 0 -.45em #113655}
+i:before{filter:drop-shadow(.1em .6em #113655)}
+main:before{filter:drop-shadow(0 1em #bc3c1d)}
+main:after{box-shadow:inset 0 0 0 .42em #113655}
+footer{padding-top:3em}h1{font-size:9em}
+@media(max-aspect-ratio:1){body{grid-template-rows:32% 35% 33%}h1{font-size:13em}footer{padding-top:0;font-size:4.3em}body:before{clip-path:polygon(0 50%,28% 41%,63% 55%,79% 41%,100% 50%,100% 100%,0 100%)}}
+</style><h1>Wobbly<br>Republic</h1><main><section></section></main><footer><p>Balance the striped town hall</p><button aria-label="Move left">←</button> <button aria-label="Move right">→</button> <button hidden>Next town</button></footer>
+<script>
+let board=document.querySelector('section'),keys=document.querySelectorAll('button'),statusLine=document.querySelector('p'),sites=[[-5,-2,4],[-4,2,5],[-5,-1,4],[-4,-2,5]],level=0,pos=0,theta=0,speed=0,hall,desired=0
+function town(){
+let plots=sites[level%sites.length];pos=0;desired=-plots.reduce((a,b)=>a+b)
+board.innerHTML=Array.from({length:11},(_,i)=>'<span>'+Math.abs(i-5)+'</span>').join('')+plots.map(p=>'<i style="left:'+((p+5.5)*100/11)+'%"></i>').join('')+'<i></i>'
+hall=board.lastChild;place(0)}
+function place(step){
+pos=Math.max(-5,Math.min(5,pos+step))
+hall.style.left=(pos+5.5)*100/11+'%';keys[2].hidden=desired!==pos
+statusLine.textContent=desired===pos?'Motion carried! A level republic.':'Balance the striped town hall'}
+keys[0].onclick=()=>place(-1);keys[1].onclick=()=>place(1);keys[2].onclick=()=>{level++;town()}
+onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key))place(e.key==='ArrowLeft'?-1:1)}
+town()
+let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+function rock(){
+let goal=14*Math.tanh((pos-desired)*.29)
+speed=(speed+(goal-theta)*.03)*.89;theta=reduced?goal:theta+speed;board.style.transform='rotate('+theta+'deg)';requestAnimationFrame(rock)}
+rock()
+</script></html>

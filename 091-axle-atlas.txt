@@ -1,0 +1,14 @@
+TITLE
+Axle Atlas
+
+PROMPT
+Display six odd bicycle gears rejected by an imaginary cycle works. A porcelain #fafbff drafting sheet with precise Prussian #193867 paths, periwinkle #86a1fa washers and radial engraved numbers. Let six dissimilar cogs slide outward from an exploded central hub. Hover, focus or touch a part to turn it and draw its particular rolling locus around the bearing. Put a succinct catalogue anecdote beneath, as if written by the patient mechanic who tested it.
+
+DESCRIPTION
+A diagram of ingenious ways to have an uncomfortable ride.
+
+VISUAL TECHNIQUES
+Procedural toothed SVG outlines, spoke geometry, roulette curves.
+
+INTERACTION MODEL
+Each gear selects a different trace and machine-shop report.

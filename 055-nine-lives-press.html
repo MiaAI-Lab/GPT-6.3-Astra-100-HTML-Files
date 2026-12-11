@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Nine Lives Press</title>
+<style>
+body{margin:0;min-height:100svh;background:#ef4828;color:#231616;display:flex;align-items:center;justify-content:center;gap:4vw;font:900 2vmin Georgia,serif}
+figure{position:relative;width:min(51vw,82vh);margin:0}
+svg{width:100%;fill:currentColor}
+p{margin:0 21%;padding:19% 5% 6%;background:#ffdab0;position:absolute;inset:61% 0 auto;text-align:center;rotate:-3deg;font-size:min(2.1vw,3.4vh);box-shadow:0 .2em;z-index:-1}
+main{width:32vw;text-align:center}
+h1{font-size:6vw;line-height:.85;letter-spacing:-.085em;margin:0 0 .35em}
+button{background:#ffdab0;color:inherit;box-shadow:.07em .1em;border:.06em solid;width:27%;aspect-ratio:1;margin:2%;font:1000 5vw Georgia,serif;rotate:-4deg;cursor:pointer}
+button:nth-child(odd){rotate:5deg}button:hover,button:focus-visible,button[aria-pressed=true]{background:#231616;color:#ffdab0}
+small{display:block;margin-top:2em;font:bold 14px monospace}
+ellipse{transform-box:fill-box;transform-origin:center;animation:wake 1.6s cubic-bezier(.6,.02,.1,1)}
+@keyframes wake{from{scale:1 .02}}
+@media(orientation:portrait){body{flex-direction:column}figure{width:min(85vw,51vh)}main{width:70vw}h1{font-size:9vw}p{font-size:min(3.7vw,2.2vh)}button{font-size:7vw;aspect-ratio:1.5}}
+@media(prefers-reduced-motion){ellipse{animation:none}}
+</style>
+<figure><svg viewBox="0 0 500 510"><path d="M66 200 54 18 194 95Q240 78 301 95L460 17 431 194Q490 391 250 384T66 200"/>
+<path fill="#ef4828" d="M81 59 151 111 89 160M421 58 355 119 413 154M188 93 206 147 221 88M240 85 253 139 271 84M290 89 311 134 330 90"/>
+<g fill="#ffdab0"><ellipse cx="157" cy="207" rx="57" ry="48"/><path d="M281 210Q330 110 403 196Q357 278 281 210M217 256H282L250 289Z"/></g>
+<path d="M157 160Q126 208 157 255Q190 200 157 160M350 158Q322 190 350 238Q377 197 350 158"/>
+<path stroke="#ffdab0" fill="none" stroke-width="6" d="M152 278 3 247M150 295 4 302M155 309 9 361M347 270 500 235M351 288 499 286M350 304 489 352M250 277Q251 343 193 297M250 277Q251 343 307 297"/>
+<path id="jaw" fill="#ffdab0" d="M158 329 194 398 205 329M297 329 302 399 343 329"/></svg><p aria-live=polite>Which life will you spend?</p></figure>
+<main><h1>Nine Lives<br>Press</h1><nav></nav><small>STRIKE A KEY · 1—9</small></main>
+<script>
+let keys=['A door will open. Stay outside.','A warm square of sun is yours.','Trust the small, loud human.','An empty box will change you.','By dawn, a vase must fall.','The red dot fears you.','Refuse the first supper.','Nap twice before deciding.','Leave one paw in this world.'].map((f,i)=>{
+let k=document.createElement('button');k.textContent=i+1
+k.onclick=()=>{keys.forEach(a=>a.ariaPressed=a==k);let paper=document.querySelector('p');paper.textContent=f;if(!matchMedia('(prefers-reduced-motion)').matches){jaw.animate([{transform:'translateY(-12px)'},{transform:'translateY(41px)'},{transform:'none'}],{duration:360,easing:'cubic-bezier(.4,0,.32,1)'});paper.animate([{translate:'0 -52%'},{translate:'0'}],{duration:490,easing:'steps(7)'})}}
+return document.querySelector('nav').appendChild(k)})
+onkeydown=e=>keys[+e.key-1]?.click()
+</script></html>

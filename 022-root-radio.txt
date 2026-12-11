@@ -1,0 +1,16 @@
+TITLE
+Root Radio
+
+PROMPT
+A pirate radio studio in beet soil #42132a. Draw a full cutaway of carrot #e36446, radish and turnip with hair roots, soil granules, little hatch marks and sprouting foliage #a5da72. Pair with a sloping lime console in round friendly lettering. Tap individual vegetable switches to add a kick, burbling bass and ticking high tone on interlocking rhythms. Thump each plant exactly with its note and provide a master hush. Keep it funky and economical.
+
+DESCRIPTION
+A live vegetable rhythm section broadcasts from underground.
+
+VISUAL TECHNIQUES
+- Cutaway illustration
+- Sequenced oscillator envelopes
+- Beat-linked plant motion
+
+INTERACTION MODEL
+Mix the three independent voices. Hush stops all tracks.

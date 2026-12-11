@@ -1,0 +1,14 @@
+TITLE
+Tar Observatory
+
+PROMPT
+Witness an industrial midnight in #100f0c tar, #b29345 brass and #d5e4dc reflected light. Set a low ruined refinery silhouette against a huge ghostly moon that rises out of a tidal slick. Hand-shade concentric ring ripples, banded clouds and broken metallic reflections that slowly distort across the viewer's field. Print only two sparse coordinates, as if entering a forbidden estuary by boat.
+
+DESCRIPTION
+A refinery becomes a silent astronomical instrument.
+
+VISUAL TECHNIQUES
+GLSL height distortion, silhouette masks and interference bands.
+
+INTERACTION MODEL
+Watch concentric wakes split the image of the moon.

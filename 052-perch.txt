@@ -1,0 +1,16 @@
+TITLE
+perch
+
+PROMPT
+Stretch a single wire through a humid lagoon sky #8be4dc. Catch five ludicrous toucans on it, alternating red #ed4730, navy #132e43 and tropical yellow. Assemble bean bodies, striped enormous bills and watchful eyes. A big compressed lowercase “perch” floats up left. Let hands tug the wire into a valley and let weight and spring physics tip the birds with it. Write an affectionate balancing instruction low right.
+
+DESCRIPTION
+A cartoon flock rides a telephone line that can barely support its residents.
+
+VISUAL TECHNIQUES
+Elastic point mechanics
+CSS bill masks
+Segment rotation
+
+INTERACTION MODEL
+Drag vertically along the line or use arrows to bounce a chosen bird.

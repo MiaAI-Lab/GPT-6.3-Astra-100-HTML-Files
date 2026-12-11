@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang=en><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1"><title>Ink Mites</title>
+<style>
+body{margin:0;background:#ededeb;overflow:hidden;color:#171719}
+canvas{width:100vw;height:100svh;cursor:crosshair}
+aside{position:absolute;left:6%;bottom:11%;transform:rotate(-4deg);font:clamp(14px,2vw,23px)/1.7 Courier,monospace}
+mark,button{font:inherit;color:inherit;background:#ededeb;padding:.15em .4em;box-shadow:1px 2px 5px #808084}
+button{font-size:.7em;display:block;border:none;cursor:pointer}
+button:is(:hover,:focus-visible){color:#ededeb;background:#171719}
+canvas:focus-visible{outline:4px dotted;outline-offset:-5px}
+</style>
+<canvas tabindex=0 aria-label="Seed ink mites"></canvas>
+<aside><mark><b>INK MITES</b> / isolate 83</mark><br><mark>Touch paper to infect.</mark><button onclick="clean()">clean sheet</button></aside>
+<script>
+let mat=document.querySelector('canvas'),pen=mat.getContext('2d'),w,h,cells,roots=[],id=0,R=Math.random
+function clean(){
+roots=[];w=mat.width=Math.round(mat.clientWidth*Math.min(2,devicePixelRatio));h=mat.height=Math.round(mat.clientHeight*Math.min(2,devicePixelRatio));cells=new Uint32Array(w*h)
+pen.fillStyle='#80808433'
+for(let j=0;j<w*h/18;j++)pen.fillRect(w*R(),h*R(),R()*3,1)
+}
+function seed(x,y){
+id++;let radius=Math.min(w,h)*(.12+.23*R())
+for(let j=0;j<185;j++)roots.push({x,y,a:R()*6.284,r:radius*(.015+.036*R()),life:radius*(R()+.4),id})
+if(!running)grow()}
+let running=false
+function grow(){
+running=true
+for(let s=0;s<(matchMedia('(prefers-reduced-motion:reduce)').matches?1600:9)&&roots.length;s++){
+let newRoots=[]
+for(let p of roots){
+let {x,y,a,r,life,id}=p,at=Math.floor(y)*w+Math.floor(x)
+if(x<0||x>w||y<0||y>h||life<0||r<.35||cells[at]&&cells[at]!=id)continue
+cells[at]=id
+pen.fillStyle='#171719ce';pen.beginPath();pen.arc(x,y,r*R()+.34,0,7);pen.fill()
+if(R()<.1)pen.fillRect(x+(R()-.5)*30,y+(R()-.5)*30,1.7,1.7)
+p.a+=(R()-.5)*.29;p.x+=Math.cos(a)*1.65;p.y+=Math.sin(a)*1.65;p.r*=.991;p.life-=1.65;newRoots.push(p)
+if(R()<.017&&newRoots.length<600)newRoots.push({...p,r:r*.61,a:a+R()*2.6-1.3})
+}roots=newRoots.slice(-850)}
+if(roots.length)requestAnimationFrame(grow);else running=false}
+onresize=()=>{clean();seed(w*.6,h*.42);seed(w*.19,h*.24)}
+onresize();mat.onpointerdown=e=>seed(e.clientX*w/mat.clientWidth,e.clientY*h/mat.clientHeight)
+mat.onkeydown=e=>{if(e.key==='Enter')seed(w*R(),h*R())}
+</script></html>

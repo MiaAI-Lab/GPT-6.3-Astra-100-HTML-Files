@@ -1,0 +1,16 @@
+TITLE
+Siren Orchard
+
+PROMPT
+Grow a wall-trained orchard on lemon paper #fbf9b4. Let a green #006144 trellis extend in steps, with alternating cut leaves and pale buds. Each empty ring accepts a new red #eb1751 pear that plumps and sings on ripening. Use italic nursery tag lettering for the title and invite planting. Include a visible control to sound the whole crop in a rising cascade.
+
+DESCRIPTION
+A small musical garden puts the harvest in charge of the melody.
+
+VISUAL TECHNIQUES
+Leaf geometry
+Vowel-like synthesis
+Sequential crop scan
+
+INTERACTION MODEL
+Plant by tapping buds. Each sings once, or play all fruit from the nursery tag.

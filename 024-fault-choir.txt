@@ -1,0 +1,16 @@
+TITLE
+Fault Choir
+
+PROMPT
+Make an unruly geological field sheet in ochre #f7c879 and plum #4c1e4a, split by vermilion #ee5427 fault planes. An offset chart of sinuous contours propagates across a fine plotting grid. Let the surveyor press anywhere to stamp a new shear, visibly throwing all lines on one side out of register. Alternate the dip. Label each strike. Use clipped stencil capitals on a map key with undo and a count of dislocations.
+
+DESCRIPTION
+A landscape becomes a score of intersecting seismic events.
+
+VISUAL TECHNIQUES
+- Sectioned vector traces
+- Geometric offsets
+- Indexed rupture lines
+
+INTERACTION MODEL
+Press the map to split it or undo the last fault.

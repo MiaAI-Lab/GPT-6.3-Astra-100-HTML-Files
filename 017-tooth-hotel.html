@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang=en><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1"><title>Tooth Hotel</title>
+<style>
+body{height:100svh;margin:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(#ff94bb 8%,transparent 9%) 0/18px 18px,#ffbddd;color:#511846}
+article{font-size:min(1.35vw,.95svh);position:relative;width:54em;height:39em;border-radius:28% 30% 24% 24%;background:linear-gradient(130deg,#fffdfa 51%,#e5e0ff);box-shadow:inset 2em 2em white,1.2em 1.1em #511846;transform:translateY(-4em);animation:rock 1s cubic-bezier(.2,.71,.1,1.4)}
+article:before,article:after{content:'';position:absolute;top:70%;background:linear-gradient(#fffdfa,#e5e0ff);height:32em;width:19em;border-radius:0 0 55% 55%;z-index:-1;box-shadow:1em 1em #511846;rotate:-7deg;left:4em}
+article:after{left:31em;rotate:9deg}
+@keyframes rock{from{rotate:19deg}}
+h1{background:#511846;color:#fffdfa;position:absolute;top:-2.15em;left:.2em;font:1000 7em/.95 system-ui;letter-spacing:-.08em;padding:.26em;border-radius:.27em;rotate:-7deg;box-shadow:.1em .1em #fe5683;white-space:nowrap}
+p{position:absolute;top:98%;rotate:6deg;background:#ffce39;padding:.55em;font:bold 2.6em system-ui;left:4em;border:.2em solid}
+label{position:absolute;left:9em;top:9em;width:12em;height:16em;background:#511846;border:.55em solid;border-radius:8em 8em 0 0;cursor:pointer;perspective:35em}
+label:nth-of-type(2){left:26em;top:6em;scale:.68}
+label:nth-of-type(3){left:38em;top:13em;scale:.87}
+label:last-of-type{top:22em;left:23em;scale:.71}
+input{position:absolute;opacity:0}
+i{position:absolute;bottom:0;left:1em;width:10em;height:11em;border-radius:60% 60% 0 0;background:var(--c);box-shadow:0 -2em var(--c);transition:height .42s cubic-bezier(.2,1.6,.3,1)}
+i:before{content:'';position:absolute;top:2em;left:2em;background:#511846;width:1.7em;height:2.5em;border-radius:50%;box-shadow:4em 0 #511846;animation:blink 3s infinite}
+i:after{content:'';position:absolute;top:-4em;left:var(--x);width:4em;height:4em;background:var(--c);border-radius:50%}
+@keyframes blink{94%,100%{scale:1}97%{scale:1 .06}}
+label:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(#ff627c 0 1em,#cc345d 1em 1.3em);border-radius:inherit;transform-origin:left;transition:transform .48s ease-out}
+label:is(:hover,:focus-within,:has(:checked)):after{transform:rotateY(-112deg)}
+label:has(:focus-visible){outline:.7em solid #ffce39}
+label:not(:hover,:focus-within,:has(:checked)) i{height:6em}
+@media(prefers-reduced-motion:reduce){article,i:before{animation:none}label:after,i{transition:none}}
+</style>
+<article><h1>TOOTH HOTEL</h1><p>Rooms by the bite!</p>
+<label style="--c:#ffce39;--x:1em"><input type=checkbox checked aria-label="Mimi"><i></i></label>
+<label style="--c:#ffbddd;--x:5em"><input type=checkbox aria-label="Leon"><i></i></label>
+<label style="--c:#6fede1;--x:2em"><input type=checkbox aria-label="Fern"><i></i></label>
+<label style="--c:#fffdfa;--x:6em"><input type=checkbox aria-label="Pip"><i></i></label></article></html>

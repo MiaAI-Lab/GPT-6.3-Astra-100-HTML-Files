@@ -1,0 +1,16 @@
+TITLE
+Velvet Vacancy
+
+PROMPT
+Build an ornate opera house for one absent subscriber. Fill a deep #450819 auditorium with a proscenium of nested gilt #e39e42 arches, embossed Roman box number and a tasselled burgundy balcony. Part pleated curtains to reveal an ivory #fff3da ghost, soft at its edges, who periodically melts over the rail. Use tiny formal tracked serif for a reservation dedication. A wistful, wordless, hands-off vigil.
+
+DESCRIPTION
+A pale patron keeps watch over a vacant box long after the performance has ended.
+
+VISUAL TECHNIQUES
+Layered radial gilt
+Pleat gradients
+Silhouette deformation
+
+INTERACTION MODEL
+Watch the curtains part and the ghost flow.

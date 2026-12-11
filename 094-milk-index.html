@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Milk Index</title>
+<style>
+body{margin:0;min-height:100svh;display:grid;place-content:center;background:repeating-linear-gradient(90deg,transparent 0 7vw,#07726315 7vw 7.1vw),#fff6e4;font:700 min(1vw,1.42vh) Georgia,serif;color:#077263}
+header{display:flex;justify-content:space-between;border-block:.55em double;align-items:center;margin-bottom:5em}
+h1{font-size:6em;margin:0;letter-spacing:-.08em}
+time{font:900 2em Arial,sans-serif}
+main{display:flex;gap:2em;padding:0 2em;position:relative}
+section{width:20em;height:39em;background:linear-gradient(90deg,#044d40,#c6e5ce 4%,#6da78d 77%,#035345);clip-path:polygon(23% 0,77% 0,78% 20%,97% 34%,100% 41%,100% 100%,0 100%,0 41%,3% 34%,22% 20%);position:relative}
+section:before{content:'';position:absolute;inset:0 0 93%;background:repeating-linear-gradient(90deg,#077263 0 .5em,#39957e .5em .7em);z-index:3}
+section:after{content:'';position:absolute;inset:9% 0 0;background:linear-gradient(90deg,#fff0 7%,#fff9 9% 13%,#fff0 15% 82%,#35663733 84% 90%,transparent 94%);pointer-events:none}
+div{position:absolute;inset:5% 3% 0;background:#fff6e4;clip-path:polygon(24% 0,76% 0,76% 18%,97% 33%,100% 39%,100% 100%,0 100%,0 39%,3% 33%,24% 18%)}
+i{display:block;background:#f5bd31;height:50%;transition:height 1.75s cubic-bezier(.3,1.35,.6,1)}
+output{font:900 6em/1 Georgia,serif;position:absolute;left:0;top:42%;width:100%;text-align:center;letter-spacing:-.08em}
+sup{font-size:.46em;border-bottom:.1em solid;vertical-align:top;line-height:1.3}
+small{font:900 .32em Arial,sans-serif;display:block;letter-spacing:.08em;margin-top:.55em}
+footer{z-index:2;position:relative;background:#077263;color:#fff6e4;font:700 2em system-ui;text-align:center;margin-top:-3em;border-block: .25em double;padding:1em;box-shadow:0 .3em #03483e}
+footer:before{content:'';display:block;background:#063930;height:.7em;width:30%;margin:0 auto .7em;border-radius:1em}
+@media(max-aspect-ratio:4/5){body{font-size:min(1.82vw,.89vh)}main{display:grid;grid-template-columns:1fr 1fr;background:linear-gradient(transparent 46%,#077263 46% 50%,transparent 50%)}header{display:block;text-align:center;margin-bottom:2em;padding:.7em}section{z-index:-1}footer{font-size:2.33em}h1{font-size:7em}}
+@media(prefers-reduced-motion:reduce){i{transition:none}}
+</style>
+<header><h1>Halfpast Dairy</h1><time></time></header><main></main><footer>CREAM ABOVE THE LINE &nbsp; / &nbsp; % ELAPSED</footer>
+<script>
+let labels=['YEAR','MONTH','DAY','HOUR']
+for(let unit of labels)document.querySelector('main').insertAdjacentHTML('beforeend','<section><div><i></i></div><output></output></section>')
+function skim(){
+let date=new Date(),y=date.getFullYear(),m=date.getMonth(),hour=(date.getMinutes()+date.getSeconds()/60)/60,day=(date.getHours()+hour)/24
+let values=[(date-new Date(y,0))/(new Date(y+1,0)-new Date(y,0)),(date.getDate()-1+day)/new Date(y,m+1,0).getDate(),day,hour]
+document.querySelector('time').textContent=date.toDateString().toUpperCase()
+document.querySelectorAll('i').forEach((milk,k)=>{
+let p=values[k]*100
+milk.style.height=p+'%';milk.parentElement.nextSibling.innerHTML=Math.floor(p)+'<sup>'+Math.floor(p*10)%10+'</sup><small>'+labels[k]+'</small>'})}
+setTimeout(skim,100);setInterval(skim,1000)
+</script></html>

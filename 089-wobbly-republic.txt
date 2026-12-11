@@ -1,0 +1,14 @@
+TITLE
+Wobbly Republic
+
+PROMPT
+Set up a brightly painted seesaw country in a pool #36beed sky with layered mountain peaks and concentric meadow furrows. Bold doubled skew playground lettering, red #bc3c1d roofs and sunny #fff281 facades. Put three houses and a mobile town hall on a numbered plank with triangular fulcrum. Let gravity tip the town at entry. Arrow keys and matching big painted controls slide the hall along the board, changing its torque and rocking the whole skyline. Announce a level republic and offer a fresh arrangement.
+
+DESCRIPTION
+A municipal puzzle in which the seat of government has weight.
+
+VISUAL TECHNIQUES
+DOM rigid rotation, damped spring, cut-paper roof shapes and drilled pivot.
+
+INTERACTION MODEL
+Shift the striped hall until the weights balance. Start a different town after success.

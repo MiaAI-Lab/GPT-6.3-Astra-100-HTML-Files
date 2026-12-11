@@ -1,0 +1,16 @@
+TITLE
+Tin Parliament
+
+PROMPT
+Draw a contentious parliament of mismatched speaking trumpets, brass #bd6506 on sage #e7ebc0 with deep green #31482a. Fill the stage with two opposing curved factions on tiered benches. Above them set a wide, authoritative slab title and a dry clerk’s direction. Unfurl the bells in rank order, showing flared tubes, seams and glints. Press a horn to sound a short nasal point of order. The opposite bench must interrupt in a different pitch.
+
+DESCRIPTION
+A legislative chamber tries and fails to keep order.
+
+VISUAL TECHNIQUES
+- Mirrored engraved horns
+- Staggered scaling
+- Pitch bends
+
+INTERACTION MODEL
+Call any member to hear an opposing brass heckle.

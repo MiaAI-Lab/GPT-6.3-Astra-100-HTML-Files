@@ -1,0 +1,14 @@
+TITLE
+Last Lift
+
+PROMPT
+Watch an apartment tower alone after midnight. Set narrow utility plaques in a solitary cutaway surrounded by #172033 dusk, #69879e windows and #ffda63 tungsten. Foyer doors part automatically. The elevator stops at one floor a second, illuminating a different tenant silhouette in every room on its way up. Use only building notices, as if a caretaker were leaving a message before going home.
+
+DESCRIPTION
+A night porter’s route exposes private domestic rituals.
+
+VISUAL TECHNIQUES
+Stacked lit boxes, clipped shadows and stepped CSS timing.
+
+INTERACTION MODEL
+Watch the lift make its rounds.

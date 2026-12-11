@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Punctuation Pool</title>
+<style>
+body{margin:0;height:380vh;background:#92d1ff}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+</style>
+<canvas aria-label="Dive. I swallowed a comma, then another, until I could breathe."></canvas>
+<script>
+let canvas=document.querySelector('canvas'),ink=canvas.getContext('2d'),still=matchMedia('(prefers-reduced-motion)').matches
+function refresh(){let d=Math.min(2,devicePixelRatio);canvas.width=innerWidth*d;canvas.height=innerHeight*d;ink.scale(d,d)}
+refresh();onresize=refresh
+function pool(now){
+let w=innerWidth,h=innerHeight,s=Math.min(w,h),u=scrollY/(document.documentElement.scrollHeight-h)*2.8,t=still?4:now*.001
+ink.globalAlpha=1;ink.fillStyle='#92d1ff';ink.fillRect(0,0,w,h);ink.fillStyle='rgba(24,71,188,'+u*.18+')';ink.fillRect(0,0,w,h)
+ink.strokeStyle='#fdf6fd';ink.fillStyle='#fdf6fd';ink.lineWidth=1
+for(let i=-1;i<26;i++){
+ink.globalAlpha=i<0?1:.25
+ink.beginPath();ink.moveTo(0,-2)
+for(let x=0;x<w+9;x+=8)ink.lineTo(x,h*(.18+i*.056-u*.31)+s*(.016*Math.sin(x*.023+t+i)+.017*Math.sin(x*.012-t+i*.1)))
+if(i<0){ink.lineTo(w,-3);ink.fill()}else ink.stroke()}
+ink.globalAlpha=1
+ink.fillStyle='#1847bc';ink.font='italic bold '+s*1.55+'px Georgia'
+ink.fillText(',',w*.79,h*.34-u*h*.26+Math.sin(t)*9)
+ink.fillText(',',-s*.22,h*.74-u*h*.35)
+ink.font='bold '+s*.04+'px Arial';ink.fillText('DIVE ↓',w*.06,h*(.085-u*.4))
+if(t<1.8){for(let i=0;i<15;i++){ink.beginPath();ink.arc(.79*w+(i-7)*t*s*.03,h*.32+s*(t*t*.49-t*(.4+.29*Math.cos(i))),s*.015*(1-t/1.8),0,7);ink.fill()}}
+let k=Math.min(2,Math.floor(u)),q=u-k,f=k===2?0:Math.min(1,Math.max(0,(q-.34)*1.7))
+let verse=[['I swallowed','a comma,'],['then','another,'],['until I could','breathe.']][k]
+ink.font='italic '+Math.min(w*.132,h*.16)+'px Georgia'
+verse.forEach((line,row)=>{
+let x=w*.11
+for(let i=0;i<line.length;i++){
+let letter=line[i],width=ink.measureText(letter).width
+let y=h*(.51+row*.18)-f*h*(.14+.3*Math.sin(i*6.7+row)**2)+Math.sin(t+i*.4)*s*.008
+ink.globalAlpha=1-f;ink.fillStyle="#091f65";ink.fillText(letter,x,y)
+if(letter!=' '){ink.globalAlpha=f;ink.lineWidth=2;ink.beginPath();ink.arc(x+width*.5,y,width*.41*f,0,7);ink.stroke()}
+x+=width}})
+requestAnimationFrame(pool)}
+requestAnimationFrame(pool)
+</script></html>

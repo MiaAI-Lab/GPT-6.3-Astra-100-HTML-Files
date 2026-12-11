@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Pearl Dive</title>
+<style>
+body{margin:0;position:relative;height:100svh;overflow:hidden;background:radial-gradient(ellipse at top,#7256c3,#302065 65%,#1a1241);color:#cfedff;font:bold max(16px,3vmin) system-ui;text-align:center}
+body:after{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 90deg at 50% -25%,transparent 0 6deg,#fff1 7deg 10deg,transparent 13deg 17deg);pointer-events:none}
+main{position:absolute;inset:0;overflow:hidden}section{position:absolute;bottom:21%;left:50%;translate:-50%;width:84vmin;height:56vmin;transform-origin:bottom;animation:open 1s cubic-bezier(.16,.72,.23,1)}
+@keyframes open{from{scale:1 .06}}
+i{position:absolute;bottom:0;width:23%;height:96%;left:38%;border-radius:60% 60% 14% 14%;box-shadow:inset 0 .8vmin #fc68ac;background:linear-gradient(90deg,#302065,#e658bd 45%,#77329a 81%,#302065);transform-origin:bottom;rotate:calc(var(--j)*14deg)}
+aside{position:absolute;bottom:18%;left:50%;translate:-50%;width:85vmin;height:12vmin;border-radius:50% 50% 70% 70%;background:radial-gradient(ellipse at 50% 18%,#33175b 33%,#fa8eeb 58%,#be418d 59%,#64206b);box-shadow:0 4vmin 6vmin #16103f}
+div{position:absolute;top:0;left:0;border-radius:100%;width:9vmin;aspect-ratio:1;background:radial-gradient(circle at 35% 29%,white 6%,#cfedff 21%,#aba5d9 46%,#fbcaf3 71%,white);filter:drop-shadow(0 0 1vmin white);translate:-50% -50%}
+#bubble{width:14vmin;background:radial-gradient(circle at 27% 25%,white 3%,transparent 7%),radial-gradient(transparent 52%,#cfedff77 67%,white 69%)}
+h1{margin:0;padding:4vh 0;font:1000 8vmin/1 system-ui;letter-spacing:-.06em;text-shadow:0 .06em #fc68ac}
+button{position:absolute;bottom:5%;left:50%;translate:-50%;background:#cfedff;color:#302065;font:inherit;border:0;border-radius:35%;box-shadow:0 .28em #fc68ac;padding:.6em 1em;cursor:pointer;white-space:nowrap}
+button:focus-visible{outline:4px solid #fc68ac;outline-offset:6px}
+button:hover{background:white}button:active{translate:-50% 4px}
+@media(prefers-reduced-motion){section{animation:none}}
+</style>
+<main><h1>Pearl Dive</h1><section></section><aside></aside><div id=pearl></div><div id=bubble hidden></div><button>Release bubble · <output>00</output></button></main>
+<script>
+for(let j=-5;j<=5;j++)document.querySelector('section').insertAdjacentHTML('beforeend','<i style="--j:'+j+'"></i>')
+let y=-1,v=0,caught=false,score=0,last=0,t=0
+let go=document.querySelector('button')
+go.onclick=()=>{if(y<0){y=.77;v=.18;bubble.hidden=false}}
+onkeydown=e=>{if(e.code=='Space'){e.preventDefault();go.click()}}
+function dive(now){
+let dt=Math.min(.045,(now-last)*.001);last=now;t+=dt*(matchMedia('(prefers-reduced-motion)').matches?.6:1)
+let r=Math.min(innerWidth,innerHeight),x=.34*r*Math.sin(t*2),depth=.77*innerHeight-.31*r+.04*r*Math.cos(4*t)
+if(y>=0){
+v+=dt*.48;y-=dt*v
+if(Math.hypot(x,depth-y*innerHeight)<.09*r)caught=true
+bubble.style.transform='translate('+innerWidth/2+'px,'+y*innerHeight+'px)'
+if(y<0){if(caught)document.querySelector('output').value=String(++score).padStart(2,'0');caught=false;bubble.hidden=true}}
+pearl.style.transform=caught?bubble.style.transform:'translate('+(innerWidth/2+x)+'px,'+depth+'px)'
+requestAnimationFrame(dive)}
+requestAnimationFrame(dive)
+</script></html>

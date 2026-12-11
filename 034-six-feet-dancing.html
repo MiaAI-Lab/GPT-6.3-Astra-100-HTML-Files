@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang=en><meta charset="utf-8"><title>Six Feet Dancing</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{background:repeating-linear-gradient(90deg,#25132b,#47234f 3%,#25132b 6%);color:#ffc164;margin:0;min-height:100svh;display:grid;align-content:center;text-align:center;overflow:hidden}
+h1{font:normal min(8vw,10vh)/.95 Georgia;text-transform:uppercase;text-shadow:1px 2px #25132b,2px 3px #ffc164;margin:0;letter-spacing:-.065em}
+main{display:flex;justify-content:space-evenly;height:min(48vh,54vmin);align-items:end;background:radial-gradient(ellipse at bottom,#c590fa55,transparent 65%)}
+article{width:18vmin;height:24vmin;background:linear-gradient(90deg,transparent 49%,#25132b 49% 51%,transparent 51%),radial-gradient(at 31% 25%,white,#c590fa 16%,#764294 46%,#25132b 74%,#ffc164 80%);border:2px solid #ffc164;border-radius:50%;position:relative;bottom:8vmin;box-shadow:0 -6vmin 0 -2vmin #180d19}
+article:nth-child(2){filter:hue-rotate(66deg);scale:1.14}
+article:nth-child(3){filter:hue-rotate(-70deg)}
+article:before{content:'• •';font-size:4vmin;position:absolute;top:-22%;left:0;right:0;border-top:1.5vmin solid;border-radius:50%}
+i{position:absolute;width:2.6vmin;height:var(--h);border-left:.7vmin solid #ffc164;border-top:.7vmin solid #ffc164;bottom:-7vmin;left:var(--x);border-radius:70% 0 0}
+i:after{content:'';position:absolute;bottom:0;left:-2vmin;border-radius:50%;background:#ffc164;width:3.6vmin;height:1.7vmin}
+footer{background:radial-gradient(ellipse,#fffad8 12%,#ffc164 21%,transparent 60%)0 0/6vw 100%;height:4vmin;border-top:2px solid}
+button{background:#25132b;color:#ffc164;font:italic 21px Georgia;justify-self:center;padding:12px 24px;border:5px double;margin-top:4vh;cursor:pointer}
+button:hover,button:focus-visible{background:#ffc164;color:#25132b}
+body:before,body:after{content:'';position:fixed;inset:0 93% 0 0;background:repeating-linear-gradient(90deg,#32102a,#86294e 3vw,#32102a 6vw);z-index:1;animation:part 1.14s cubic-bezier(.2,.76,.3,1)}
+body:after{transform:scaleX(-1);transform-origin:50vw}
+@keyframes part{from{width:51%}to{width:7%}}
+@media(prefers-reduced-motion:reduce){body:before,body:after{animation:none}}
+</style>
+<h1>Six Feet<br>Dancing</h1><main><article></article><article></article><article></article></main><footer></footer><button>Play the tap dance</button>
+<script>
+let beetles=[...document.querySelectorAll('article')],btn=document.querySelector('button'),ac,timer,beat=0
+for(let bug of beetles)for(let k=0;k<6;k++){let shoe=bug.appendChild(document.createElement('i'));shoe.style.setProperty('--h',[25,19,12,12,19,25][k]+'vmin');shoe.style.setProperty('--x',(k*27-24)+'%')}
+btn.onclick=()=>{
+if(timer){clearInterval(timer);timer=null;btn.textContent='Encore with sound';return}
+ac??=new AudioContext();ac.resume();btn.textContent='Rest the band'
+timer=setInterval(()=>{
+let n=[0,1,0,2,2,1,2,0][beat%8],dancer=beetles[n],at=ac.currentTime+.08
+if(!matchMedia('(prefers-reduced-motion)').matches){
+dancer.children[beat%6].animate([{translate:'0 -4vmin'},{translate:'0 0'}],{duration:80,easing:'ease-in'})
+dancer.animate([{rotate:'0deg'},{rotate:beat%2?'9deg':'-9deg'},{rotate:'0deg'}],{duration:244})}
+let osc=ac.createOscillator(),env=ac.createGain(),pan=ac.createStereoPanner();pan.pan.value=(n-1)*.8;osc.type='triangle';osc.frequency.value=[480,760,980][n]*(beat%3?1:.67);env.gain.setValueAtTime(.45,at);env.gain.exponentialRampToValueAtTime(.0001,at+.085);osc.connect(env).connect(pan).connect(ac.destination);osc.start(at);osc.stop(at+.09);beat++
+},161)}
+</script></html>

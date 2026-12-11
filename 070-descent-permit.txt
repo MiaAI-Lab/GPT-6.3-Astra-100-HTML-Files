@@ -1,0 +1,16 @@
+TITLE
+Descent Permit
+
+PROMPT
+Fly through lavender #8961bd clouds at dawn #f7e6f5. Render an endless cloud runway in perspective with passing golden clearance gates. Use the condensed dark ink #251653 signage of an imaginary airport to count safe descents. Thin the fog on approach. Left and right controls change the lane of a small aircraft. Each arch should dissolve into cloud as it passes the pilot.
+
+DESCRIPTION
+A soft obstacle course on approach to the terminal above the clouds.
+
+VISUAL TECHNIQUES
+Perspective horizon shader
+Sine cloud shading
+Projected arch gates
+
+INTERACTION MODEL
+Use arrows or on-screen paddles to meet each clearance gate.

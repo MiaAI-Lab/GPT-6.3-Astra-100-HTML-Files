@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sugar Works</title>
+<style>
+body{margin:0;background:#ff9ec0;color:#50104b;font:bold 16px system-ui}
+svg{display:block;height:100svh;width:100%;cursor:cell;touch-action:manipulation}svg:focus-visible{outline:5px solid;outline-offset:-5px}
+h1{position:fixed;pointer-events:none;top:2%;left:3%;margin:0;font:1000 min(9vw,11vh)/.79 Rockwell,Georgia,serif;letter-spacing:-.08em;color:#fcffc2;-webkit-text-stroke:.024em #50104b;text-shadow:.05em .07em #50104b}
+aside{position:fixed;bottom:0;right:0;background:#50104b;color:#fcffc2;display:flex;align-items:center;padding-left:1em;font-size:clamp(13px,1.5vw,24px)}
+button{font:inherit;color:inherit;background:none;border:.2em solid;margin:.7em;padding:.55em;cursor:pointer}
+button:hover,button:focus-visible{color:#ff9ec0}
+#boiler{transform-origin:0 40px;animation:fizz 1s cubic-bezier(.2,1.8,.4,1)}
+@keyframes fizz{from{scale:.3 .05}}
+@media(max-aspect-ratio:1){h1{font-size:16vw;top:6%}}
+@media(prefers-reduced-motion:reduce){#boiler{animation:none}}
+</style>
+<svg tabindex="0" aria-label="Add a pipe" xmlns="http://www.w3.org/2000/svg">
+<defs><pattern id="floor" width="100" height="54" patternUnits="userSpaceOnUse"><path d="M0 27 50 0 100 27 50 54Z" stroke="#bc5284" fill="none"/><circle cx="50" r="3" fill="#50104b"/></pattern>
+<pattern id="gum" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path fill="#fcffc2" d="M0 0h10v20H0z"/><path fill="#fd4f8c" d="M10 0h10v20H10z"/></pattern></defs>
+<rect width="100%" height="100%" fill="url(#floor)"/>
+<g id="factory" stroke="#50104b" stroke-width="5" stroke-linejoin="round" fill="#fcffc2">
+<g id="boiler"><ellipse cy="45" rx="83" ry="38" fill="#50104b"/>
+<path d="M-72 36V-110H72V36A72 33 0 0 1-72 36" fill="url(#gum)"/><ellipse cy="-110" rx="72" ry="33"/>
+<ellipse cy="-110" rx="44" ry="19" fill="#ff9ec0"/><rect y="-146" x="-15" width="30" height="42" rx="8"/><ellipse cy="-146" rx="16" ry="8" fill="#50104b"/>
+<circle cy="-32" r="35"/><path d="M-22 -32A22 22 0 0 1 22 -32M0 -32l11 -15" fill="none"/></g>
+<g id="tubes" fill="none" stroke-linecap="round"></g></g></svg>
+<h1>SUGAR<br>WORKS</h1><aside>Tap a tile to plumb it <button>Purge</button></aside>
+<script>
+let floor=document.querySelector('svg'),plant=document.querySelector('#factory'),network=document.querySelector('#tubes'),X=0,Y=0
+function extend(x,y){
+let a=(x-X)/100+(y-Y)/54,b=(x-X)/100-(y-Y)/54
+a=Math.round(a);b=Math.round(b)
+let path='M'+X+' '+Y+'l'+a*50+' '+a*27+' '+b*50+' '+(-b*27)
+X+=(a+b)*50;Y+=(a-b)*27
+network.insertAdjacentHTML('beforeend',`<path d="${path}" stroke-width="38" transform="translate(0 28)" opacity=".28"/><path d="${path}" stroke-width="38"/><path d="${path}" stroke="#ef5791" stroke-width="28"/><path d="${path}" stroke="#fcffc2" stroke-width="15" transform="translate(0 -6)"/><circle cx="${X}" cy="${Y}" r="26" fill="url(#gum)"/><circle cx="${X}" cy="${Y-3}" r="12" fill="#fcffc2"/>`)
+}
+onresize=()=>{let k=Math.min(innerWidth/710,innerHeight/535);plant.setAttribute('transform','translate('+innerWidth*.37+' '+innerHeight*.55+') scale('+k+')')}
+onresize()
+for(let [x,y]of [[150,81],[300,-54],[100,-108],[300,108],[0,162]])extend(x,y)
+floor.onclick=e=>{let p=new DOMPoint(e.clientX,e.clientY).matrixTransform(plant.getScreenCTM().inverse());extend(p.x,p.y)}
+floor.onkeydown=e=>{if(e.key==='Enter')extend(Math.random()*370-100,Math.random()*280-140)}
+document.querySelector('button').onclick=()=>{network.replaceChildren();X=Y=0}
+</script></html>

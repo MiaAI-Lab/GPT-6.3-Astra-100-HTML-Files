@@ -1,0 +1,16 @@
+TITLE
+Punctuation Pool
+
+PROMPT
+Plunge through an open pool of commas. In airy #92d1ff water with cobalt #1847bc giant punctuation, ripple white #fdf6fd wave lines over a short, breathless poem. Begin with a droplet crown. Scroll through three depths, letting each clause break apart into hollow bubbles before the next appears. Preserve the sense of diving with a rising surface and progressively darker water.
+
+DESCRIPTION
+A swimmer tries to find the end of a sentence under water.
+
+VISUAL TECHNIQUES
+Character metrics
+Scroll dissolution
+Undulating contours
+
+INTERACTION MODEL
+Scroll down to dive. Reverse to restore each line.

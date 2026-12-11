@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang=en><meta charset="utf-8"><title>Tar Observatory</title><meta name=viewport content="width=device-width,initial-scale=1">
+<style>
+body{margin:0;background:radial-gradient(circle at 68% 42%,#d5e4dc 12vmin,#b29345 13vmin,#100f0c 42vmin);color:#d5e4dc}
+canvas{display:block;width:100vw;height:100svh}
+address{position:fixed;left:7%;top:12%;font:12px/2 monospace;letter-spacing:.24em;text-shadow:1px 1px 2px #100f0c}
+</style>
+<canvas></canvas><address>TAR OBSERVATORY<br>63°12′ N<br>07°59′ E</address>
+<script>
+let surface=document.querySelector('canvas'),gl=surface.getContext('webgl')
+if(gl){
+let prog=gl.createProgram()
+for(const [stage,code] of [[gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'],[gl.FRAGMENT_SHADER,`precision highp float;
+uniform vec2 size;uniform float elapsed;
+float hash(vec2 p){return fract(sin(dot(p,vec2(31.2,77.4)))*4345.);}
+float dust(vec2 p){
+vec2 a=floor(p),b=fract(p);b=b*b*(3.-2.*b);
+return mix(mix(hash(a),hash(a+vec2(1,0)),b.x),mix(hash(a+vec2(0,1)),hash(a+1.),b.x),b.y);}
+void main(){
+vec2 uv=gl_FragCoord.xy/size;
+vec2 p=(uv-vec2(.67,.37))*size/min(size.x,size.y);
+float t=elapsed,y=p.y;
+if(y<0.){
+float radius=length(vec2(p.x,2.7*(p.y+.15)));
+float ripple=sin(92.*radius-t*3.)*.45+ .75*dust(p*vec2(30.,427.)+t*.35)+dust(p*vec2(13.,119.)-t*.21)-.8;
+p.y=abs(p.y)*(1.+.72*ripple);
+p.x+=.39*ripple*sqrt(abs(y));}
+float moon=length(p-vec2(0.,.275-.31*exp(-t*2.2)));
+float cloud=dust(p*vec2(3.,29.)+vec2(t*.07,0.))*.62+dust(p*vec2(7.,90.))*.3;
+vec3 black=vec3(.063,.059,.047),brass=vec3(.698,.576,.27),tin=vec3(.835,.894,.863);
+vec3 col=black+brass*exp(-moon*3.9)*(.8+cloud)+.22*brass*exp(-p.y*7.);
+col=mix(col,tin*(1.12-.31*cloud),1.-smoothstep(.203,.206,moon));
+col*=1.-.46*smoothstep(.44,.71,cloud);
+float h=hash(vec2(floor(p.x*25.),1.))*.064;
+float tower=fract(p.x*7.);
+if(tower<.09)h+=.15*hash(vec2(floor(p.x*7.),4.))+.025;
+if(p.y<h){col=black;if(tower<.09&&p.y>h-.008)col=brass*1.6;
+if(fract(p.x*144.)<.37&&fract(p.y*110.)<.31&&hash(floor(p*vec2(144.,110.)))>.73)col=brass;}
+if(y<0.)col=mix(black,col,.59+.28*sin(p.y*156.));
+gl_FragColor=vec4(col+.046*hash(gl_FragCoord.xy),1.);}`]]){
+let shader=gl.createShader(stage);gl.shaderSource(shader,code);gl.compileShader(shader);gl.attachShader(prog,shader)}
+gl.linkProgram(prog);gl.useProgram(prog)
+let pos=gl.getAttribLocation(prog,'a')
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(pos);gl.vertexAttribPointer(pos,2,gl.FLOAT,false,0,0)
+let quiet=matchMedia('(prefers-reduced-motion)').matches
+function render(){gl.uniform1f(gl.getUniformLocation(prog,'elapsed'),quiet?3:performance.now()*.001);gl.drawArrays(gl.TRIANGLES,0,3)}
+onresize=()=>{let ratio=Math.min(1.5,devicePixelRatio);surface.width=surface.clientWidth*ratio;surface.height=surface.clientHeight*ratio;gl.viewport(0,0,surface.width,surface.height);gl.uniform2f(gl.getUniformLocation(prog,'size'),surface.width,surface.height);render()}
+onresize()
+if(!quiet)requestAnimationFrame(function frame(){render();requestAnimationFrame(frame)})}
+</script></html>

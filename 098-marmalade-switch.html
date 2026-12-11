@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Marmalade Switch</title>
+<style>
+body{margin:0;background:#ff7764;color:#551434;min-height:100svh;display:grid;grid-template-columns:26% 74%;align-items:center;font:bold clamp(15px,1.7vw,26px) Arial,sans-serif}
+aside{background:#551434;color:#f7efba;align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:2em;padding:2vw}
+h1{font:1000 3.6vw/.91 Georgia,serif;letter-spacing:-.05em;margin:0}
+output{letter-spacing:.19em;line-height:1.7}
+canvas{width:100%;height:min(67vh,53vw);display:block}
+nav{display:flex;justify-content:space-evenly}
+button{background:#f7efba;color:#551434;font:inherit;padding:.7em;border:3px solid;box-shadow:.17em .21em;cursor:pointer}
+button:is(:hover,:focus-visible){background:#551434;color:#f7efba}
+@media(max-aspect-ratio:1){body{display:block}aside{padding:4vw;gap:1em}h1{font-size:8vw}canvas{height:51vh}button{font-size:13px;padding:.7em .42em}}
+</style>
+<aside><h1>Marmalade<br>Switch</h1><output></output><span>Match jar to pantry.<br>Route with keys 1–3.</span></aside>
+<div><canvas></canvas><nav><button>1 Apricot</button><button>2 Damson</button><button>3 Quince</button></nav></div>
+<script>
+let track=document.querySelector('canvas'),p=track.getContext('2d'),cream='#f7efba',ink='#551434',names='ADQ',jobs=[2,0,1,0,2,1],idx=0,choice=-1,arrival=performance.now(),leg=0,calmer=matchMedia('(prefers-reduced-motion:reduce)').matches
+function list(info){document.querySelector('output').innerHTML='LOAD '+idx+' / 6<br>'+jobs.slice(idx).map(n=>names[n]).join(' ')+'<br>'+info}
+list('INBOUND')
+onresize=()=>{let d=Math.min(devicePixelRatio,2);track.width=track.clientWidth*d;track.height=track.clientHeight*d;p.scale(track.width/750,track.height/500)};onresize()
+function route(n){
+if(choice>=0)return
+if(idx===6){jobs=jobs.map(x=>(x+1)%3);idx=0;arrival=performance.now();list('INBOUND');return}
+choice=n;leg=performance.now();list('SIDING '+(n+1))}
+document.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>route(i))
+onkeydown=e=>{if(['1','2','3'].includes(e.key))route(+e.key-1)}
+function label(txt,x,y,c){p.fillStyle=c;p.textAlign='center';p.font='900 44px Arial';p.fillText(txt,x,y)}
+function draw(t){
+p.clearRect(0,0,750,500)
+for(let i=0;i<3;i++){
+let x=125+250*i
+for(let [size,col,dash] of [[70,ink,[8,15]],[43,ink,[]],[28,cream,[]],[16,ink,[]]]){
+p.beginPath();p.moveTo(375,-40);p.lineTo(375,146);p.bezierCurveTo(375,285,x,218,x,427);p.setLineDash(dash);p.lineWidth=size;p.strokeStyle=col;p.stroke()}
+p.fillStyle=ink;p.fillRect(x-62,390,124,85);p.beginPath();p.moveTo(x-80,395);p.lineTo(x,350);p.lineTo(x+80,395);p.fill();p.fillStyle=cream;p.fillRect(x-49,402,98,65)
+label(names[i],x,450,ink)}
+if(idx===6){label('SHIFT',173,118,ink);label('DONE',576,118,ink);requestAnimationFrame(draw);return}
+let s=calmer?1:Math.min(1,(t-arrival)/760),x=375,y=146*s+4*Math.sin(s*34)*(1-s)
+if(choice>=0){
+let a=Math.min(1,(t-leg)/(calmer?100:1090)),hit=jobs[idx]===choice,b=hit?a:Math.sin(a*Math.PI),k=1-b
+x=375+(choice-1)*250*b*b*(3-2*b);y=146*k*k*k+855*k*k*b+654*k*b*b+427*b*b*b
+if(a===1){if(hit){idx++;arrival=t}choice=-1;list(idx===6?'KEY TO REPLAY':hit?'DELIVERED':'TRY AGAIN')}}
+if(idx<6){
+p.fillStyle=ink;p.beginPath();p.roundRect(x-51,y-49,102,109,19);p.fill()
+p.fillStyle=['#ffb129','#9d58ad','#ffff65'][jobs[idx]];p.beginPath();p.roundRect(x-44,y-43,88,96,15);p.fill()
+p.fillStyle=cream;p.fillRect(x-42,y-64,84,15);p.fillRect(x-44,y-23,88,54);p.fillStyle='white';p.fillRect(x-30,y-40,16,8);label(names[jobs[idx]],x,y+20,ink)}
+requestAnimationFrame(draw)}
+requestAnimationFrame(draw)
+</script></html>

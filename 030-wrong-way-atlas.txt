@@ -1,0 +1,14 @@
+TITLE
+Wrong Way Atlas
+
+PROMPT
+Draft a fictional #9dbb93 wetland in old cartographic hachures, river meanders, clustered trees, #fcefbb plotting border and skewed planning commission key. Ink tract outlines over the map at arrival. Plant a miniature parking lot wherever the viewer taps. Automatically bulldoze an orange #ee5f35 access road back to the nearest lot, with oblique route shields and meticulous parking spaces. Report cumulative loss dryly in stalls.
+
+DESCRIPTION
+The viewer draws an increasingly absurd road network across an untouched fen.
+
+VISUAL TECHNIQUES
+Procedural map drawing, nearest-neighbor roads, translucent contour bands.
+
+INTERACTION MODEL
+Choose building sites by touch or use Enter to annex another tract.

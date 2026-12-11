@@ -1,0 +1,15 @@
+TITLE
+Detour Desk
+
+PROMPT
+Run a fictional rail replacement desk. On #eff7f5 mint stock print a dense #006d77 operations ledger with a crooked station spine, stencil-cut route numbers and #f3431a dispatch marks. Close the bridge. Switch on each route in order and show the local time in seconds. A live dispatch should pass down the spine between route badges every ten seconds. Include boarding instructions and continuously updated local departures.
+Add a schematic urban network bearing numbered depot dots, river crossings and a rotating red handoff signal. Place this next to the clock-driven ledger and introduce oversized saw-cut route codes. Color the live stop on the map and add a strip of construction chevrons along the closed bridge.
+
+DESCRIPTION
+A town runs like clockwork during bridge repairs.
+
+VISUAL TECHNIQUES
+Transit line joins, knockout numerals, scheduled color changes.
+
+INTERACTION MODEL
+Read the next coach and watch the dispatch cycle.

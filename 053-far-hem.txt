@@ -1,0 +1,16 @@
+TITLE
+Far Hem
+
+PROMPT
+Compose a lunar tailor’s travel journal on warm cutting paper #ebdfcd. Lay out offset indigo #23528b fabric swatches with orange #ff5833 basting, little dotted folios, pleated joints, insignia and a ruler and blunt oversize expedition words. Open by unrolling fabric. Scrolling stitches together separate helmet, arm, torso and leg patterns into a single wearable silhouette. Tell a first person story in three short sewing notes.
+
+DESCRIPTION
+A dressmaker records the garment needed for a first step on dust.
+
+VISUAL TECHNIQUES
+Woven crosshatching
+Cut pattern polygons
+Scroll-registered seams
+
+INTERACTION MODEL
+Scroll to assemble and reverse to unpick.

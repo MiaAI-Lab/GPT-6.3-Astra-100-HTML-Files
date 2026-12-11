@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang=en><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1"><title>The Bellkeeper</title>
+<style>
+body{margin:0;background:repeating-linear-gradient(96deg,#fff1 0 1px,transparent 1px 53px),radial-gradient(ellipse at top,#751c31,#400f2d 68%);height:100svh;text-align:center;color:#ffe8cb}
+main{display:flex;align-items:flex-end;justify-content:center;height:60%;overflow:hidden}
+button{position:relative;width:min(25vw,33vh);aspect-ratio:1;margin-bottom:2vh;border:0;padding:0;background:none;cursor:pointer;transform-origin:50% -35%;animation:settle 2.4s ease-out}
+button:nth-child(2){margin-bottom:14vh;width:min(35vw,44vh)}
+button:last-child{animation-direction:alternate;animation-delay:-.5s}
+button:before{content:'';position:absolute;left:49%;bottom:90%;height:80vh;width:2%;background:repeating-linear-gradient(45deg,#ffbb53 0 2px,#985e27 2px 4px)}
+button:hover,button:focus-visible{filter:brightness(1.32);outline:1px dotted #ffbb53}
+@keyframes settle{0%{rotate:22deg}36%{rotate:-14deg}72%{rotate:6deg}}
+h1{font:normal min(9vw,10vh) 'Times New Roman',serif;letter-spacing:-.06em;margin:.27em 0;transform:scaleY(1.35)}
+p{font:italic clamp(17px,3vw,32px) Georgia,serif;padding:0 1em}
+.face{opacity:0;transition:opacity 2s ease-in}
+.called .face{opacity:1;transition-duration:.3s}
+@media(prefers-reduced-motion:reduce){button,.face{animation:none;transition:none}}
+</style>
+<main id=tower></main><h1>The Bellkeeper</h1><p id=voice>Ring for the missing.</p>
+<script>
+let airspace
+;['I saw him climb the rope.','He carried a jar of moths.','At dawn the jar was empty.'].forEach((line,i)=>{
+let bell=document.createElement('button')
+bell.ariaLabel='Ring bell '+(i+1)
+bell.innerHTML=`<svg viewBox="0 0 200 200">
+<defs><linearGradient id="ore${i}"><stop stop-color="#843725"/><stop offset=".27" stop-color="#ffdb83"/><stop offset=".48" stop-color="#ffbb53"/><stop offset=".82" stop-color="#893526"/><stop offset="1" stop-color="#ffbb53"/></linearGradient></defs>
+<g stroke="#ffbb53" fill="url(#ore${i})"><circle cx="100" cy="23" r="16" fill="none" stroke-width="6"/>
+<path d="M9 151Q43 133 42 82Q43 31 100 30Q157 31 158 82Q157 133 191 151Z"/>
+<ellipse cx="100" cy="151" rx="91" ry="20" fill="#5a1921" stroke-width="5"/><circle cx="100" cy="166" r="18"/></g>
+<path d="M44 69 Q100 54 156 69 M40 108 Q100 89 160 108 M35 120 Q100 101 165 120" stroke="#803c27" fill="none" stroke-width="3"/>
+<g class="face" transform="translate(100 98) scale(${.7+i*.18} 1)"><path d="M-30 32Q-46 -57 0 -50Q46 -57 30 32L16 21L0 38L-14 21Z" fill="#ffe8cb"/><ellipse cx="-12" cy="-12" rx="5" ry="11"/><ellipse cx="12" cy="-12" rx="5" ry="11"/></g></svg>`
+tower.append(bell)
+bell.onclick=()=>{
+airspace??=new AudioContext()
+voice.textContent=line;bell.classList.add('called');clearTimeout(bell.end);bell.end=setTimeout(()=>bell.classList.remove('called'),2800)
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)bell.animate({rotate:['0deg','-10deg','12deg','-6deg','0deg']},1280)
+;[1,2.01,2.7,4.16,6.83].forEach((f,j)=>{
+let wave=airspace.createOscillator(),amp=airspace.createGain(),at=airspace.currentTime
+wave.frequency.value=[367,198,298][i]*f;amp.gain.setValueAtTime(.115/(1+j),at);amp.gain.exponentialRampToValueAtTime(.00001,at+5-j*.79)
+wave.connect(amp).connect(airspace.destination);wave.start();wave.stop(at+5)})}})
+</script></html>

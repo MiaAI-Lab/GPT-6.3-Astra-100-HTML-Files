@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>perch</title>
+<style>
+body{position:relative;background:radial-gradient(circle at 80% 30%,#fff6aa 0 9vmin,transparent 9.1vmin),linear-gradient(#8be4dc,#dfefc8);margin:0;color:#132e43;height:100svh;overflow:hidden;font:900 5vmin Arial,sans-serif;touch-action:none}
+h1{margin:0 4%;font-size:24vmin;letter-spacing:-.09em;transform-origin:left;transform:scaleX(.69)}
+p{position:absolute;bottom:1%;right:6%;text-align:right;letter-spacing:-.05em;font-size:.8em}
+div,button{position:absolute;left:0;top:0}
+div{height:4px;background:#132e43;transform-origin:0 50%}
+button{padding:0;border:none;background:var(--b);width:10vmin;height:16vmin;transform-origin:50% 100%;border-radius:66% 70% 56% 70%;box-shadow:inset -2vmin 0 #0002;cursor:grab}
+button:active{cursor:grabbing}
+button:before{content:"";position:absolute;left:60%;top:15%;width:113%;height:34%;background:linear-gradient(110deg,#fffddd 20%,#ffc42c 21% 58%,#ed4730 59% 76%,#132e43 77%);border-radius:1vmin 100% 5% 48%;border-bottom:.5vmin solid #132e43}
+button:after{content:"";position:absolute;top:11%;left:35%;width:3vmin;height:3vmin;background:radial-gradient(#132e43 32%,white 37%);border-radius:50%;transition:scale .21s ease-out}
+button:hover:after{scale:1.45}
+i{position:absolute;inset:41% 35% -16% -11%;background:repeating-radial-gradient(at 50% 5%,#132e43 0 9%,#ffffff59 10% 11%);border-radius:70% 40% 80% 0;rotate:16deg}
+</style><h1>perch</h1><p>give a bird a tug.<br>mind the others.</p>
+<main style="position:absolute;inset:0;overflow:hidden"></main><script>
+let line=[],birds=[],y=Array(7).fill(0),v=[0,2,4,3,1,5,0],grab=0,calm=matchMedia('(prefers-reduced-motion)').matches
+for(let i=0;i<6;i++){
+ line.push(document.querySelector("main").appendChild(document.createElement('div')))
+ if(i){let b=document.querySelector("main").appendChild(document.createElement('button'));birds[i]=b;b.ariaLabel='Bird '+i;b.innerHTML='<i></i>';b.style.setProperty('--b',['','#132e43','#ed4730','#f6b924','#132e43','#ed4730'][i]);b.onkeydown=e=>{if(e.key.startsWith('Arrow'))v[i]=e.key=='ArrowUp'?-14:14};b.onclick=e=>{if(!e.detail)v[i]=-10};y[i]=calm?0:-innerHeight*.26}
+}
+onpointerdown=e=>{grab=Math.max(1,Math.min(5,Math.round(e.clientX*6/innerWidth)));onpointermove(e)}
+onpointermove=e=>{if(grab)y[grab]=Math.min(innerHeight*.25,Math.max(-innerHeight*.15,e.clientY-innerHeight*.58))}
+onpointercancel=onpointerup=()=>grab=0
+function ride(){
+let w=innerWidth/6
+for(let i=1;i<6;i++)v[i]=i==grab?0:(v[i]+.07*(y[i+1]+y[i-1]-2*y[i])-.016*y[i]+innerHeight*.0016)*(calm?.39:.948)
+for(let i=1;i<6;i++)y[i]+=v[i]
+line.forEach((l,i)=>{let dy=y[i+1]-y[i],p='translate('+i*w+'px,'+(innerHeight*.58+y[i])+'px)';l.style.width=Math.hypot(w,dy)+1+'px';l.style.transform=p+' rotate('+Math.atan2(dy,w)+'rad)';if(i)birds[i].style.transform=p+' translate(-50%,-100%) rotate('+Math.atan2(y[i+1]-y[i-1],2*w)+'rad) scaleX('+(i<3?1:-1)+')'})
+requestAnimationFrame(ride)}
+ride()
+</script></html>

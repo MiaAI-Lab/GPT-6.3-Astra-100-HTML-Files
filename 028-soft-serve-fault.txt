@@ -1,0 +1,14 @@
+TITLE
+Soft Serve Fault
+
+PROMPT
+Create edible geology, a full-bleed cross-section of gelato in strawberry #fbb9d4, fudge #734633 and mint #c9ecd3. A heavy round lowercase logo sticks to the creamy top edge. Start with the strata sinking and rippling. Pull a shiny spoon through them to twist the bands into a whirlpool under its bowl. Count each scoop at the handle. Use the vocabulary of an opinionated dessert scientist.
+
+DESCRIPTION
+A dessert counter is caught in tectonic motion.
+
+VISUAL TECHNIQUES
+Fragment shader domain rotation, shaded contours, specular spoon.
+
+INTERACTION MODEL
+Drag through the bands to taste and disturb them.

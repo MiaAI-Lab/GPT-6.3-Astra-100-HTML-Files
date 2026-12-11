@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang=en><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1"><title>Fault Choir</title>
+<style>
+body{margin:0;background:repeating-linear-gradient(#4c1e4a26 0 1px,transparent 1px 40px),repeating-linear-gradient(90deg,#4c1e4a26 0 1px,transparent 1px 40px),#f7c879;color:#4c1e4a}
+svg{display:block;width:100%;height:100svh;cursor:crosshair}
+svg:focus-visible{outline:7px solid #ee5427;outline-offset:-8px}
+aside{position:absolute;left:4%;bottom:6%;padding:1em;background:#f7c879;border:4px solid;box-shadow:8px 8px #4c1e4a;font:bold 14px Arial,sans-serif}
+h1{font:1000 clamp(32px,5vw,75px)/.82 system-ui;margin:0 0 .32em;letter-spacing:-.06em;mask:linear-gradient(black 48%,transparent 48% 53%,black 53%)}
+button{border:0;background:#4c1e4a;color:#f7c879;font:inherit;padding:.6em;margin-left:1em;cursor:pointer}
+button:hover,button:focus-visible{background:#fff;color:#4c1e4a}
+g path{animation:draw 1.7s cubic-bezier(.33,.1,.1,1)}
+@keyframes draw{from{stroke-dasharray:1600;stroke-dashoffset:1230}to{stroke-dasharray:1600;stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){g path{animation:none}}
+</style>
+<svg tabindex="0" aria-label="Fault map" viewBox="0 0 1000 700" preserveAspectRatio="none" id=plot></svg>
+<aside><h1>FAULT CHOIR</h1>Tap map to shear<br><output id=tally></output><button onclick="if(faults.length){faults.pop();trace()}">Undo</button></aside>
+<script>
+let faults=[460,716]
+function trace(){
+let ink='<g fill="none" stroke="#4c1e4a">'
+for(let j=-24;j<102;j++){
+let d='',prev=''
+for(let x=-40;x<=1040;x+=4){
+let y=j*10+65*Math.sin(x/101+j/13)+33*Math.cos(x/55-j/12)+17*Math.sin(x/23+j/20)
+let region='',shift=0
+faults.forEach((f,k)=>{let m=k%2?.32:-.32;if(x>f+m*(y-350)){region+=k+';';shift+=k%2?91:-75}})
+d+=(region===prev&&d?'L':'M')+x+' '+Math.round(y+shift)
+prev=region}
+ink+='<path d="'+d+'" stroke-width="'+(j%5?1.4:4)+'"/>'}
+ink+='</g>'
+faults.forEach((x,k)=>{let d=k%2?112:-112
+ink+=`<path d="M${x-d} 0l${2*d} 700" stroke="#ee5427" stroke-width="7"/>
+<circle cx="${x}" cy="350" r="21" fill="#4c1e4a"/><text x="${x}" y="358" font-size="24" fill="#f7c879" text-anchor="middle">${k+1}</text>`})
+plot.innerHTML=ink;tally.value=faults.length+' / 12 strikes'}
+function add(x){if(faults.length===12)faults.shift();faults.push(x);trace()}
+plot.onpointerdown=e=>add(e.clientX/innerWidth*1000)
+plot.onkeydown=e=>{if(e.key=='Enter')add(100+Math.random()*800)}
+trace()
+</script></html>

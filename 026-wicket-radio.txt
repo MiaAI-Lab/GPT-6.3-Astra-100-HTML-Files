@@ -1,0 +1,14 @@
+TITLE
+Wicket Radio
+
+PROMPT
+Make an unruly cricket club instrument. Cover an oxide #872418 field with chalk track lines. A #311110 scoreboard on the left heats up in #ffc495 bulbs, leaning varsity figures reporting runs. On the right build three imposing ribbed gas holders, domed, ringed, numbered by runs. Strike a tank to turn on its detuned drum, arc a seam ball across the pitch and add runs. Use exuberant clipped match commentary and a local derby identity.
+
+DESCRIPTION
+A municipal ground becomes a noisy arcade for one batter.
+
+VISUAL TECHNIQUES
+Fluted steel gradients, printed shadows, keyframed lob.
+
+INTERACTION MODEL
+Tank keys sound their own pitches and keep a cumulative score.

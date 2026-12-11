@@ -1,0 +1,16 @@
+TITLE
+Tooth Hotel
+
+PROMPT
+A bubblegum pink #ffbddd resort poster for an absurd little white #fffdfa molar hotel. Carve a pair of curved roots and frame the crown in glossy highlights. A crooked plum #511846 comic sign promises rooms by the bite. Rock the entire house into position. Open shutters on individual uneven rooms to find shy round tenants peeking and blinking, with different hairstyles. Let taps latch windows.
+
+DESCRIPTION
+Four small guests rent space in a surprisingly comfortable tooth.
+
+VISUAL TECHNIQUES
+- Nested rounded silhouettes
+- Perspective shutters
+- Hand-built faces
+
+INTERACTION MODEL
+Hover, tab or check a window to see who lives inside.

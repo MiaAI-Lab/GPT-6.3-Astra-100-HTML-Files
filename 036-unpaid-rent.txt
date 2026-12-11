@@ -1,0 +1,14 @@
+TITLE
+Unpaid Rent
+
+PROMPT
+Print a caustic landlord's notice on #faa9a0 pulp. A four-column ransom grid of hot #faff72 adhesive tags locks together into a typographic wall. Mix awkward narrow and squat money figures, bar codes and heavy #23172b ink. Slap down price labels in rows at arrival. Peel each sticker by hovering or touching to read what the landlord charges for. Add a keyboard-accessible eviction notice that strips all labels together.
+
+DESCRIPTION
+A sentence is held hostage by a petty fee schedule.
+
+VISUAL TECHNIQUES
+Curling adhesive, CSS checked states, elastic condensed type.
+
+INTERACTION MODEL
+Inspect a fee or expose the sentence in full.

@@ -1,0 +1,14 @@
+TITLE
+Tumble Dry
+
+PROMPT
+Design a hypnotic laundry ballet on #f5ebfb with precise #954e94 and #227f85 care icons. Fold a square into a washing-machine porthole in the first two seconds. Let wash tubs, irons and triangles swim around a tumbling scalloped load and periodically escape into the margins. Compose the title like a delicate garment-care seal, with a one-line score naming the wash.
+
+DESCRIPTION
+Familiar care labels disobey their instructions.
+
+VISUAL TECHNIQUES
+SVG icon paths, spinning folds, radial scores.
+
+INTERACTION MODEL
+Observe the alternating cycles of order and release.

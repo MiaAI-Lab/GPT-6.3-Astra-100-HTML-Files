@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang=en><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1"><title>Bone Index</title>
+<style>
+body{display:flex;align-items:center;min-height:100svh;margin:0;color:#ffefc1;background:radial-gradient(ellipse at 72%,#285248,#132d28 65%);font:18px Georgia,serif}
+aside{padding:4vw;width:20%;border-right:1px solid #cdab69}
+h1{font:normal 8vw/.9 Georgia,serif;margin:0;color:#cdab69}p{border-block:1px solid;padding:1em 0;line-height:1.6}
+button{background:none;color:inherit;font:inherit;cursor:zoom-in;border:none;width:71%}
+button:focus-visible{outline:2px solid}
+svg{display:block;stroke:#ffefc1;fill:none;stroke-width:2}
+#fins{transform-origin:350px 300px;transform:scale(.58,.24);transition:transform 1.2s cubic-bezier(.15,.76,.16,1)}
+button:is(:hover,:focus-visible,[aria-pressed=true]) #fins{transform:none}
+#ribs path{animation:snap .54s ease-out backwards}
+@keyframes snap{from{translate:60px -72px;opacity:.1}}
+@media(max-width:700px){body{flex-direction:column;justify-content:center}aside{border:none;width:80%}h1{font-size:16vw}button{width:100%}}
+@media(prefers-reduced-motion:reduce){#ribs path{animation:none}#fins{transition:none}}
+</style>
+<aside>BONE INDEX<h1>№ 31</h1><p><i>Pelagus libris</i><br>Shelf skate<br>Collected in a chimney, 1911.</p>Inspect the dorsal fin.</aside>
+<button aria-pressed=false onclick="this.ariaPressed=this.ariaPressed!='true'">
+<svg viewBox="0 0 820 600">
+<g id="fins" stroke="#cdab69"></g><g id="ribs"></g>
+<path d="M45 308Q144 178 201 252L170 305L203 337Q157 414 43 321L136 336Z M166 264Q146 311 159 352 M66 294L144 296L96 260 M64 330L141 356" fill="#ffefc12a" stroke-width="5"/>
+<circle cx="137" cy="271" r="19" stroke-width="7"/><circle cx="137" cy="271" r="8"/>
+<path d="M165 310Q418 268 680 315" stroke-width="7"/>
+</svg><i id=record>Class Pisces · drawer 4</i></button>
+<script>
+for(let k=0;k<37;k++){
+let x=190+k*13,y=307-17*Math.sin(k/12),h=118*Math.sin((k+4)/15)**2+7
+ribs.innerHTML+=`<path style="animation-delay:${k*24}ms" d="M${x} ${y}q20 ${-h*.7} 37 ${-h} q-15 52 -37 ${h} q44 ${h*.78} 1 ${h*1.21} q34 -30 -1 ${-h*1.21} m0 -6l9 6 -9 6Z"/>`
+for(let sign of [-1,1]){
+let tip=220+440*k/36,H=150+110*Math.sin(k/12)
+fins.innerHTML+=`<path transform="translate(350 300) scale(1 ${sign})" d="M0 0Q20 -142 ${tip-350} -${H}Q${tip-365} -110 0 0"/>`
+ribs.innerHTML+=`<path d="M656 314L${760+k} ${314+sign*k*3}Z"/>`}}
+let specimen=document.querySelector('button')
+for(let ev of ['mouseenter','mouseleave','click','focus','blur'])specimen.addEventListener(ev,()=>requestAnimationFrame(()=>record.textContent=specimen.matches(':hover,:focus-visible,[aria-pressed=true]')?'Revised · Aves · roof annex':'Class Pisces · drawer 4'))
+</script></html>

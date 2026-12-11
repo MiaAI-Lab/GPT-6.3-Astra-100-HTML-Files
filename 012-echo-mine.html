@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang=en><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1"><title>Echo Mine</title>
+<style>
+body{background:#040940;margin:0;overflow:hidden;color:#ffef82;font:16px Consolas,monospace;touch-action:none;cursor:ns-resize}
+main{height:100svh;background:linear-gradient(90deg,#407cff55,transparent 32% 72%,#407cff66)}
+header{position:absolute;top:4%;left:4%;font:700 clamp(22px,5vw,8vh)/.84 Arial,sans-serif;z-index:2}
+small{font:14px monospace}
+s{position:absolute;background:linear-gradient(#2447ae,#060b39);border-top:1px solid #407cff;height:4%}
+aside{position:absolute;right:6%;top:0;bottom:0;border-left:1px solid #fff8;padding-left:9px;line-height:10svh;color:white}
+i{position:absolute;left:45%;width:51%;translate:-50% -50%;height:8%;background:radial-gradient(#407cff,#407cff33 62%,#407cff);border-radius:100%;border:1px solid #80bcff;box-shadow:0 0 38px #407cff99}
+b{position:absolute;left:45%;height:100%;width:2px;background:#ffef82;translate:0 -100%}
+b:after{content:'';position:absolute;top:100%;left:-17px;width:36px;height:67px;background:linear-gradient(90deg,#a4640d,#ffef82,white,#e3990a);clip-path:polygon(50% 0,100% 25%,50% 100%,0 25%)}
+output{position:absolute;top:102%;left:24px;white-space:nowrap;padding:4px;background:#040940}
+main:focus-visible{outline:4px solid;outline-offset:-5px}
+main{background:repeating-linear-gradient(0deg,#91caff0a 0 1px,transparent 1px 5px),radial-gradient(ellipse at 45% 54%,#001044,#010421 72%)}
+s{background:repeating-linear-gradient(117deg,#0003 0 2px,transparent 2px 6px),linear-gradient(150deg,#2447ae,#060b39);clip-path:polygon(0 0,100% 0,91% 90%,61% 70%,0 100%);filter:brightness(.8)}
+s:nth-child(even){scale:-1 1}
+i{background:repeating-radial-gradient(ellipse closest-side,#407cff22 0 7%,#75ffff99 7.3% 8%,#407cff22 9% 11%);box-shadow:0 0 44px #407cff88,inset 0 -6px 9px #407cff}
+i:before,i:after{content:'';position:absolute;inset:-29% -11%;border-radius:50%;border:1px dashed #407cff}
+i:after{inset:-52% -19%;opacity:.55}
+b:after{filter:drop-shadow(0 0 8px #ffdf20)}
+aside{background:repeating-linear-gradient(#fff7 0 1px,transparent 1px 2svh) left/6px 100% no-repeat}
+header{padding:.25em;background:#040940dd;outline:1px solid #407cff}
+u{position:absolute;background:#6792ff;border-radius:50%;box-shadow:0 0 6px #407cff}
+</style>
+<main tabindex=0 id=shaft aria-label="Probe depth"><header>ECHO<br>MINE<br><small>↕ Drag to sound</small></header>
+<i style="top:26%"></i><i style="top:54%"></i><i style="top:87%"></i>
+<aside>00<br>10<br>20<br>30<br>40<br>50<br>60<br>70<br>80<br>90</aside>
+<b id=probe><output id=depth></output></b></main>
+<script>
+for(let j=0;j<46;j++){
+let s=document.createElement('s');s.style.cssText=(j%2?'right':'left')+':0;top:'+Math.floor(j/2)*4.3+'%;width:'+(4+Math.random()*13)+'%';shaft.prepend(s)}
+for(let k=0;k<360;k++){let fleck=document.createElement("u");fleck.style.cssText="top:"+Math.random()*98+"%;left:"+(18+Math.random()*61)+"%;width:2px;height:"+Math.random()*4+"px;opacity:"+Math.random();shaft.prepend(fleck)}
+let target=68,y=0,v=0,still=matchMedia('(prefers-reduced-motion:reduce)').matches
+function aim(e){target=Math.max(9,Math.min(93,e.clientY*100/innerHeight))}
+onpointerdown=aim;onpointermove=e=>{if(e.buttons)aim(e)}
+onkeydown=e=>{if(e.key.startsWith('Arrow'))target=Math.min(93,Math.max(9,target+(/Down|Right/.test(e.key)?6:-6)))}
+function sink(){
+let old=y
+v=v*.878+(target-y)*.034;y=still?target:y+v
+probe.style.top='calc('+y+'% - 45px)';depth.value=Math.round(y-5)+' m'
+if(!still)shaft.querySelectorAll('i').forEach(l=>{let z=parseFloat(l.style.top)
+if((old-z)*(y-z)<0)l.animate([{scale:'.2',filter:'brightness(4)'},{scale:'1.65',filter:'brightness(1)'}],{duration:1000,easing:'cubic-bezier(.15,.65,.4,1)'})})
+requestAnimationFrame(sink)}
+sink()
+</script></html>

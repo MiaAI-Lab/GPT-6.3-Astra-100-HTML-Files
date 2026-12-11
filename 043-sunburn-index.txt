@@ -1,0 +1,14 @@
+TITLE
+Sunburn Index
+
+PROMPT
+An overhead peek at a beachgoing crab reading the daily sunburn index. Fill a #4be3d1 tidal pool with looping white ripples. A bright #fc4e31 and white striped parasol covers the crab's shell but leaves #412120 eyed stalks and pincers out. Sidestep into frame, then fold the canopy on hover or tap to reveal an absurd shell tan line. Offset the resort script and give a knowing shade advisory.
+
+DESCRIPTION
+A smug crustacean reveals the consequences of a tiny parasol.
+
+VISUAL TECHNIQUES
+Conic panels, articulated CSS pincers, squash and fold.
+
+INTERACTION MODEL
+Hover or focus the umbrella to see the burn.

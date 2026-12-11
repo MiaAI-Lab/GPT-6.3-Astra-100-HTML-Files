@@ -1,0 +1,16 @@
+TITLE
+Antler Census
+
+PROMPT
+Raise a sacred clock in a forest #162c22. Draw an angular elk mask with mirrored lichen #a3bc71 strokes. Branch luminous antlers toward the edges, one tine per local hour on each side, with ivory #edead3 minute fireflies hanging between. Set the time in delicate italic directly below the muzzle. Let faint concentric echoes suggest a forest shrine. No controls.
+
+DESCRIPTION
+A woodland spirit quietly enumerates the hours and minutes of local time.
+
+VISUAL TECHNIQUES
+Reflected paths
+Luminous point sprites
+Timed growth
+
+INTERACTION MODEL
+Watch the clock grow as the day advances.

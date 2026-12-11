@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>fan vault</title>
+<style>
+body{background:#d8d7d1;margin:0;overflow:hidden;position:fixed;inset:0}
+main{position:absolute;inset:-16% -24%;display:grid;grid-template-columns:repeat(14,1fr);transform:rotate(-12deg) skew(-13deg)}
+i{position:relative;background:linear-gradient(90deg,#67686a,#27282b 45%,#454643);filter:drop-shadow(-.4vw 0 1vw #27282b66);animation:pleat 1.3s cubic-bezier(.2,.83,.1,1) backwards;animation-delay:calc(.045s * var(--n))}
+i:before,i:after{position:absolute;content:'';inset:0;background:linear-gradient(105deg,#d8d7d1,#fefefd 49%,#a4a39c);clip-path:polygon(0 0,92% 21%,36% 50%,92% 79%,0 100%);animation:crease 5.6s cubic-bezier(.55,.05,.42,.97) infinite alternate;animation-delay:calc(-.4s * var(--n))}
+i:after{background:linear-gradient(80deg,#636465,#d8d7d1);transform:scale(-1);animation-direction:alternate-reverse}
+i:nth-child(even){transform:scaleY(-1) translateY(-9%);filter:brightness(.93) drop-shadow(.23vw 0 .9vw #27282ba8)}
+i:nth-child(3n){top:-9%}
+h1{position:absolute;inset:0;margin:auto;height:fit-content;width:fit-content;color:#161617;-webkit-text-stroke:.006em #faf8ef;text-shadow:.014em .016em #e1ded7;font:900 min(34vw,51vh)/.68 Arial,sans-serif;letter-spacing:-.11em}
+small{position:absolute;bottom:2vh;right:4vw;color:white;background:#27282b;padding:.3em;font:600 16px system-ui}
+@keyframes crease{to{clip-path:polygon(0 0,16% 21%,79% 50%,16% 79%,0 100%);filter:brightness(.64)}}
+@keyframes pleat{from{scale:1.95 1;filter:brightness(1.9)}}
+@media(max-aspect-ratio:1){main{inset:-6% -66%;transform:rotate(-16deg) skew(9deg)}h1{font-size:44vw;writing-mode:vertical-lr}}
+@media(prefers-reduced-motion:reduce){main i,main i:after,main i:before{animation:none}}
+</style><main><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i><i style="--n:11"></i><i style="--n:12"></i><i style="--n:13"></i></main><h1>fan<br>vault</h1><small>320 g/m²</small></html>

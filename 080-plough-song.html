@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Plough Song</title>
+<style>
+body{margin:0;background:#ffd975;color:#793144}canvas{position:fixed;inset:0}
+h1{position:absolute;top:7vh;left:5%;margin:0;font:italic bold min(14vw,19vh)/.9 Palatino,Georgia,serif;letter-spacing:-.08em}
+small{display:block;font:600 max(11px, .115em)/2 system-ui;letter-spacing:.44em}
+button{position:absolute;top:30%;left:6%;font:italic bold clamp(17px,2vw,34px) Georgia,serif;color:#793144;background:#ffd975;border:none;border-block:3px double;padding:.34em .8em;cursor:pointer}button:hover,button:focus-visible{background:#793144;color:#ffd975}
+@media(max-aspect-ratio:1/1){h1{font-size:19vw}button{top:33%}}
+</style><canvas></canvas><h1><small>FURROW &nbsp; A B C D</small>Plough Song</h1><button>▷ &nbsp; Sing the fields</button>
+<script>
+let land=document.querySelector('canvas'),x=land.getContext('2d'),w,h,ac,beat=0,timer,baton=document.querySelector('button'),still=matchMedia('(prefers-reduced-motion: reduce)').matches
+onresize=()=>{let d=Math.min(2,devicePixelRatio);w=innerWidth;h=innerHeight;land.width=w*d;land.height=h*d;land.style.width=w+'px';land.style.height=h+'px';x.scale(d,d);draw(2000)}
+const ink='#793144',leaf='#43815c',gold='#ffd975'
+function draw(ms){
+x.clearRect(0,0,w,h);x.fillStyle='#ffab42';x.beginPath();x.arc(w*.8,h*.46,Math.min(w*.17,h*.26),0,7);x.fill()
+x.fillStyle=ink;x.fillRect(.69*w,h*.395,w*.065,h*.15);x.beginPath();x.moveTo(w*.67,h*.395);x.lineTo(w*.722,h*.35);x.lineTo(w*.77,h*.395);x.fill();x.fillStyle=gold;x.fillRect(.71*w,.406*h,.012*w,.018*h)
+for(let j=0;j<4;j++){
+let Y=a=>h*(.49+.15*j+.064*Math.sin(5*a/w+j*1.7)),color=j%2?ink:leaf
+x.fillStyle=color;x.beginPath();x.moveTo(0,h);for(let a=0;a<=w+5;a+=5)x.lineTo(a,Y(a));x.lineTo(w,h);x.fill()
+x.strokeStyle=gold;x.lineWidth=.92
+for(let b=0;b<14;b++){x.beginPath();for(let a=0;a<=w*(still?1:Math.min(1,(ms/900)**.6))+4;a+=4)x.lineTo(a,Y(a)+h*(b*.012+.003));x.stroke()}
+for(let a=2;a<w;a+=5){
+let v=timer&&!still?Math.exp(-200*(a/w-((beat-j*3+32)%16)/16)**2):0,y=Y(a),r=h*(.018+.011*Math.sin(a*43)+.048*v),s=r*(.22+v*.55)
+x.lineWidth=1+v*2;x.strokeStyle=v>.1?'#fffadd':color;x.beginPath();x.moveTo(a,y);x.lineTo(a+s,y-r);for(let k=1;k<4;k++){x.moveTo(a+s*(1-k*.13),y-r*(1-k*.13));x.lineTo(a+s*(1-k*.13)+k%2*6-3,y-r*(1.2-k*.13))}x.stroke()}
+}
+}
+onresize();function animate(ms){draw(ms);if(ms<1000||timer&&!still)requestAnimationFrame(animate)}requestAnimationFrame(animate)
+baton.onclick=()=>{
+if(timer){clearInterval(timer);timer=null;baton.textContent='▷   Sing the fields';draw(2000);return}
+ac??=new AudioContext();ac.resume();beat=0
+function sing(){for(let j=0;j<4;j++){let k=beat-j*3;if(k<0||k%8==7)continue
+let o=ac.createOscillator(),e=ac.createGain(),t=ac.currentTime
+o.frequency.value=220*2**(([0,4,7,9,7,4,2,0,4,7,12,9,4,2,0,0][k%16]+[12,0,-5,-12][j])/12)
+o.type='triangle';o.connect(e).connect(ac.destination);e.gain.setValueAtTime(.0001,t);e.gain.exponentialRampToValueAtTime(.075,t+.025);e.gain.exponentialRampToValueAtTime(.0001,t+.8);o.start();o.stop(t+.81)}
+beat++}
+sing();timer=setInterval(sing,220);baton.textContent='Ⅱ   Rest the fields';requestAnimationFrame(animate)}
+</script></html>

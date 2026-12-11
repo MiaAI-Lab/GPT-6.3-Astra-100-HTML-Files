@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang=en><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1"><title>Soft Serve Fault</title>
+<style>
+canvas:focus-visible{outline:6px dashed #734633;outline-offset:-10px}
+body{margin:0;overflow:hidden;background:repeating-linear-gradient(12deg,#c9ecd3,#fbb9d4 15%,#734633 21%);font:bold 16px system-ui;color:#734633}
+canvas{width:100vw;height:100dvh;touch-action:none;cursor:grab}
+h1{position:absolute;pointer-events:none;top:4vw;left:4vw;font:1000 12vmin/.78 system-ui;letter-spacing:-.105em;transform:rotate(-7deg);margin:0;text-shadow:0 .04em #fff6de}
+span{background:#fff6de;padding:.4em;letter-spacing:0;display:block;font:700 15px system-ui;margin-top:15px}
+div{position:absolute;left:64%;top:56%;pointer-events:none;transform:translate(-50%,-50%) rotate(28deg);width:17vmin;height:25vmin;border-radius:50% 50% 43% 43%;box-shadow:inset 0 0 0 4px white,1.4vmin 1vmin 2vmin #44201177;background:radial-gradient(ellipse at 40% 65%,white,#b2b4b4 44%,#61403a 62%,white 72%)}
+b{position:absolute;top:96%;width:4vmin;height:75vh;left:38%;background:linear-gradient(90deg,#766661,white,#a99184);border-radius:30%;box-shadow:8px 5px 9px #59271944}
+output{position:absolute;top:41%;text-align:center;width:100%;font-size:4vmin}
+</style>
+<canvas tabindex="0" aria-label="Stir with arrow keys or drag"></canvas><h1>soft serve<br>fault<span>drag to sample the crust</span></h1><div><b></b><output>0</output></div>
+<script>
+const c=document.querySelector('canvas'),s=document.querySelector('div'),g=c.getContext('webgl')
+let x=.64,y=.56,N=0,draw=()=>{}
+function scoop(X,Y,add){x=Math.min(.98,Math.max(.02,X));y=Math.min(.95,Math.max(.05,Y));s.style.left=x*100+'%';s.style.top=y*100+'%';if(add)s.lastElementChild.value=++N;draw()}
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);scoop(e.clientX/innerWidth,e.clientY/innerHeight,true)}
+c.onpointermove=e=>{if(c.hasPointerCapture(e.pointerId))scoop(e.clientX/innerWidth,e.clientY/innerHeight)}
+c.onkeydown=e=>{if(e.key.startsWith('Arrow'))scoop(x+.05*((e.key=='ArrowRight')-(e.key=='ArrowLeft')),y+.05*((e.key=='ArrowDown')-(e.key=='ArrowUp')),true)}
+if(g){
+let p=g.createProgram()
+function shader(kind,src){let a=g.createShader(kind);g.shaderSource(a,src);g.compileShader(a);g.attachShader(p,a)}
+shader(g.VERTEX_SHADER,'attribute vec2 v;void main(){gl_Position=vec4(v,0.,1.);}')
+shader(g.FRAGMENT_SHADER,`precision highp float;
+uniform vec2 R,M;uniform float t;
+void main(){
+vec2 q=gl_FragCoord.xy/R,d=(q-M)*R/min(R.x,R.y);
+float a=6.*exp(-10.*dot(d,d)),u=cos(a),v=sin(a);
+q=M+mat2(u,v,-v,u)*d*min(R.x,R.y)/R;
+float h=q.y+.08*sin(q.x*6.+t)+.055*sin(q.x*11.+q.y*8.-t)+.025*sin(q.x*18.-q.y*5.)-.32*exp(-t*5.);
+float f=fract(3.*h);
+vec3 col=f<.37?vec3(.98,.725,.83):f<.46?vec3(.45,.274,.2):f<.79?vec3(.79,.925,.83):vec3(1.,.94,.81);
+col*=.93+.07*cos(31.*h)+.031*sin(h*180.);
+col+=.052*fract(sin(dot(gl_FragCoord.xy,vec2(34.1,45.2)))*2382.);
+gl_FragColor=vec4(col,1.);}`)
+g.linkProgram(p);g.useProgram(p);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);g.enableVertexAttribArray(0)
+let calm=matchMedia('(prefers-reduced-motion)').matches
+draw=()=>{g.uniform2f(g.getUniformLocation(p,'R'),c.width,c.height);g.uniform2f(g.getUniformLocation(p,'M'),x,1-y);g.uniform1f(g.getUniformLocation(p,'t'),calm?1:performance.now()/2800);g.drawArrays(g.TRIANGLES,0,3)}
+onresize=()=>{let r=Math.min(1.6,devicePixelRatio);c.width=c.clientWidth*r;c.height=c.clientHeight*r;g.viewport(0,0,c.width,c.height);draw()};onresize()
+if(!calm)requestAnimationFrame(function run(){draw();requestAnimationFrame(run)})
+}
+</script></html>

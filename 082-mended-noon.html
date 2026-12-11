@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mended Noon</title><style>body{position:fixed;inset:0;margin:0;background:#fff7de;overflow:hidden}canvas{width:100vw;height:100vh;display:block;animation:bias 1.35s cubic-bezier(.15,.85,.16,1)}@keyframes bias{from{transform:scale(1.2) skewY(6deg)}}@media(prefers-reduced-motion:reduce){canvas{animation:none}}</style>
+<canvas aria-label="Local time sewn into a quilt"></canvas><script>
+const cloth=document.querySelector('canvas'),ctx=cloth.getContext('2d'),cotton=['#accde5','#f76660','#fff7de','#365372','#edaa54']
+function sew(){
+let now=new Date(),s=now.getSeconds(),w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio,2),l=Math.max(w,h)/7
+cloth.width=w*d;cloth.height=h*d
+let seed=24;function rnd(){return(seed=seed*16807%2147483647)/2147483647}
+ctx.scale(d,d);ctx.translate(w*.5,h*.5);ctx.rotate(-.118)
+function line(x,y,X,Y,color,f=1){ctx.lineWidth=f;ctx.strokeStyle=color;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.stroke()}
+for(let i=-5;i<5;i++)for(let j=-5;j<5;j++){
+ctx.save();ctx.translate(l*i,l*j)
+let a=Math.floor(rnd()*5),b=(a+1+Math.floor(rnd()*4))%5
+ctx.fillStyle=cotton[a];ctx.fillRect(0,0,l+1,l+1);ctx.fillStyle=cotton[b]
+if(rnd()<.6){
+ctx.beginPath()
+for(let k=0;k<16;k++){let v=k*Math.PI/8,r=k%2?.205:.485;ctx.lineTo(l*(.5+r*Math.sin(v)),l*(.5+r*Math.cos(v)))}ctx.fill()
+}else{ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(l,0);ctx.lineTo(0,l);ctx.fill()}
+for(let k=0;k<10;k++)for(let m=0;m<10;m++){ctx.fillStyle='#fff7de80';ctx.beginPath();ctx.arc(l*(k+.5)/10,l*(m+.5)/10,l/98,0,7);ctx.fill()}
+ctx.strokeStyle='#231e2444';ctx.lineWidth=3;ctx.strokeRect(0,0,l,l);ctx.setLineDash([4,3]);ctx.lineWidth=1;ctx.strokeStyle='#fff7de';ctx.strokeRect(5,5,l-10,l-10);ctx.restore()}
+let u=Math.min(w,h*1.7)
+ctx.beginPath();for(let side of [1,-1])for(let k=-70;k<71;k++)ctx.lineTo(side*k*w/100,side*u*(.164+.017*rnd()))
+ctx.fillStyle='#253b59';ctx.fill()
+ctx.strokeStyle=cotton[2];ctx.font='bold '+u*.196+'px Georgia,serif';ctx.textAlign='center';ctx.lineWidth=1.7;ctx.setLineDash([3,1]);ctx.strokeText(now.toTimeString().slice(0,5),0,u*.039)
+ctx.setLineDash([])
+let y=.112*u,F=s=>u*(s-30)/70
+for(let k=0;k<60;k++){
+let x=F(k),c=k<s?cotton[1+now.getMinutes()%2]:'#122035'
+line(x,y-4,x+u/85,y+4,c,2);line(x,y+4,x+u/85,y-4,c,2)}
+line(F(s),y,F(s)+u*.075,y-u*.045,'#aecdd1',4);line(F(s),y,F(s)+u*.075,y-u*.045,'white')
+ctx.fillStyle=cotton[0];ctx.font='italic '+Math.max(11,u*.019)+'px Georgia,serif';ctx.fillText('For June, who kept every scrap',0,-u*.113)
+for(let k=-Math.max(w,h);k<Math.max(w,h);k+=3){line(k,-h,k,h,'#28101217');line(-w,k,w,k,'#fff2')}
+}
+onresize=sew;sew();setInterval(sew,1000)
+</script></html>

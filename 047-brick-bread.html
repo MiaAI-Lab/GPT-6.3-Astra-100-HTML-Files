@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang=en><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1"><title>Brick Bread</title>
+<style>
+body{background:#ffbf59;color:#6c3137;margin:0;font:900 16px Georgia;overflow:hidden}
+canvas{display:block;width:100%;height:100svh;touch-action:none;cursor:pointer}
+canvas:focus-visible{outline:5px solid #fffde9;outline-offset:-6px}
+h1{position:absolute;writing-mode:vertical-rl;top:4%;left:2%;margin:0;font:1000 11vmin/.85 Georgia;letter-spacing:-.08em;text-shadow:3px 3px #fffde9;pointer-events:none}
+output{position:absolute;top:3%;right:4%;font-size:8vmin;pointer-events:none}
+p{position:absolute;bottom:0;left:0;right:0;text-align:center;font:bold 17px Arial;color:#fffde9;pointer-events:none}
+</style>
+<h1>BRICK BREAD</h1><output>00</output><canvas tabindex="0" aria-label="Stack bread"></canvas><p>Space or tap to stack</p>
+<script>
+const C=document.querySelector('canvas'),ctx=C.getContext('2d'),hint=document.querySelector('p'),score=document.querySelector('output'),brown='#6c3137',white='#fffde9',slow=matchMedia('(prefers-reduced-motion)').matches
+let W,H,step,stack,x,phase,over,crumbs=[],drop=0,prev=0
+function reset(){stack=[{x:.37,w:.38}];phase=-1.55;over=false;drop=0;score.value='00';hint.textContent='Space or tap to stack'}
+reset()
+onresize=()=>{W=innerWidth;H=innerHeight;let d=Math.min(2,devicePixelRatio);C.width=W*d;C.height=H*d;ctx.setTransform(d,0,0,d,0,0);step=Math.min(.115*W,.115*H)}
+onresize()
+function box(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
+function loaf(a,b,w){
+let h=step-1,paint=ctx.createLinearGradient(0,b,0,b+h)
+paint.addColorStop(0,'#ffdc94');paint.addColorStop(.4,'#d97127');paint.addColorStop(1,'#993d28')
+ctx.beginPath();ctx.roundRect(a,b,w,h,[h*.45,h*.45,h*.15,h*.15]);ctx.fillStyle=paint;ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=brown;ctx.stroke()
+for(let j=0;j<w/step*.75;j++){ctx.beginPath();ctx.ellipse(a+w*(j+.5)/Math.ceil(w/step*.75),b+h*.34,Math.min(w*.06,h*.058),h*.25,.72,0,7);ctx.fillStyle=white;ctx.fill()}
+for(let i=0;i<22;i++)box(a+w*(.08+.84*(i*37%23)/23),b+h*(.5+.35*Math.sin(i*83)**2),3,2,white)}
+function run(t){
+let dt=Math.min(.05,(t-prev)/1000);prev=t;let top=stack.at(-1),base=H*.82
+box(0,0,W,H,'#ffbf59')
+for(let i=0;i<19;i++){let a=i*W/18,y=H*(.45+.29*Math.sin(i*17)**2);box(a,y,W/17,H,'#ec9550');for(let b=y+8;b<base;b+=24)box(a+4,b,W/33,12,'#ffbf59')}
+box(0,base,W,H,brown)
+for(let i=0;i<26;i++){ctx.beginPath();ctx.arc(i*W/25,base+H*.039,W/59,0,7);ctx.fillStyle='#e38248';ctx.fill()}
+let levels=Math.min(stack.length,5)
+stack.slice(-5).forEach((s,j)=>loaf(s.x*W,base-(j+1)*step,s.w*W))
+if(!over){
+phase+=dt*(slow?.82:1.57+Math.min(2.6,stack.length*.13))
+x=.17+(.79-top.w)*(.5+.5*Math.sin(phase))
+box(.14*W,H*.105,W*.029,step,brown);box(.14*W,H*.095,W*.81,H*.01,brown);let y=H*.105,landing=base-(levels+1)*step
+if(drop){x=drop.x;drop.t+=dt;y+=(landing-y)*Math.min(1,(drop.t/.31)**2)}
+loaf(x*W,y,top.w*W)
+if(drop&&drop.t>=.31){
+let w=top.w-Math.abs(x-top.x)
+if(!slow)for(let i=0;i<39;i++)crumbs.push([W*(x>top.x?top.x+top.w:top.x),landing,Math.random()*260-130,-Math.random()*256])
+if(w<.024){over=true;hint.textContent='Toast! Tap for a fresh batch'}
+else{stack.push({x:Math.max(x,top.x),w});score.value=String(stack.length-1).padStart(2,'0')}
+phase=stack.length%2?-1.57:1.57;drop=0}}
+crumbs=crumbs.filter(c=>c[1]<H)
+for(let c of crumbs){c[0]+=dt*c[2];c[1]+=dt*c[3];c[3]+=dt*840;box(c[0],c[1],5,5,white)}
+requestAnimationFrame(run)}
+function place(){if(over)reset();else if(!drop&&x!=null)drop={x,t:0}}
+C.onpointerdown=place;onkeydown=e=>{if(e.code=='Space'&&!e.repeat)place()};requestAnimationFrame(run)
+</script></html>

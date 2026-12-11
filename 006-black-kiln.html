@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang=en><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1"><title>Black Kiln</title>
+<style>
+body{margin:0;background:radial-gradient(ellipse at 50% 57%,#8b280c, #180e08 57%);display:grid;place-items:center;height:100svh}canvas{width: min(100vw,80svh);animation:fire 2s cubic-bezier(.3,0,.16,1)}@keyframes fire{from{filter:brightness(.25) saturate(4)}}@media(prefers-reduced-motion:reduce){canvas{animation:none}}
+</style><canvas width=1200 height=1500 aria-label="Local kiln clock"></canvas>
+<script>
+let g=document.querySelector('canvas').getContext('2d')
+g.scale(2,2);g.translate(300,0)
+function oval(y,w,h,c){g.beginPath();g.ellipse(0,y,w,h,0,0,7);g.fillStyle=c;g.fill()}
+function fire(){
+g.clearRect(-300,0,600,750)
+let d=new Date(),s=d.getSeconds()
+for(let a=0;a<56;a++){g.strokeStyle='#ffc68b12';g.beginPath();g.moveTo(a-28,182);g.bezierCurveTo(-190+a*4,103,85+a,110,40-a*2,-10);g.stroke()}
+oval(650,263,25,'#170900')
+for(let j=0;j<482;j++){
+let t=j/482,w=88+135*Math.sin(Math.PI*t)**2+47*Math.sin(t*5)**4,y=170+j
+let grad=g.createLinearGradient(-w,y,w,y)
+;['#ff4f21','#843015','#20100b','#47190a','#c94013','#ffd68a'].forEach((v,i)=>grad.addColorStop([0,.09,.36,.78,.95,1][i],v))
+oval(y,w,16,grad)
+g.fillStyle='#ffb341';g.globalAlpha=.08+.07*Math.sin(j*.74);g.fillRect(-w,y,2*w,1);g.globalAlpha=1
+}
+for(let i=0;i<4600;i++){let x=Math.sin(i*129.32)*184,y=200+(i*43.113)%410;if(Math.abs(x)<81+120*Math.sin((y-170)/153)**2){g.fillStyle=i%8?'#07010055':'#ff953399';g.fillRect(x,y,1.6,1.5)}}
+g.shadowColor='#ff4f21';g.shadowBlur=32
+oval(170,92,16,'#ffd68a');oval(168,83,11,'#ff4f21')
+g.lineCap="round"
+for(let i=0;i<s;i++){
+let x=(i-29.5)*2.85;g.strokeStyle=i%4?'#ff7127':'#ffd68a';g.lineWidth=4;g.beginPath();g.moveTo(x,177);g.quadraticCurveTo(x,233,x*1.4,244+88*Math.sin(i*13)**8);g.stroke()}
+g.fillStyle='#ffd68a';g.textAlign='center';g.font='84px Georgia';g.fillText(d.toTimeString().slice(0,5),0,465);g.shadowBlur=0}
+fire();setInterval(fire,1000)
+</script></html>

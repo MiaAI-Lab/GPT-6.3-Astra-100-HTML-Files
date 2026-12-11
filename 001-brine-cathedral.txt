@@ -1,0 +1,16 @@
+TITLE
+Brine Cathedral
+
+PROMPT
+Build a sacred radial organ in obsidian #211627, ember peach #ff9569 and light #fff2ca. Arrange translucent spear-shaped salt crystals like an intricate rose window with a central eclipsed sun, construction circles and satellite beads. Arch tracked Roman capitals around the rim. Light facets from outside inward. Each playable point should sing overlapping, slowly dying frequencies and flash a sympathetic fifth across the wheel. Speak like a chapel inscription. Give touch and keyboard players the same keys.
+
+DESCRIPTION
+A salt cave becomes a vaulted concert hall. Different cuts of stone share resonances.
+
+VISUAL TECHNIQUES
+- Faceted vector tracery
+- Concentric halos
+- Delayed radiance
+
+INTERACTION MODEL
+Press a crystal to play. The wheel also responds to alphabet keys.

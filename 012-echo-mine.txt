@@ -1,0 +1,16 @@
+TITLE
+Echo Mine
+
+PROMPT
+Sink a bright yellow #ffef82 survey weight into an abandoned cobalt #040940 well. Etch fractured, hatched shaft walls, glowing concentric rings of blue #407cff pools and an asymmetrical depth ruler in tabular digits. On arrival the instrument plunges, overshoots and rebounds. Drag to sound any depth. Each pool the probe crosses emits an expanding luminous ellipse. Keep the surveyor’s instructions terse and lonely.
+
+DESCRIPTION
+A survey instrument gives three pools of underground light a physical presence.
+
+VISUAL TECHNIQUES
+- Damped spring motion
+- Perspective wall blocks
+- Impact-triggered ripples
+
+INTERACTION MODEL
+Pull vertically or use arrow keys to control depth.

@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dry Dock</title>
+<style>
+html{height:100%;background:linear-gradient(#73d9d4,#ffeec3 80%,#172e47 80%)}body{position:fixed;inset:0;margin:0;background:transparent;height:100svh;overflow:hidden;font:900 min(1vh,1.75vw) Arial,sans-serif;color:#172e47}
+main:focus{outline:0}main:focus-visible{outline:3px dotted #172e47}main{position:absolute;bottom:19%;left:50%;translate:-50%;cursor:help;width:26em}
+section{height:15em;position:relative;margin:auto;border:solid .45em #172e47;background:#172e47;perspective:40em}
+section:nth-of-type(1){width:20em}section:nth-of-type(2){width:23em}
+section:after{content:'';position:absolute;inset:0;background:radial-gradient(circle,#73d9d4 10%,#172e47 11% 16%,transparent 17%),linear-gradient(90deg,#0002 15%,transparent 16% 73%,#0003 74%),#fff7dc;transform-origin:left;transition:transform .65s cubic-bezier(.3,.2,.12,1.1)}
+section:nth-of-type(odd):after{background-color:#c62350;transition-delay:.12s}
+main:is(:hover,:focus,:active) section:after{transform:rotateY(-97deg)}
+label{display:grid;place-items:end center;height:100%;font-size:1.85em;color:#fff7dc;line-height:2}
+section:first-of-type{background:radial-gradient(circle at 50% 38%,#ffeec3 0 24%,transparent 25%),radial-gradient(white .075em,transparent .1em)0 0/2em 2em,#172e47}
+section:nth-of-type(2){background:repeating-radial-gradient(ellipse at 50% 100%,#172e47 0 5em,#c62350 5em 6em,#ffeec3 6em 7em,#73d9d4 7em 8em,#172e47 8em 14em)}
+section:nth-of-type(3){background:radial-gradient(ellipse at center,#c62350 0 25%,transparent 26%),repeating-linear-gradient(90deg,#172e47 0 4em,#73d9d4 4em 4.3em)}
+article{width:14em;height:10em;margin:auto;background:radial-gradient(circle,#ffd351 23%,transparent 24%),repeating-linear-gradient(90deg,#172e47 0 1em,#fff7dc 1em 4.4em);border:1em solid;border-bottom-width:2em}
+article:before{content:'';display:block;position:relative;top:-8em;left:-3em;width:20em;height:8em;background:#172e47;clip-path:polygon(50% 0,100% 100%,0 100%)}
+article:after{content:'';position:absolute;width:84vw;height:36em;left:50%;top:-12em;background:linear-gradient(90deg,#fff7dc,transparent);clip-path:polygon(0 50%,100% 0,100% 100%);transform-origin:left;animation:sweep 7s ease-in-out infinite alternate}
+@keyframes sweep{from{rotate:-27deg;scale:-1 1}to{rotate:12deg}}
+footer{position:absolute;inset:80% 0 0;text-align:center;color:#fff7dc;padding-top:4vh;background:radial-gradient(ellipse at top,#418bb0 45%,transparent 47%) 0 0/7em 3em repeat-x,#172e47}
+strong{font-size:5em;letter-spacing:.2em}p{font:700 max(13px,1.7em) system-ui;letter-spacing:.16em;margin:.3em}
+aside{position:absolute;top:26%;left:10%;font:italic 6em Georgia,serif;rotate:-12deg}
+div{position:absolute;bottom:17%;left:50%;translate:-50%;background:#172e47;width:70em;height:10em;clip-path:polygon(0 100%,10% 40%,25% 50%,34% 10%,79% 15%,100% 100%)}
+@media(prefers-reduced-motion:reduce){article:after{animation:none}section:after{transition:none}}
+html{height:100%;background:linear-gradient(#418bb0,#73d9d4 50%,#fff7dc 78%,#418bb0 78%)}
+body:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 66% 36%,#ffd66d 0 13vw,transparent 13.1vw),repeating-linear-gradient(#ffffff08 0 1px,transparent 1px 3px)}
+body:after{content:"";position:absolute;left:0;right:0;height:14%;bottom:17%;background:linear-gradient(167deg,#172e47 35%,#418bb0 36%);clip-path:polygon(0 0,11% 40%,16% 35%,32% 82%,60% 92%,81% 41%,88% 50%,100% 15%,100% 100%,0 100%);z-index:-1}
+aside{top:19%;left:14%;font-size:5em;rotate:14deg;scale:1 -1}
+div{background:linear-gradient(130deg,#172e47 40%,#418bb0 41% 50%,#172e47 51%)}
+article{box-shadow:0 1em #172e47,0 3em #c62350;position:relative;z-index:1}
+article:after{top:-14em}
+section:after{box-shadow:inset 1em 0 #172e4733,inset -3em 0 #172e4744,inset 0 .55em #172e4766}
+main:before{content:"";position:absolute;height:4em;top:8em;left:0;right:0;background:repeating-linear-gradient(90deg,#172e47 0 .59em,transparent .59em 2.54em);border-top:.5em solid;border-bottom:1.2em solid;z-index:3}
+main:after{content:"";position:absolute;top:-11em;left:49%;height:6em;width:6em;background:linear-gradient(90deg,#172e47 10%,#c62350 10%);clip-path:polygon(0 0,100% 23%,10% 56%,10% 100%,0 100%)}
+footer:before{content:"";position:absolute;left:0;right:0;top:-1em;height:2em;background:radial-gradient(ellipse at bottom,#fff7dc 42%,transparent 44%)0 0/7em 2em}
+footer{padding-top:4.7vh}
+@media(max-aspect-ratio:1){body:before{background:radial-gradient(circle at 72% 31%,#ffd66d 0 27vw,transparent 27.3vw)}main{font-size:min(1vh,1.91vw)}aside{left:8%;top:11%}}
+</style><aside>⌣⌣ <sup>⌣⌣</sup></aside><div></div><main tabindex="0" aria-label="Open the lighthouse"><article></article><section><label style="pointer-events:none">Moon nursery</label></section><section><label style="pointer-events:none">Rainbow silo</label></section><section><label style="pointer-events:none">Indoor eclipse</label></section></main><footer><strong>DRY DOCK</strong><p>HOLD TOWER FOR ROOMS</p></footer></html>

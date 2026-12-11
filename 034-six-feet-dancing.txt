@@ -1,0 +1,14 @@
+TITLE
+Six Feet Dancing
+
+PROMPT
+Raise a #25132b velvet music hall around a chorus line of jeweled #c590fa tap beetles with three pairs of patent shoes each. Sweep curtains sideways off a #ffc164 engraved marquee and a row of footlights. Give the conductor one switch to start and stop a syncopated stereo performance. Feet must visibly lead the woody clicking beat as the bugs bob and trade solos.
+
+DESCRIPTION
+Three insects bring eighteen shoes to a late show.
+
+VISUAL TECHNIQUES
+Faceted shell gradients, pleated drapes, stereo synthesized taps.
+
+INTERACTION MODEL
+Start or rest the musicians using the marquee control.

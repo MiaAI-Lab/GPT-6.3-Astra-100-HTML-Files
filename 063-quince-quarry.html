@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Quince Quarry</title>
+<style>
+body{margin:0;background:repeating-conic-gradient(at 25% 46%,#ffae75 0deg 9deg,#b51758 9deg 24deg,#fff5c5 24deg 27deg)}
+canvas{width:100vw;height:100svh;display:block}
+main{position:fixed;right:6%;top:31%;border-radius:50%;width:max(120px,23vmin);aspect-ratio:1;background:#fff5c5;color:#8a0b3c;border:5px double;display:grid;place-content:center;text-align:center;font:italic max(13px,2vmin) Georgia,serif;box-shadow:0 1em 2em #87052e33}
+b{font:normal max(32px,7vmin) Georgia,serif;letter-spacing:-.09em}
+</style>
+<canvas></canvas><main>Quince Quarry<b>5 ∶ 4</b>fruit to sugar</main>
+<script>
+const surface=document.querySelector('canvas'),gl=surface.getContext('webgl2')
+if(gl){
+let program=gl.createProgram()
+for(let [kind,body] of [[gl.VERTEX_SHADER,`void main(){gl_Position=vec4(float((gl_VertexID<<1)&2)*2.-1.,float(gl_VertexID&2)*2.-1.,0,1);}`],[gl.FRAGMENT_SHADER,`
+precision highp float;
+uniform vec3 frame;
+out vec4 frag;
+vec2 seed(vec2 p){return fract(sin(vec2(dot(p,vec2(56.,39.)),dot(p,vec2(11.,83.))))*6753.233);}
+void main(){
+float t=frame.z;
+vec2 uv=gl_FragCoord.xy/frame.xy;
+vec2 p=uv*frame.xy/min(frame.x,frame.y);
+float rise=smoothstep(-.12,.23,.62+.49*sin(t*.52-.55)-length(uv-vec2(.21,.56)));
+p*=6.;
+p+=.19*(1.-rise)*sin(p.yx*2.+t)+.009*sin(18.*p.yx+t);
+float a=8.,b=8.,spark=0.;
+vec2 n,q;
+for(int x=-1;x<2;x++)for(int y=-1;y<2;y++){
+vec2 cell=floor(p)+vec2(x,y),id=seed(cell),d=p-cell-.13-.74*id;
+float dist=mix(length(d),max(abs(d.x),abs(d.y))+.22*abs(d.y+d.x),rise);
+if(dist<a){b=a;a=dist;n=d;q=id;}else b=min(dist,b);
+}
+float edge=b-a;
+float facet=step(abs(n.x),abs(n.y))*.2+step(0.,n.x+n.y)*.28;
+float z=.42+.4*sin(p.x*.78+p.y*.65+a*5.)+.23*q.y;
+z=mix(z,facet+.67*q.x,rise)+.25*exp(-edge*24.);
+vec3 col=mix(vec3(.62,.021,.27),vec3(1.,.66,.39),z);
+col+=vec3(.35,.44,.43)*pow(max(0.,z),3.);
+col+=.75*exp(-abs(edge-.04)*120.)*max(0.,sin(t+q.x*14.));
+col+=exp(-a*15.)*(.8+.8*sin(2.*t+q.y*9.));
+frag=vec4(col,1.);}
+`]]){
+let shader=gl.createShader(kind);gl.shaderSource(shader,'#version 300 es\n'+body);gl.compileShader(shader);gl.attachShader(program,shader)}
+gl.linkProgram(program);gl.useProgram(program)
+let frame=gl.getUniformLocation(program,'frame'),still=matchMedia('(prefers-reduced-motion)').matches
+function boil(t){gl.uniform3f(frame,surface.width,surface.height,still?1.6:t*.001);gl.drawArrays(gl.TRIANGLES,0,3);if(t&&!still)requestAnimationFrame(boil)}
+onresize=()=>{let d=Math.min(devicePixelRatio,1420/Math.max(innerWidth,innerHeight));surface.width=innerWidth*d;surface.height=innerHeight*d;gl.viewport(0,0,surface.width,surface.height);boil(0)}
+onresize();if(!still)requestAnimationFrame(boil)}
+</script></html>

@@ -1,0 +1,16 @@
+TITLE
+Pinstripe
+
+PROMPT
+An austere editorial about an office worker vanishing into a wall. Use #f2f2ef paper and graphite #212229 suit lines with #8e92a5 half tones. Centre a sticky full-height tailored torso on striped wallpaper, flanked by justified high-contrast serif writing in the margin. Let lapels meet first. Scrubbing down makes the angled pinstripes parallel with the wall and the worker disappear. Use restrained elegiac language.
+
+DESCRIPTION
+A short essay on fitting in until there is no one left to see.
+
+VISUAL TECHNIQUES
+Registered pattern fills
+Rotating lapel paths
+Sticky editorial pacing
+
+INTERACTION MODEL
+Scroll forward to erase the suit and back to recover it.

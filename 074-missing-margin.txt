@@ -1,0 +1,16 @@
+TITLE
+Missing Margin
+
+PROMPT
+A library puzzle on #ffc5ba salmon with royal bindings #720027 and prune #3d1239. Pack two shelves tightly with slim vertical titles, engraved rules, gilt lettering and individual accession numbers. Books slip into size order on load. A mischievous footnote hops to a new spine after a catch. Use a terse librarian’s challenge and let the reader hunt a tiny numeral three times by touch or arrow keys.
+
+DESCRIPTION
+A dozen books shelter a footnote determined to evade its editor.
+
+VISUAL TECHNIQUES
+Vertical type
+Embossed book edges
+Staggered shelf settling
+
+INTERACTION MODEL
+Choose a spine with a touch or arrow keys and Enter. Catch the note three times to file it.

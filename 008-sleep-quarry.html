@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang=en><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1"><title>Sleep Quarry</title>
+<style>body{margin:0;background:repeating-radial-gradient(ellipse at 50% 130%,#292447 0 20px,#cf9af7 21px 26px,#f59695 27px 30px)}canvas{display:block;width:100%;height:100svh}p{position:absolute;top:8%;width:100%;text-align:center;font:14px/2 Verdana,sans-serif;color:#ffe4dd;letter-spacing:.32em;text-shadow:0 0 6px #292447}</style>
+<canvas></canvas><p>sleep quarry<br>even stone forgets</p>
+<script>
+const sheet=document.querySelector('canvas'),gpu=sheet.getContext('webgl')
+if(gpu){
+let program=gpu.createProgram()
+for(let [type,src] of [[35633,'attribute vec4 corner;void main(){gl_Position=corner;}'],[35632,`
+precision highp float;
+uniform vec2 size;
+uniform float time;
+void main(){
+vec2 uv=gl_FragCoord.xy/size;
+float x=(uv.x-.5)*size.x/size.y;
+float y=uv.y;
+float age=time*.33;
+float z=y-.31+.28*exp(-time*2.);
+float a=x*7.+sin(z*6.+age)*.34;
+z-=.19*cos(a)+.062*cos(a*2.2+sin(time*.21))+.031*sin(x*42.+z*3.)+.014*sin(x*100.+sin(73.*x));
+vec3 night=vec3(.16,.14,.28),lilac=vec3(.81,.60,.97),rose=vec3(.96,.58,.58);
+vec3 ink=mix(rose,night,smoothstep(.22,.84,y));
+if(length(vec2(x,y-.55))<.149)ink=vec3(1.,.84,.68);
+if(z<0.){
+float u=sqrt(-z)*29.+sin(x*18.+age)*.28+sin(z*32.-age)*.23;
+float b=fract(u);
+ink=mix(night,mix(rose,lilac,.5+.5*sin(floor(u)*4.1)),.14+.8*pow(b,2.));
+if(b<.083||abs(b-.26)<.022)ink=night;
+if(fract(u*7.)<.09)ink+=.14;
+}
+ink+=.12*(fract(sin(dot(gl_FragCoord.xy,vec2(54.7,92.1)))*9483.)-.5);
+gl_FragColor=vec4(ink,1.);
+}`]]){
+let s=gpu.createShader(type);gpu.shaderSource(s,src);gpu.compileShader(s);gpu.attachShader(program,s)}
+gpu.linkProgram(program);gpu.useProgram(program)
+let quad=gpu.createBuffer();gpu.bindBuffer(34962,quad);gpu.bufferData(34962,new Float32Array([-1,1,-1,-1,1,1,1,-1]),35044)
+gpu.enableVertexAttribArray(0);gpu.vertexAttribPointer(0,2,5126,false,0,0)
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches
+function draw(ms){gpu.uniform1f(gpu.getUniformLocation(program,'time'),still?7:ms*.001);gpu.drawArrays(5,0,4);if(!still)requestAnimationFrame(draw)}
+onresize=()=>{let f=Math.min(2,devicePixelRatio);sheet.width=sheet.offsetWidth*f;sheet.height=sheet.offsetHeight*f;gpu.viewport(0,0,sheet.width,sheet.height);gpu.uniform2f(gpu.getUniformLocation(program,'size'),sheet.width,sheet.height);if(still)draw(0)}
+onresize();if(!still)requestAnimationFrame(draw)}
+</script></html>

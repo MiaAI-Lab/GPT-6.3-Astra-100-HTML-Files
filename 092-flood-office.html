@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flood Office</title>
+<style>
+body{margin:0;background:#a2f9cd;color:#673f53;font:bold clamp(13px,1.6vw,26px) Arial,sans-serif}
+canvas{display:block;width:100%;height:100svh;cursor:crosshair;touch-action:none}
+header,button{position:fixed;background:#a2f9cd;border:3px solid;padding:.55em;color:inherit}
+header{left:2%;top:3%;pointer-events:none;letter-spacing:.12em}
+small{display:block;border-top:1px solid;margin-top:.4em;padding-top:.35em;letter-spacing:0}
+button{right:3%;bottom:3%;font:inherit;cursor:pointer}
+button:is(:hover,:focus-visible){background:#673f53;color:#a2f9cd}
+b{position:fixed;right:3%;top:4%;border:.3em double;border-radius:100%;font-size:.9em;width:5em;height:5em;display:grid;place-items:center;rotate:18deg;text-align:center;pointer-events:none}
+body{display:grid;min-height:100svh;align-content:center;justify-content:center;grid-template-columns:min(52vw,82vh) min(33vw,50vh);gap:6vw;background:repeating-linear-gradient(110deg,#ffffff06 0 2px,transparent 2px 8px),#673f53;color:#a2f9cd}
+canvas{width:100%;height:auto;aspect-ratio:1;border-radius:50%;outline:.18em solid #a2f9cd;outline-offset:.65em;box-shadow:0 0 0 1.2em #673f53,0 0 0 1.34em #a2f9cd;align-self:center}
+div{position:relative;display:grid;align-content:center;gap:1.2em}
+header,b,button{position:static;background:none}
+header{font-size:2.9em;line-height:.92;letter-spacing:-.04em;padding:.26em}
+small{font-size:.34em;line-height:1.25}
+b{font-size:.7em;position:absolute;top:3%;right:0;background:#a2f9cd;color:#673f53}
+button:is(:hover,:focus-visible){background:#a2f9cd;color:#673f53}
+output{display:block;font-size:3.4em;letter-spacing:-.04em}
+@media(max-aspect-ratio:1){body{grid-template-columns:min(79vw,54vh);gap:6vh}div{gap:.63em;font-size:min(4vw,1.9vh)}header{font-size:2.5em}b{font-size:.88em}output{font-size:2.3em}button{font-size:1.1em}}
+</style>
+<canvas></canvas><div><header>FLOOD<br>OFFICE<small>Draw dikes to save the mill</small></header><b>RIVER<br>VII<br>BOARD</b><span>STREAMS REACHING MILL<output></output></span><button>ERASE DIKES</button></div>
+<script>
+const map=document.querySelector('canvas'),pen=map.getContext('2d'),base=document.createElement('canvas'),land=base.getContext('2d')
+let w,h,lines=[],banks=[],down=false,dam='#673f53',limit=0,frame=0
+function survey(){
+w=map.clientWidth;h=map.clientHeight;let d=Math.min(2,devicePixelRatio);map.width=base.width=w*d;map.height=base.height=h*d;pen.scale(d,d);land.scale(d,d)
+land.fillStyle='#a2f9cd';land.fillRect(0,0,w,h)
+for(let j=-60;j<w+60;j+=11){
+land.beginPath();for(let y=0;y<h;y+=6)land.lineTo(j+39*Math.sin(j*.011+y*.008)+14*Math.cos(y*.018-j*.026),y)
+land.strokeStyle='#3870404d';land.stroke()}
+let seed=7,R=()=>((seed=seed*48271%2147483647)/2147483647)
+for(let k=0;k<26;k++){let a=w*R(),b=h*R()
+for(let j=0;j<45;j++){let x=a+R()*80,y=b+R()*80;land.fillStyle='#5d996a';land.beginPath();land.moveTo(x-3,y);land.lineTo(x,y-9);land.lineTo(x+3,y);land.fill()}}
+for(let x=32;x<w;x+=80)for(let y=50;y<h;y+=80){land.fillStyle=dam;land.fillText('+',x,y)}
+lines=[];banks=Array.from({length:h},()=>[]);paint()}
+function paint(){
+pen.drawImage(base,0,0,w,h)
+let wet=0
+for(let n=0;n<180;n++){
+let a=w*(.5+.028*Math.cos(n*4)),dir=n%2?1:-1
+pen.beginPath();pen.moveTo(a,0)
+for(let y=1;y<limit*h;y++){
+a+=.48*Math.sin(y*.026)+.24*Math.cos(a*.036)+.37*Math.sin(y*.014+n%10)+.16*Math.cos(n*4)+.075*dir
+for(let [l,r]of banks[y])if(a>l&&a<r)a=dir>0?r:l
+if(y===Math.round(h*.69)&&Math.abs(a-w*.5)<30)wet++
+pen.lineTo(a,y)}
+pen.strokeStyle=n%6?'#0078948c':'#9be7dc80';pen.lineWidth=n%6?3:1;pen.stroke()}
+pen.lineCap='round';pen.strokeStyle=dam;pen.lineWidth=9
+for(let line of lines){pen.beginPath();for(let [x,y]of line)pen.lineTo(x,y);pen.stroke()}
+pen.save();pen.translate(w*.5,h*.69);pen.fillStyle=dam;pen.fillRect(10,-35,8,35)
+for(let i=-2;i<2;i++){pen.fillRect(14*i,-6,14,21);pen.fillStyle='#fce8ba';pen.fillRect(14*i+2,-4,10,17);pen.fillStyle=dam;pen.fillRect(14*i+4,0,4,7)}
+pen.font='bold 13px Arial';pen.textAlign='center';pen.fillRect(-68,17,136,24);pen.fillStyle='white';pen.fillText(wet?'MILL / FLOODED':'MILL / DRY',0,34);pen.restore();document.querySelector("output").textContent=wet+" / 180"}
+function draw(e){
+if(!down)return
+let x=e.offsetX,y=e.offsetY,l=lines.at(-1),[a,b]=l.at(-1)||[x,y];l.push([x,y])
+for(let j=Math.max(0,Math.floor(Math.min(b,y))-4);j<=Math.min(h-1,Math.ceil(Math.max(b,y))+4);j++){
+let row=banks[j];row.push([Math.min(a,x)-5,Math.max(a,x)+5]);row.sort((u,v)=>u[0]-v[0])
+for(let k=row.length-1;k>0;k--)if(row[k][0]<=row[k-1][1]){row[k-1][1]=Math.max(row[k][1],row[k-1][1]);row.splice(k,1)}}
+if(!frame)frame=requestAnimationFrame(()=>{paint();frame=0})}
+map.onpointerdown=e=>{down=true;map.setPointerCapture(e.pointerId);lines.push([]);draw(e)}
+map.onpointermove=draw;map.onlostpointercapture=()=>down=false
+onresize=survey;document.querySelector('button').onclick=survey;survey()
+let slow=matchMedia('(prefers-reduced-motion:reduce)').matches
+function pour(ms){limit=slow?1:Math.min(ms/1150,1);paint();if(limit<1)requestAnimationFrame(pour)}pour(0)
+</script></html>

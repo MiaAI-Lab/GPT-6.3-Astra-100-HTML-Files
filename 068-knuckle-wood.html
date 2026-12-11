@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Knuckle Wood</title>
+<style>
+body{margin:0;min-height:100svh;overflow:hidden;background:repeating-radial-gradient(ellipse at 16% 96%,#231009 0 1%,#39160c 1.3% 2%,#30140a 2.3% 3%);display:grid;justify-items:center;color:#ffeea8;font:bold max(16px,3vmin) Georgia,serif}
+header{text-align:center;margin-top:4vh}
+output{display:block;font:1000 8vmin/1.3 Georgia;letter-spacing:.08em}
+main{position:absolute;bottom:0;width:61vmin;height:31vmin;background:repeating-radial-gradient(ellipse at 22% 66%,#cd8035 0 2%,#ac5621 2.4% 3%);border-radius:18% 18% 0 0;box-shadow:inset 0 0 5vmin #502819;display:grid;place-items:center}
+main:before{content:"";position:absolute;background:linear-gradient(90deg,#9d4e1a,#cd8035,#582b19);width:24%;height:127%;left:-19%;bottom:11%;rotate:-31deg;border-radius:50% 50% 12% 12%}
+button{position:absolute;width:23%;height:34vmin;bottom:97%;left:1%;border-radius:9vmin 9vmin 2vmin 2vmin;background:repeating-linear-gradient(84deg,transparent 0 4%,#50281926 4.1% 5%),linear-gradient(90deg,#502819,#e49643 34%,#cd8035 66%,#502819);border:0;color:#502819;font:1000 4vmin Georgia;box-shadow:inset 0 .4vmin #ffeea8,0 1vmin 2vmin #120701;cursor:pointer;transform-origin:bottom;animation:lift .83s cubic-bezier(.38,.06,.1,1) backwards}
+button:before{content:"";position:absolute;inset:6% 18% 71%;background:#f4c378;border-radius:80% 80% 25% 25%;box-shadow:inset 0 1vmin #50281966}
+button:after{content:"";position:absolute;inset:34% 4% 26%;border-block:.85vmin double #502819}
+button:nth-child(2){left:26%;height:39vmin;animation-delay:.13s}button:nth-child(3){left:51%;height:35vmin;animation-delay:.26s}button:last-child{left:76%;height:27vmin;animation-delay:.39s}
+button:hover,button:focus-visible{filter:brightness(1.35)}
+@keyframes lift{from{scale:1 .13}}
+h1{font:1000 7vmin/.82 Georgia;letter-spacing:-.06em;text-shadow:0 .07em #502819}
+@media(max-aspect-ratio:3/4){main{bottom:17%;scale:1.22}header{margin-top:10vh}}@media(prefers-reduced-motion){button{animation:none}}
+</style>
+<header>Play four knocks. The giant answers.<output>· · · ·</output></header>
+<main><h1>KNUCKLE<br>WOOD</h1><button>TO</button><button>KA</button><button>DU</button><button>PI</button></main>
+<script>
+let A,notes=[],reply=false,keys=[...document.querySelectorAll('button')],score=document.querySelector('output')
+function knock(i){
+let f=[236,163,206,350][i]*(reply?.74:1)
+for(let r of [1,2.7,4.08]){
+let o=A.createOscillator(),a=A.createGain(),t=A.currentTime
+o.frequency.value=f*r;a.gain.setValueAtTime(.34/r,t);a.gain.exponentialRampToValueAtTime(.0001,t+.28/r**.4)
+o.connect(a).connect(A.destination);o.start();o.stop(t+.33)}
+keys[i].animate({filter:['brightness(2)','none'],scale:matchMedia('(prefers-reduced-motion)').matches?['1','1']:['1 .85','1']},{duration:300,easing:'ease-out'})}
+keys.forEach((key,i)=>key.onclick=()=>{
+if(reply)return
+A??=new AudioContext();notes.push(i);knock(i)
+score.textContent=notes.map(n=>keys[n].textContent).join(' ')
+if(notes.length==4){reply=true;notes.reverse().forEach((n,j)=>setTimeout(()=>{knock(n);score.textContent=notes.slice(0,j+1).map(v=>keys[v].textContent).join(' ')},650+j*390))
+setTimeout(()=>{notes=[];reply=false;score.textContent='· · · ·'},2350)}})
+</script></html>

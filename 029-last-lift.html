@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang=en><meta charset="utf-8"><title>Last Lift</title><meta name=viewport content="width=device-width,initial-scale=1">
+<style>
+body{margin:0;background:radial-gradient(ellipse at 48% 120%,#69879e,#172033 68%);height:100svh;display:grid;place-content:end center;overflow:hidden;font:600 1.45vmin 'Arial Narrow',sans-serif;color:#ffda63}
+body:before{content:'';position:absolute;bottom:0;left:0;right:0;height:37%;background:repeating-linear-gradient(90deg,#172033 0 2vw,transparent 2vw 3vw),repeating-linear-gradient(#172033 0 2vh,#69879e 2vh 2.6vh);clip-path:polygon(0 20%,9% 20%,9% 72%,16% 72%,16% 37%,24% 37%,24% 64%,68% 64%,68% 34%,77% 34%,77% 45%,91% 45%,91% 10%,100% 10%,100% 100%,0 100%)}
+h1{margin:0 auto;padding:1vh;background:#172033;text-align:center;font-size:max(12px,1.7vh);letter-spacing:.25em;width:74%;border-top:2px solid}
+main{position:relative;background:#101726;padding:1vh;box-shadow:2vh 0 #202c41}
+div{height:9vh;width:min(26vh,66vw);margin:.7vh;background:#69879e;animation:visit 8s steps(1) var(--t) infinite;position:relative;box-shadow:inset 0 1vh #17203355}
+div:before{content:'';position:absolute;inset:0 27% 0 0;background:linear-gradient(90deg,#101726 24%,transparent 24% 60%,#101726 60% 63%,transparent 63%),radial-gradient(circle at var(--x) 35%,#101726 8%,transparent 9%),radial-gradient(ellipse 11% 54% at var(--x) 105%,#101726 92%,transparent 100%);border-right:1vh solid #101726}
+div:after{content:'';position:absolute;bottom:0;left:25%;width:42%;height:36%;background:#101726;clip-path:polygon(0 0,100% 0,100% 100%,90% 100%,90% 20%,9% 20%,9% 100%,0 100%)}
+i{display:block;position:absolute;right:0;top:0;height:9vh;width:25%;background:#172033;animation:doors 8s cubic-bezier(.55,0,.4,1) var(--t) infinite}
+b{position:relative;left:4%;top:40%;font-size:1.6vh}
+@keyframes visit{0%{background:#ffda63}12.5%{background:#69879e}}
+@keyframes doors{6%{width:0}12%,100%{width:25%}}
+p{background:#101726;padding:4px;position:relative;text-align:center;margin:1vh;font-size:max(11px,1.4vh);letter-spacing:.2em}
+@media(prefers-reduced-motion:reduce){div,i{animation:none}div:nth-child(6){background:#ffda63}}
+</style>
+<h1>LAST LIFT</h1><main>
+<div style="--t:7s;--x:78%"><b>08</b><i></i></div>
+<div style="--t:6s;--x:38%"><b>07</b><i></i></div>
+<div style="--t:5s;--x:87%"><b>06</b><i></i></div>
+<div style="--t:4s;--x:52%"><b>05</b><i></i></div>
+<div style="--t:3s;--x:71%"><b>04</b><i></i></div>
+<div style="--t:2s;--x:34%"><b>03</b><i></i></div>
+<div style="--t:1s;--x:81%"><b>02</b><i></i></div>
+<div style="--t:0s;--x:45%"><b>01</b><i></i></div>
+</main><p>ONE TRIP UP • THEN STAIRS</p></html>

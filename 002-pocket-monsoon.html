@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pocket Monsoon</title>
+<style>
+body{display:flex;align-items:center;justify-content:center;background:#ffdf31;height:100svh;margin:auto}
+body:after,label:before{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(124deg,#73440022 0 1px,#ffffff20 1px 3px);z-index:4}
+input{position:absolute;opacity:0}
+label{font-size:min(1.43vw, .94svh);width:51em;height:48em;position:relative;top:7%;rotate:-9deg;filter:drop-shadow(1em 2em 1em #64300055);animation:sway 1.2s cubic-bezier(.24,1.7,.42,1);cursor:pointer}
+@keyframes sway{from{rotate:24deg}}
+section,label:before{clip-path:polygon(0 0,100% 0,95% 78%,50% 100%,5% 78%)}
+section{background:#10356b;height:100%;position:relative}
+section:before{content:'';position:absolute;inset:2em;border:.38em dashed #ffdf31;border-radius:0 0 50% 50%}
+article{position:absolute;top:10%;left:12%;background:#effbff;color:#10356b;padding:1.5em;box-shadow:0 .7em 1em #001733;rotate:3deg;font:bold 2em Arial,sans-serif}
+strong{display:block;font:1000 2.8em/.83 system-ui;letter-spacing:-.08em;margin:.36em 0}
+i{position:absolute;left:29%;width:22em;height:22em;top:-19%;border-radius:100%;background:white;box-shadow:-11em 5em 0 -2em #effbff,12em 5em 0 -3em white;transition:translate .67s cubic-bezier(.18,1.36,.54,.99)}
+b{position:absolute;left:13%;top:10%;height:31em;width:74%;background:radial-gradient(ellipse,#10356b 16%,transparent 20%)0 0/4em 8em;transform:skew(-12deg);animation:rain .5s linear infinite;transition:translate .54s ease-out}
+@keyframes rain{to{background-position:0 8em}}
+label:hover :is(i,b),input:checked+label :is(i,b),input:focus-visible+label :is(i,b){translate:0 -22em}
+input:focus-visible+label{outline:4px dotted}
+section:after{content:'';position:absolute;top:1em;left:1em;width:3em;height:3em;border-radius:50%;background:radial-gradient(at 35% 20%,white,#db9320,#723c00);box-shadow:46em 0 #de9228}
+@media(prefers-reduced-motion:reduce){label,b,i{transition:none;animation:none}}
+</style>
+<input type=checkbox id=storm><label for=storm><b></b><i></i><section><article>FIELDWEAR / 100% RAIN<strong>Pocket<br>Monsoon</strong>Lift to air dry. Do not iron.</article></section></label></html>
